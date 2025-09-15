@@ -165,49 +165,16 @@ const TestingProcessSection = () => {
           })}
         </div>
 
-        {/* Test Type Options */}
-        <div className="mb-16">
-          <h3 className="text-3xl font-bold text-medical-dark text-center mb-12">
-            Choose Your Vision Test Level
+        {/* Free Vision Testing Information */}
+        <div className="mb-16 text-center">
+          <h3 className="text-3xl font-bold text-medical-dark mb-6">
+            All Vision Tests Are Completely Free
           </h3>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {testTypes.map((test, index) => (
-              <Card key={index} className="relative bg-white shadow-card hover:shadow-hover transition-all duration-300">
-                <CardContent className="p-8 text-center">
-                  {test.badge && (
-                    <Badge className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-primary text-white">
-                      {test.badge}
-                    </Badge>
-                  )}
-                  
-                  <div className="mb-6">
-                    <h4 className="text-xl font-bold text-medical-dark mb-2">{test.name}</h4>
-                    <p className="text-muted-foreground text-sm">{test.description}</p>
-                  </div>
-                  
-                  <div className="mb-6">
-                    <div className="text-3xl font-bold text-primary">{test.price}</div>
-                    <div className="text-sm text-muted-foreground">Duration: {test.duration}</div>
-                  </div>
-                  
-                  <div className="space-y-3 mb-8">
-                    {test.features.map((feature, idx) => (
-                      <div key={idx} className="flex items-center space-x-2 text-sm">
-                        <CheckCircle className="w-4 h-4 text-trust-green flex-shrink-0" />
-                        <span className="text-medical-dark">{feature}</span>
-                      </div>
-                    ))}
-                  </div>
-                  
-                  <Button className="w-full" variant="hero">
-                    Start This Test
-                    <ArrowRight className="w-4 h-4 ml-2" />
-                  </Button>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+            We believe everyone deserves access to quality vision screening. All our tests are 
+            free of charge and provide professional-grade results for DMV compliance, 
+            prescription estimates, and comprehensive vision assessment.
+          </p>
         </div>
 
         {/* Security & Compliance */}

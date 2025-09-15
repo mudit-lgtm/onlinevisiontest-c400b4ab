@@ -2,8 +2,22 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Eye, Palette, Target, Car, Glasses, Monitor, Users, Clock } from "lucide-react";
+import { useState } from "react";
+import VisionTestModal from "./VisionTestModal";
 
 const VisionTestsSection = () => {
+  const [selectedTest, setSelectedTest] = useState<string | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleTestClick = (testTitle: string) => {
+    setSelectedTest(testTitle);
+    setIsModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setSelectedTest(null);
+    setIsModalOpen(false);
+  };
   const visionTests = [
     {
       icon: Eye,
@@ -100,7 +114,11 @@ const VisionTestsSection = () => {
                     ))}
                   </div>
                   
-                  <Button className="w-full" variant="hero">
+                  <Button 
+                    className="w-full" 
+                    variant="hero"
+                    onClick={() => handleTestClick(test.title)}
+                  >
                     Start This Test
                   </Button>
                 </CardContent>
@@ -141,6 +159,15 @@ const VisionTestsSection = () => {
             </div>
           </div>
         </div>
+
+        {/* Test Modal */}
+        {selectedTest && (
+          <VisionTestModal
+            isOpen={isModalOpen}
+            onClose={handleCloseModal}
+            testType={selectedTest}
+          />
+        )}
       </div>
     </section>
   );

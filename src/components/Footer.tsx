@@ -93,13 +93,24 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Copyright */}
-        <div className="border-t border-gray-600 mt-6 pt-6 text-center text-sm text-gray-400">
-          <p>&copy; 2024 VisionTest Online. All rights reserved. | 
-            <a href="#" className="hover:text-primary-glow ml-1">Privacy Policy</a> | 
-            <a href="#" className="hover:text-primary-glow ml-1">Terms of Service</a> | 
-            <a href="#" className="hover:text-primary-glow ml-1">Accessibility</a>
-          </p>
+        {/* Disclaimer */}
+        <div className="border-t border-gray-600 mt-6 pt-6">
+          <div className="bg-gray-800 p-4 rounded-lg mb-6">
+            <h4 className="font-semibold text-primary-glow mb-2">Important Disclaimer</h4>
+            <p className="text-sm text-gray-300">
+              This website is not affiliated with, endorsed by, or sponsored by any vision test brand or website. 
+              All tests are provided for informational and screening purposes only. Results should not replace 
+              professional eye care or comprehensive eye examinations by licensed optometrists or ophthalmologists.
+            </p>
+          </div>
+          
+          <div className="text-center text-sm text-gray-400">
+            <p>&copy; 2024 VisionTest Online. All rights reserved. | 
+              <a href="#" className="hover:text-primary-glow ml-1">Privacy Policy</a> | 
+              <a href="#" className="hover:text-primary-glow ml-1">Terms of Service</a> | 
+              <a href="#" className="hover:text-primary-glow ml-1">Accessibility</a>
+            </p>
+          </div>
         </div>
       </div>
     </footer>

@@ -6,7 +6,7 @@ const ComparisonSection = () => {
   const comparisonData = [
     {
       feature: "Cost",
-      online: "Free - $49",
+      online: "100% Free",
       traditional: "$150 - $400",
       winner: "online"
     },

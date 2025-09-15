@@ -1,9 +1,23 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Eye, Shield, Clock, Award, CheckCircle } from "lucide-react";
+import { useState } from "react";
 import heroImage from "@/assets/hero-vision-test.jpg";
+import VisionTestModal from "./VisionTestModal";
 
 const HeroSection = () => {
+  const [selectedTest, setSelectedTest] = useState<string | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleTestClick = (testTitle: string) => {
+    setSelectedTest(testTitle);
+    setIsModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setSelectedTest(null);
+    setIsModalOpen(false);
+  };
   return (
     <section id="home" className="relative bg-gradient-hero text-primary-foreground py-20 overflow-hidden">
       {/* Background Image Overlay */}
@@ -44,10 +58,20 @@ const HeroSection = () => {
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button size="lg" variant="hero" className="text-lg px-8 py-4">
+              <Button 
+                size="lg" 
+                variant="hero" 
+                className="text-lg px-8 py-4"
+                onClick={() => handleTestClick('20/20 Vision Test Online')}
+              >
                 Start Free Vision Test
               </Button>
-              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-primary text-lg px-8 py-4">
+              <Button 
+                size="lg" 
+                variant="outline" 
+                className="border-white text-white hover:bg-white hover:text-primary text-lg px-8 py-4"
+                onClick={() => document.getElementById('vision-tests')?.scrollIntoView({ behavior: 'smooth' })}
+              >
                 Learn More
               </Button>
             </div>
@@ -98,7 +122,11 @@ const HeroSection = () => {
                   </div>
                 </div>
 
-                <Button className="w-full" variant="hero">
+                <Button 
+                  className="w-full" 
+                  variant="hero"
+                  onClick={() => handleTestClick('20/20 Vision Test Online')}
+                >
                   Begin Your Free Test Now
                 </Button>
 
@@ -109,6 +137,15 @@ const HeroSection = () => {
             </Card>
           </div>
         </div>
+
+        {/* Test Modal */}
+        {selectedTest && (
+          <VisionTestModal
+            isOpen={isModalOpen}
+            onClose={handleCloseModal}
+            testType={selectedTest}
+          />
+        )}
       </div>
     </section>
   );
