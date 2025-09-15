@@ -3,7 +3,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-import { CheckCircle, Download, Eye, Palette, Target, Car } from "lucide-react";
+import { CheckCircle, Download, Eye, Palette, Target, Car, Glasses, Monitor } from "lucide-react";
 
 interface VisionTestModalProps {
   isOpen: boolean;
@@ -20,25 +20,43 @@ const VisionTestModal = ({ isOpen, onClose, testType }: VisionTestModalProps) =>
       icon: Eye,
       title: '20/20 Visual Acuity Test',
       description: 'Test your visual sharpness with standardized Snellen charts',
-      instructions: 'Position yourself 20 feet from your screen and read the letters clearly'
+      instructions: 'Position yourself 20 feet from your screen and read the letters clearly',
+      testContent: 'snellen'
     },
     'Color Vision Test Online': {
       icon: Palette,
       title: 'Color Vision Assessment',
       description: 'Detect color blindness using Ishihara plates',
-      instructions: 'Look at each color pattern and identify the numbers you see'
+      instructions: 'Look at each color pattern and identify the numbers you see',
+      testContent: 'ishihara'
     },
     'Peripheral Vision Test': {
       icon: Target,
       title: 'Peripheral Vision Field Test',
       description: 'Assess your side vision and visual field',
-      instructions: 'Focus on the center point and indicate when you see objects appear'
+      instructions: 'Focus on the center point and indicate when you see objects appear',
+      testContent: 'peripheral'
     },
     'DMV Vision Test Online': {
       icon: Car,
       title: 'DMV Compliance Vision Test',
       description: 'Official DMV-approved vision testing for license renewal',
-      instructions: 'Complete the visual acuity test to meet DMV requirements'
+      instructions: 'Complete the visual acuity test to meet DMV requirements',
+      testContent: 'dmv'
+    },
+    'Prescription Vision Test': {
+      icon: Glasses,
+      title: 'Prescription Refraction Test',
+      description: 'Determine your glasses prescription with advanced refraction testing',
+      instructions: 'Compare lens options and select the clearest vision',
+      testContent: 'prescription'
+    },
+    'Near Vision Test Online': {
+      icon: Monitor,
+      title: 'Near Vision Reading Test',
+      description: 'Assess your reading vision and near visual acuity',
+      instructions: 'Read the text at normal reading distance (14-16 inches)',
+      testContent: 'near'
     }
   };
 
@@ -156,14 +174,97 @@ Please consult an eye care professional for comprehensive eye health evaluation.
                   <Progress value={progress} className="w-full" />
                 </div>
 
-                {/* Simulated test content */}
+                {/* Dynamic test content based on test type */}
                 <div className="bg-white border-2 border-dashed border-border p-8 text-center min-h-[200px] flex items-center justify-center">
-                  <div className="space-y-4">
-                    <div className="text-6xl font-bold text-medical-dark">E</div>
-                    <p className="text-sm text-muted-foreground">
-                      Can you read this letter clearly?
-                    </p>
-                  </div>
+                  {config.testContent === 'snellen' && (
+                    <div className="space-y-4">
+                      <div className="text-8xl font-bold text-medical-dark">E</div>
+                      <div className="text-4xl font-bold text-medical-dark">F P</div>
+                      <div className="text-2xl font-bold text-medical-dark">T O Z</div>
+                      <div className="text-xl font-bold text-medical-dark">L P E D</div>
+                      <p className="text-sm text-muted-foreground mt-4">
+                        Snellen Chart - Read the smallest line you can see clearly
+                      </p>
+                    </div>
+                  )}
+                  
+                  {config.testContent === 'ishihara' && (
+                    <div className="space-y-4">
+                      <div className="w-32 h-32 rounded-full mx-auto relative" style={{
+                        background: 'radial-gradient(circle, #ff6b6b 40%, #4ecdc4 40%)',
+                        backgroundSize: '8px 8px'
+                      }}>
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <span className="text-4xl font-bold text-gray-800">8</span>
+                        </div>
+                      </div>
+                      <p className="text-sm text-muted-foreground">
+                        Ishihara Plate #1 - What number do you see?
+                      </p>
+                    </div>
+                  )}
+                  
+                  {config.testContent === 'peripheral' && (
+                    <div className="space-y-4">
+                      <div className="relative w-48 h-48 border-2 border-gray-300 rounded-full mx-auto">
+                        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-red-500 rounded-full"></div>
+                        <div className="absolute top-4 right-8 w-2 h-2 bg-blue-500 rounded-full animate-pulse"></div>
+                        <div className="absolute bottom-8 left-4 w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                      </div>
+                      <p className="text-sm text-muted-foreground">
+                        Focus on red center dot. Click when you see blue/green dots
+                      </p>
+                    </div>
+                  )}
+                  
+                  {config.testContent === 'dmv' && (
+                    <div className="space-y-4">
+                      <div className="text-6xl font-bold text-medical-dark">H N R K D</div>
+                      <div className="text-4xl font-bold text-medical-dark">C Z V S X</div>
+                      <div className="text-2xl font-bold text-medical-dark">N V Z K R</div>
+                      <p className="text-sm text-muted-foreground mt-4">
+                        DMV Standard Chart - Read line 5 (20/40 requirement)
+                      </p>
+                    </div>
+                  )}
+                  
+                  {config.testContent === 'prescription' && (
+                    <div className="space-y-4">
+                      <div className="flex justify-center space-x-8">
+                        <div className="text-center">
+                          <div className="text-2xl font-bold text-medical-dark">Option A</div>
+                          <div className="text-lg text-gray-600">DEFPOTEC</div>
+                        </div>
+                        <div className="text-center">
+                          <div className="text-2xl font-bold text-medical-dark">Option B</div>
+                          <div className="text-lg text-medical-dark">DEFPOTEC</div>
+                        </div>
+                      </div>
+                      <p className="text-sm text-muted-foreground">
+                        Which option appears clearer? A or B?
+                      </p>
+                    </div>
+                  )}
+                  
+                  {config.testContent === 'near' && (
+                    <div className="space-y-4 max-w-md">
+                      <div className="text-left">
+                        <p className="text-xl font-medium text-medical-dark mb-2">Reading Test</p>
+                        <p className="text-base text-medical-dark mb-2">
+                          The quick brown fox jumps over the lazy dog.
+                        </p>
+                        <p className="text-sm text-medical-dark mb-2">
+                          Pack my box with five dozen liquor jugs.
+                        </p>
+                        <p className="text-xs text-medical-dark">
+                          How quickly daft jumping zebras vex.
+                        </p>
+                      </div>
+                      <p className="text-sm text-muted-foreground">
+                        Read aloud the smallest text you can see clearly
+                      </p>
+                    </div>
+                  )}
                 </div>
               </CardContent>
             </Card>
