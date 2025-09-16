@@ -2,16 +2,33 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X, Eye, Phone, MapPin, Mail } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import VisionTestModal from "./VisionTestModal";
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [selectedTest, setSelectedTest] = useState<string | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleTestClick = (testTitle: string) => {
+    setSelectedTest(testTitle);
+    setIsModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setSelectedTest(null);
+    setIsModalOpen(false);
+  };
+
+  const handleContactClick = () => {
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   const navigation = [
     { name: "Home", href: "#home" },
     { name: "Vision Tests", href: "#vision-tests" },
     { name: "About", href: "#about" },
     { name: "FAQ", href: "#faq" },
-    { name: "Contact", href: "#contact" },
+    { name: "Contact", href: "#contact", onClick: handleContactClick },
   ];
 
   return (
@@ -53,12 +70,16 @@ const Header = () => {
               <a
                 key={item.name}
                 href={item.href}
-                className="text-medical-dark hover:text-primary transition-colors duration-200 font-medium"
+                onClick={item.onClick}
+                className="text-medical-dark hover:text-primary transition-colors duration-200 font-medium cursor-pointer"
               >
                 {item.name}
               </a>
             ))}
-            <Button className="bg-gradient-primary text-primary-foreground hover:shadow-hover transition-all duration-300">
+            <Button 
+              className="bg-gradient-primary text-primary-foreground hover:shadow-hover transition-all duration-300"
+              onClick={() => handleTestClick('20/20 Vision Test Online')}
+            >
               Start Free Test
             </Button>
           </nav>
@@ -83,7 +104,10 @@ const Header = () => {
                       {item.name}
                     </a>
                   ))}
-                  <Button className="bg-gradient-primary text-primary-foreground w-full">
+                  <Button 
+                    className="bg-gradient-primary text-primary-foreground w-full"
+                    onClick={() => handleTestClick('20/20 Vision Test Online')}
+                  >
                     Start Free Test
                   </Button>
                 </div>
@@ -92,6 +116,15 @@ const Header = () => {
           </div>
         </div>
       </div>
+      
+      {/* Test Modal */}
+      {selectedTest && (
+        <VisionTestModal
+          isOpen={isModalOpen}
+          onClose={handleCloseModal}
+          testType={selectedTest}
+        />
+      )}
     </header>
   );
 };

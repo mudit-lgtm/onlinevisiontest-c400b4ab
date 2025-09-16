@@ -1,6 +1,21 @@
 import { Eye, Phone, Mail, MapPin, Shield, Award, Clock } from "lucide-react";
+import { useState } from "react";
+import VisionTestModal from "./VisionTestModal";
 
 const Footer = () => {
+  const [selectedTest, setSelectedTest] = useState<string | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleTestClick = (testTitle: string) => {
+    setSelectedTest(testTitle);
+    setIsModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setSelectedTest(null);
+    setIsModalOpen(false);
+  };
+
   return (
     <footer className="bg-medical-dark text-primary-foreground">
       <div className="container mx-auto px-4 py-12">
@@ -25,12 +40,12 @@ const Footer = () => {
           <div>
             <h3 className="text-lg font-semibold mb-4">Vision Tests</h3>
             <ul className="space-y-2 text-sm">
-              <li><a href="#" className="hover:text-primary-glow transition-colors">Free Online Vision Test</a></li>
-              <li><a href="#" className="hover:text-primary-glow transition-colors">20/20 Vision Test</a></li>
-              <li><a href="#" className="hover:text-primary-glow transition-colors">Color Vision Test</a></li>
-              <li><a href="#" className="hover:text-primary-glow transition-colors">DMV Vision Test</a></li>
-              <li><a href="#" className="hover:text-primary-glow transition-colors">Peripheral Vision Test</a></li>
-              <li><a href="#" className="hover:text-primary-glow transition-colors">Near Vision Test</a></li>
+              <li><button onClick={() => handleTestClick('20/20 Vision Test Online')} className="hover:text-primary-glow transition-colors text-left">Free Online Vision Test</button></li>
+              <li><button onClick={() => handleTestClick('20/20 Vision Test Online')} className="hover:text-primary-glow transition-colors text-left">20/20 Vision Test</button></li>
+              <li><button onClick={() => handleTestClick('Color Vision Test Online')} className="hover:text-primary-glow transition-colors text-left">Color Vision Test</button></li>
+              <li><button onClick={() => handleTestClick('DMV Vision Test Online')} className="hover:text-primary-glow transition-colors text-left">DMV Vision Test</button></li>
+              <li><button onClick={() => handleTestClick('Peripheral Vision Test')} className="hover:text-primary-glow transition-colors text-left">Peripheral Vision Test</button></li>
+              <li><button onClick={() => handleTestClick('Near Vision Test Online')} className="hover:text-primary-glow transition-colors text-left">Near Vision Test</button></li>
             </ul>
           </div>
 
@@ -47,9 +62,9 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Contact Info */}
-          <div>
-            <h3 className="text-lg font-semibold mb-4">Contact</h3>
+        {/* Contact Info */}
+        <div id="contact">
+          <h3 className="text-lg font-semibold mb-4">Contact</h3>
             <div className="space-y-3 text-sm">
               <div className="flex items-center space-x-2">
                 <Phone className="w-4 h-4 text-primary-glow" />
@@ -105,7 +120,7 @@ const Footer = () => {
           </div>
           
           <div className="text-center text-sm text-gray-400">
-            <p>&copy; 2024 VisionTest Online. All rights reserved. | 
+            <p>&copy; 2025 VisionTest Online. All rights reserved. | 
               <a href="#" className="hover:text-primary-glow ml-1">Privacy Policy</a> | 
               <a href="#" className="hover:text-primary-glow ml-1">Terms of Service</a> | 
               <a href="#" className="hover:text-primary-glow ml-1">Accessibility</a>
@@ -113,6 +128,15 @@ const Footer = () => {
           </div>
         </div>
       </div>
+      
+      {/* Test Modal */}
+      {selectedTest && (
+        <VisionTestModal
+          isOpen={isModalOpen}
+          onClose={handleCloseModal}
+          testType={selectedTest}
+        />
+      )}
     </footer>
   );
 };

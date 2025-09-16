@@ -3,8 +3,23 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Shield, Award, Eye, Users, Clock, CheckCircle, Star, Globe } from "lucide-react";
 import trustBadges from "@/assets/trust-badges.jpg";
+import { useState } from "react";
+import VisionTestModal from "./VisionTestModal";
 
 const AboutSection = () => {
+  const [selectedTest, setSelectedTest] = useState<string | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleTestClick = (testTitle: string) => {
+    setSelectedTest(testTitle);
+    setIsModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setSelectedTest(null);
+    setIsModalOpen(false);
+  };
+
   const stats = [
     { label: "Test Accuracy", value: 99.5, color: "text-trust-green" },
     { label: "User Satisfaction", value: 98.2, color: "text-primary" },
@@ -78,7 +93,11 @@ const AboutSection = () => {
               </div>
             </div>
 
-            <Button size="lg" variant="hero">
+            <Button 
+              size="lg" 
+              variant="hero"
+              onClick={() => document.getElementById('vision-tests')?.scrollIntoView({ behavior: 'smooth' })}
+            >
               Learn More About Our Technology
             </Button>
           </div>
@@ -196,6 +215,15 @@ const AboutSection = () => {
             </div>
           </div>
         </div>
+        
+        {/* Test Modal */}
+        {selectedTest && (
+          <VisionTestModal
+            isOpen={isModalOpen}
+            onClose={handleCloseModal}
+            testType={selectedTest}
+          />
+        )}
       </div>
     </section>
   );
