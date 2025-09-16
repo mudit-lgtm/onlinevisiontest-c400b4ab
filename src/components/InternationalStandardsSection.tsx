@@ -1,6 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Globe, Award, Shield, CheckCircle } from "lucide-react";
+import { Globe, Award, Shield, CheckCircle, Eye, Palette } from "lucide-react";
 
 const InternationalStandardsSection = () => {
   const visionStandards = [
@@ -104,43 +104,49 @@ const InternationalStandardsSection = () => {
       country: "United States",
       standard: "Snellen 20/20",
       drivingRequirement: "20/40",
-      colorTest: "Ishihara",
-      agency: "ANSI Z80.1"
+      colorTest: "Ishihara 38 plates",
+      agency: "ANSI Z80.1",
+      peripheralReq: "140° horizontal"
     },
     {
-      country: "United Kingdom",
+      country: "United Kingdom", 
       standard: "Snellen 6/6",
       drivingRequirement: "6/12",
-      colorTest: "Ishihara",
-      agency: "DVLA Standards"
+      colorTest: "Ishihara 24 plates",
+      agency: "DVLA Standards",
+      peripheralReq: "120° horizontal"
     },
     {
       country: "Canada",
       standard: "Snellen 20/20",
       drivingRequirement: "20/50",
-      colorTest: "Ishihara",
-      agency: "CAN/CSA-Z94.3"
+      colorTest: "Ishihara/D-15",
+      agency: "CAN/CSA-Z94.3",
+      peripheralReq: "150° horizontal"
     },
     {
       country: "Australia",
       standard: "Snellen 6/6",
       drivingRequirement: "6/12",
       colorTest: "Ishihara/D-15",
-      agency: "Austroads"
+      agency: "Austroads Guide",
+      peripheralReq: "110° horizontal"
     },
     {
       country: "European Union",
       standard: "LogMAR 0.0",
       drivingRequirement: "0.5 decimal",
-      colorTest: "Ishihara",
-      agency: "ISO 8596"
+      colorTest: "Ishihara/Farnsworth",
+      agency: "ISO 8596",
+      peripheralReq: "120° horizontal"
     },
     {
       country: "Japan",
       standard: "Landolt C 1.0",
       drivingRequirement: "0.7 decimal",
-      colorTest: "Ishihara",
-      agency: "JIS T 7309"
+      colorTest: "Ishihara (Japanese)",
+      agency: "JIS T 7309",
+      peripheralReq: "140° horizontal"
     }
   ];
 
@@ -165,27 +171,120 @@ const InternationalStandardsSection = () => {
           </h3>
           
           <div className="overflow-x-auto">
-            <div className="bg-white rounded-lg shadow-card min-w-[800px]">
-              <div className="grid grid-cols-6 gap-2 p-4 bg-primary text-primary-foreground rounded-t-lg text-sm font-semibold">
+            <div className="bg-white rounded-lg shadow-card min-w-[1000px]">
+              <div className="grid grid-cols-7 gap-2 p-4 bg-primary text-primary-foreground rounded-t-lg text-sm font-semibold">
                 <div>Test Type</div>
                 <div>US Standard</div>
                 <div>Metric Standard</div>
                 <div>DMV Requirement</div>
                 <div>International Norm</div>
+                <div>Normal Range</div>
                 <div>Description</div>
               </div>
               
               {visionStandards.map((standard, index) => (
-                <div key={index} className={`grid grid-cols-6 gap-2 p-4 border-b border-border text-sm ${index % 2 === 0 ? 'bg-gray-50' : 'bg-white'}`}>
+                <div key={index} className={`grid grid-cols-7 gap-2 p-4 border-b border-border text-sm ${index % 2 === 0 ? 'bg-gray-50' : 'bg-white'}`}>
                   <div className="font-semibold text-medical-dark">{standard.testType}</div>
                   <div className="text-primary font-medium">{standard.usStandard}</div>
                   <div className="text-muted-foreground">{standard.metricStandard}</div>
                   <div className="text-trust-green">{standard.dmvRequirement}</div>
                   <div className="text-muted-foreground">{standard.internationalNorm}</div>
+                  <div className="text-medical-dark font-medium">
+                    {standard.testType === 'Visual Acuity' && '20/15 to 20/25'}
+                    {standard.testType === 'Color Vision' && '12-14/14 plates'}
+                    {standard.testType === 'Peripheral Vision' && '140-170°'}
+                    {standard.testType === 'Near Vision' && 'J1-J2 (Jaeger)'}
+                    {standard.testType === 'Contrast Sensitivity' && '1.5-2.0 Log CS'}
+                    {standard.testType === 'Binocular Vision' && '40-60 arc sec'}
+                  </div>
                   <div className="text-muted-foreground">{standard.description}</div>
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+
+        {/* Detailed Test Parameters Table */}
+        <div className="mb-16">
+          <h3 className="text-2xl font-bold text-medical-dark mb-8 text-center">
+            Detailed Test Parameters & Scoring
+          </h3>
+          
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {/* Visual Acuity Details */}
+            <Card className="shadow-card">
+              <CardHeader>
+                <CardTitle className="text-lg text-medical-dark flex items-center space-x-2">
+                  <Eye className="w-5 h-5 text-primary" />
+                  <span>Visual Acuity Testing</span>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3 text-sm">
+                  <div className="flex justify-between border-b pb-2">
+                    <span className="font-medium">Snellen Result</span>
+                    <span className="font-medium">Interpretation</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>20/15</span>
+                    <span className="text-trust-green">Better than normal</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>20/20</span>
+                    <span className="text-trust-green">Normal vision</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>20/25</span>
+                    <span className="text-medical-dark">Slight blur</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>20/40</span>
+                    <span className="text-yellow-600">DMV minimum</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>20/200</span>
+                    <span className="text-red-600">Legal blindness</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Color Vision Details */}
+            <Card className="shadow-card">
+              <CardHeader>
+                <CardTitle className="text-lg text-medical-dark flex items-center space-x-2">
+                  <Palette className="w-5 h-5 text-primary" />
+                  <span>Color Vision Assessment</span>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3 text-sm">
+                  <div className="flex justify-between border-b pb-2">
+                    <span className="font-medium">Plates Correct</span>
+                    <span className="font-medium">Color Vision Status</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>13-14/14</span>
+                    <span className="text-trust-green">Normal</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>10-12/14</span>
+                    <span className="text-medical-dark">Mild deficiency</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>6-9/14</span>
+                    <span className="text-yellow-600">Moderate deficiency</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>&lt;6/14</span>
+                    <span className="text-red-600">Severe deficiency</span>
+                  </div>
+                  <div className="text-xs text-muted-foreground pt-2">
+                    *Red-green deficiency affects 8% of men, 0.5% of women
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         </div>
 
@@ -250,6 +349,10 @@ const InternationalStandardsSection = () => {
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Color Test:</span>
                       <span className="font-medium text-medical-dark">{country.colorTest}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Peripheral:</span>
+                      <span className="font-medium text-primary">{country.peripheralReq}</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Authority:</span>
