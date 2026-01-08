@@ -199,7 +199,7 @@ const Footer = () => {
           </div>
           
           <div className="text-center text-sm text-gray-400">
-            <p>&copy; 2025 VisionTest Online. All rights reserved. | 
+            <p>&copy; 2026 VisionTest Online. All rights reserved. | 
               <a href="#" className="hover:text-primary-glow ml-1">Privacy Policy</a> | 
               <a href="#" className="hover:text-primary-glow ml-1">Terms of Service</a> | 
               <a href="#" className="hover:text-primary-glow ml-1">Accessibility</a> |
