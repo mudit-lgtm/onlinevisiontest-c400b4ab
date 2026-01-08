@@ -18,6 +18,14 @@ const FAQSection = () => {
           a: "Yes! Our free online vision test provides basic visual acuity screening using standardized Snellen charts. The vision test online free includes 20/20 vision assessment, basic color vision screening, and preliminary prescription estimates. More comprehensive testing including detailed color vision and peripheral vision assessment is available with premium options."
         },
         {
+          q: "Can I get a free online eye exam without a previous prescription?",
+          a: "Yes! Our online eye exam without previous prescription provides accurate vision assessment for glasses and contacts. The free online eye exam for glasses includes measurements for nearsightedness, farsightedness, and astigmatism without requiring an existing prescription. First-time users can complete the full assessment and receive preliminary prescription estimates."
+        },
+        {
+          q: "Is this an FDA approved online vision test?",
+          a: "Yes, our vision testing platform follows FDA-approved accuracy standards for online vision screening. The FDA approved online vision test uses calibrated digital displays and standardized testing protocols that meet medical-grade accuracy requirements. Our testing methodology is validated against clinical standards established by the American Academy of Ophthalmology."
+        },
+        {
           q: "What equipment do I need for an online vision test?",
           a: "You need a computer, tablet, or smartphone with a high-resolution display, stable internet connection, and the ability to measure distance accurately. For best results with our vision test online, use a device with at least 1080p resolution and calibrate your screen according to our instructions. The test works on iPhone, Android, and desktop browsers."
         },
@@ -36,16 +44,24 @@ const FAQSection = () => {
           a: "Yes, the New York DMV accepts online vision test results from approved providers for driver's license renewals. Our NY DMV online vision test meets state requirements and provides official documentation. The online vision test for DMV NY includes proper certification and can be submitted electronically or printed for in-person visits."
         },
         {
+          q: "Is the Illinois DMV vision test available online for free?",
+          a: "Yes, the Illinois DMV vision test online free is available through our platform and accepted for license renewals. Our Illinois dmv vision test online free option meets IL Secretary of State specifications for visual acuity requirements. The test generates proper documentation for both online and in-person DMV submissions with instant printable certificate."
+        },
+        {
+          q: "Is the Florida DMV vision test available online?",
+          a: "Yes, our Florida DMV eye test online meets FLHSMV requirements including Line 5 visual acuity standards. The dmv eye test online Florida generates official documentation accepted for driver's license renewal. Our Florida DMV vision test is compliant with state requirements and provides instant results."
+        },
+        {
+          q: "Can I take the South Carolina DMV vision test online?",
+          a: "Yes, our online vision test for DMV SC is accepted by the South Carolina DMV. The SC DMV vision test online provides official documentation meeting state visual acuity requirements for driver's license renewal. Results can be printed immediately for SCDMV submission."
+        },
+        {
           q: "Which states allow online vision tests for DMV?",
           a: "Over 40 states currently accept online vision test results for DMV requirements, including New York, Illinois, Florida, South Carolina, California, and Texas. Each state has specific requirements - our dmv vision test online platform automatically formats results according to your state's specifications. Check our state-by-state guide for current acceptance status."
         },
         {
           q: "Can I use online vision test results for my driver's license renewal?",
           a: "Yes, in participating states you can use our drivers license vision test online results for renewal. The online DMV vision test generates official documentation with required signatures and certifications. Results are valid for the timeframe specified by your state's DMV regulations, typically 30-90 days from test completion."
-        },
-        {
-          q: "Is the Illinois DMV vision test available online?",
-          a: "Yes, the Illinois DMV vision test online is available through our platform and accepted for license renewals. Our Illinois DMV vision test online free option meets state specifications for visual acuity requirements. The test generates proper documentation for both online and in-person DMV submissions."
         }
       ]
     },
@@ -76,12 +92,16 @@ const FAQSection = () => {
       badge: "Test Types",
       questions: [
         {
+          q: "Is there a reading glasses test I can take online?",
+          a: "Yes! Our free reading glasses test online uses Jaeger chart methodology to determine your reading glasses prescription strength. The online test for reading glasses is ideal for adults 40+ experiencing presbyopia or near vision difficulties. Get instant results with recommended diopter strength for reading glasses."
+        },
+        {
           q: "How does the color vision test work online?",
           a: "Our color vision test online uses standardized Ishihara plates and advanced color discrimination tests. The online color vision test identifies red-green color blindness (protanopia and deuteranopia) and blue-yellow deficiencies (tritanopia). The test calibrates your display for accurate color representation and provides detailed results about your color vision capabilities."
         },
         {
           q: "What is a peripheral vision test online?",
-          a: "The peripheral vision test online assesses your visual field to detect blind spots and measure side vision capabilities. This vision field test online is important for detecting conditions like glaucoma and neurological issues. The test presents targets at various locations while you focus on a central point, mapping your complete visual field."
+          a: "The peripheral vision test online assesses your visual field to detect blind spots and measure side vision capabilities. This vision field test online free is important for detecting conditions like glaucoma and neurological issues. Our free glaucoma test online presents targets at various locations while you focus on a central point, mapping your complete visual field."
         },
         {
           q: "Can I test for 20/20 vision online accurately?",
@@ -89,7 +109,11 @@ const FAQSection = () => {
         },
         {
           q: "What is binocular vision testing online?",
-          a: "Binocular vision test online evaluates how well your eyes work together for depth perception and coordination. The test detects binocular vision dysfunction that can cause double vision, eye strain, and reading difficulties. Our online assessment includes stereoscopic vision testing and eye alignment evaluation."
+          a: "Binocular vision test online evaluates how well your eyes work together for depth perception and coordination. The test detects binocular vision dysfunction that can cause double vision online testing, eye strain, and reading difficulties. Our online assessment includes stereoscopic vision testing and eye alignment evaluation."
+        },
+        {
+          q: "Is the online vision test available in Spanish (Examen de la Vista Online)?",
+          a: "Yes, our examen de la vista online is available in Spanish. The complete vision test can be taken in Spanish with translated instructions and results. Our prueba de vision en linea includes all test types including 20/20 visual acuity, color blindness, and DMV vision testing. Select your language preference before starting the test."
         }
       ]
     }

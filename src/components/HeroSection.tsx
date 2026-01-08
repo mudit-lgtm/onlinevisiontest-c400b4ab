@@ -31,12 +31,13 @@ const HeroSection = () => {
           {/* Left Content */}
           <div className="space-y-8">
             <div className="space-y-4">
-              <h1 className="text-4xl md:text-6xl font-bold leading-tight">
-                Free Online Vision Test - FDA Approved
+            <h1 className="text-4xl md:text-6xl font-bold leading-tight">
+                Free Online Vision Test & DMV Eye Exam - FDA Approved
               </h1>
               <p className="text-xl md:text-2xl text-blue-100">
-                Professional vision screening from the comfort of your home. 
-                Get accurate results for DMV, prescription glasses, and comprehensive eye health assessment.
+                Illinois DMV vision test online free, FL, NY & SC DMV eye test online. 
+                Get FDA-approved vision screening with instant printable certificate. 
+                Free eye exam online for glasses prescription and 20/20 visual acuity assessment.
               </p>
             </div>
 
