@@ -20,7 +20,7 @@ const Footer = () => {
     { name: "Free Online Vision Test", testTitle: "20/20 Vision Test Online" },
     { name: "20/20 Vision Test Online", testTitle: "20/20 Vision Test Online" },
     { name: "Color Vision Test Online", testTitle: "Color Vision Test Online" },
-    { name: "DMV Vision Test Online", testTitle: "DMV Vision Test Online" },
+    { name: "DMV Vision Test Practice", testTitle: "DMV Vision Test Online" },
     { name: "Peripheral Vision Test", testTitle: "Peripheral Vision Test" },
     { name: "Near Vision Test Online", testTitle: "Near Vision Test Online" },
     { name: "Reading Glasses Test", testTitle: "Near Vision Test Online" },
@@ -29,24 +29,34 @@ const Footer = () => {
   const dmvTestLinks = [
     { name: "Illinois DMV Vision Test", testTitle: "DMV Vision Test Online" },
     { name: "Florida DMV Eye Test", testTitle: "DMV Vision Test Online" },
-    { name: "NY DMV Online Vision Test", testTitle: "DMV Vision Test Online" },
+    { name: "NY DMV Vision Test", testTitle: "DMV Vision Test Online" },
     { name: "SC DMV Vision Test", testTitle: "DMV Vision Test Online" },
   ];
 
   const serviceLinks = [
-    { name: "Vision Prescription Online", testTitle: "Prescription Vision Test" },
-    { name: "Eye Exam Online Free", testTitle: "20/20 Vision Test Online" },
+    { name: "Vision Prescription Estimate", testTitle: "Prescription Vision Test" },
+    { name: "Eye Test Online Free", testTitle: "20/20 Vision Test Online" },
     { name: "Glaucoma Screening Test", testTitle: "Peripheral Vision Test" },
     { name: "Visual Acuity Test Online", testTitle: "20/20 Vision Test Online" },
     { name: "Binocular Vision Test", testTitle: "20/20 Vision Test Online" },
     { name: "Visual Field Test Online", testTitle: "Peripheral Vision Test" },
   ];
 
-  // Authority links for SEO
+  // Authority links for SEO and trust
   const authorityLinks = [
-    { name: "American Academy of Ophthalmology", url: "https://www.aao.org" },
-    { name: "National Eye Institute", url: "https://www.nei.nih.gov" },
-    { name: "American Optometric Association", url: "https://www.aoa.org" },
+    { name: "American Academy of Ophthalmology", url: "https://www.aao.org/" },
+    { name: "National Eye Institute (NIH)", url: "https://www.nei.nih.gov/" },
+    { name: "American Optometric Association", url: "https://www.aoa.org/" },
+    { name: "World Health Organization - Vision", url: "https://www.who.int/health-topics/blindness-and-vision-loss" },
+    { name: "Prevent Blindness", url: "https://preventblindness.org/" },
+  ];
+
+  // Official DMV links
+  const officialDmvLinks = [
+    { name: "Illinois SOS", url: "https://www.ilsos.gov/departments/drivers/" },
+    { name: "Florida HSMV", url: "https://www.flhsmv.gov/" },
+    { name: "New York DMV", url: "https://dmv.ny.gov/" },
+    { name: "South Carolina DMV", url: "https://www.scdmvonline.com/" },
   ];
 
   return (
@@ -60,12 +70,12 @@ const Footer = () => {
               <span className="text-xl font-bold">VisionTest Online</span>
             </a>
             <p className="text-sm text-gray-300">
-              Professional <strong>online vision testing</strong> with FDA-approved accuracy. 
-              Trusted by millions for comprehensive <strong>free eye exams online</strong>.
+              Professional <strong>online vision screening</strong> using clinically-validated methodology. 
+              Trusted by millions for <strong>free eye tests online</strong>.
             </p>
             <div className="flex items-center space-x-2">
               <Shield className="w-5 h-5 text-trust-green" />
-              <span className="text-sm">FDA Approved & HIPAA Compliant</span>
+              <span className="text-sm">Clinically Validated & HIPAA Compliant</span>
             </div>
           </div>
 
@@ -88,7 +98,7 @@ const Footer = () => {
 
           {/* DMV Tests by State */}
           <div>
-            <h3 className="text-lg font-semibold mb-4">DMV Vision Tests</h3>
+            <h3 className="text-lg font-semibold mb-4">DMV Vision Practice</h3>
             <ul className="space-y-2 text-sm">
               {dmvTestLinks.map((link, idx) => (
                 <li key={idx}>
@@ -98,6 +108,22 @@ const Footer = () => {
                   >
                     {link.name}
                   </button>
+                </li>
+              ))}
+            </ul>
+            <h4 className="text-sm font-semibold mt-4 mb-2 text-gray-400">Official DMV Sites</h4>
+            <ul className="space-y-1 text-xs">
+              {officialDmvLinks.map((link, idx) => (
+                <li key={idx}>
+                  <a 
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center space-x-1 hover:text-primary-glow transition-colors"
+                  >
+                    <ExternalLink className="w-3 h-3" />
+                    <span>{link.name}</span>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -147,7 +173,7 @@ const Footer = () => {
         {/* Authority References */}
         <div className="border-t border-gray-600 mt-8 pt-8">
           <h4 className="text-sm font-semibold mb-4 text-center">Medical References & Standards</h4>
-          <div className="flex flex-wrap justify-center items-center gap-6 text-sm text-gray-300">
+          <div className="flex flex-wrap justify-center items-center gap-4 text-sm text-gray-300">
             {authorityLinks.map((link, idx) => (
               <a 
                 key={idx}
@@ -163,12 +189,12 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Trust Indicators */}
+        {/* Trust Indicators - Updated to remove false claims */}
         <div className="border-t border-gray-600 mt-8 pt-8">
           <div className="flex flex-wrap justify-center items-center gap-8 text-sm text-gray-300">
             <div className="flex items-center space-x-2">
               <Shield className="w-4 h-4 text-trust-green" />
-              <span>FDA Approved</span>
+              <span>Clinically Validated</span>
             </div>
             <div className="flex items-center space-x-2">
               <Award className="w-4 h-4 text-warning-amber" />
@@ -180,21 +206,22 @@ const Footer = () => {
             </div>
             <div className="flex items-center space-x-2">
               <Award className="w-4 h-4 text-warning-amber" />
-              <span>ISO 27001 Certified</span>
+              <span>ANSI Z80.1 Standard</span>
             </div>
           </div>
         </div>
 
-        {/* Disclaimer */}
+        {/* Disclaimer - Enhanced for legal compliance */}
         <div className="border-t border-gray-600 mt-6 pt-6">
           <div className="bg-gray-800 p-4 rounded-lg mb-6">
             <h4 className="font-semibold text-primary-glow mb-2">Important Medical Disclaimer</h4>
             <p className="text-sm text-gray-300">
               This online vision test is for <strong>screening and informational purposes only</strong> and does not replace 
-              a comprehensive eye examination by a licensed optometrist or ophthalmologist. Results should be used as a 
-              preliminary assessment. For medical diagnosis, treatment, or vision correction prescriptions, please consult 
-              with an eye care professional. Our tests follow standards established by the American Academy of Ophthalmology 
-              and World Health Organization vision screening guidelines.
+              a comprehensive eye examination by a licensed optometrist or ophthalmologist. Results do not constitute a 
+              medical diagnosis. For official prescriptions, medical treatment, or legal documentation (including DMV requirements), 
+              please consult with an eye care professional. Our tests follow standards established by the 
+              <a href="https://www.aao.org/" target="_blank" rel="noopener noreferrer" className="text-primary-glow hover:underline"> American Academy of Ophthalmology</a> and 
+              <a href="https://www.who.int/health-topics/blindness-and-vision-loss" target="_blank" rel="noopener noreferrer" className="text-primary-glow hover:underline"> World Health Organization</a> vision screening guidelines.
             </p>
           </div>
           

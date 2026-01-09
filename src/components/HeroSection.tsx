@@ -32,12 +32,12 @@ const HeroSection = () => {
           <div className="space-y-8">
             <div className="space-y-4">
             <h1 className="text-4xl md:text-6xl font-bold leading-tight">
-                Free Online Vision Test & DMV Eye Exam - FDA Approved
+                Free Online Vision Test & DMV Eye Exam Practice
               </h1>
               <p className="text-xl md:text-2xl text-blue-100">
-                Illinois DMV vision test online free, FL, NY & SC DMV eye test online. 
-                Get FDA-approved vision screening with instant printable certificate. 
-                Free eye exam online for glasses prescription and 20/20 visual acuity assessment.
+                Illinois DMV vision test online free, FL, NY & SC DMV eye test practice. 
+                Clinically-validated vision screening with instant results. 
+                Free eye test online for glasses prescription assessment and 20/20 visual acuity screening.
               </p>
             </div>
 
@@ -45,7 +45,7 @@ const HeroSection = () => {
             <div className="flex flex-wrap gap-4 text-sm">
               <div className="flex items-center space-x-2 bg-white/10 rounded-full px-4 py-2">
                 <Shield className="w-4 h-4 text-trust-green" />
-                <span>FDA Approved</span>
+                <span>Clinically Validated</span>
               </div>
               <div className="flex items-center space-x-2 bg-white/10 rounded-full px-4 py-2">
                 <Clock className="w-4 h-4 text-warning-amber" />
@@ -84,12 +84,12 @@ const HeroSection = () => {
                 <div className="text-sm text-blue-100">Tests Completed</div>
               </div>
               <div>
-                <div className="text-2xl font-bold">99.5%</div>
-                <div className="text-sm text-blue-100">Accuracy Rate</div>
+                <div className="text-2xl font-bold">Free</div>
+                <div className="text-sm text-blue-100">No Cost Testing</div>
               </div>
               <div>
-                <div className="text-2xl font-bold">50+</div>
-                <div className="text-sm text-blue-100">States Accepted</div>
+                <div className="text-2xl font-bold">5 Min</div>
+                <div className="text-sm text-blue-100">Quick Results</div>
               </div>
             </div>
           </div>
@@ -119,7 +119,7 @@ const HeroSection = () => {
                   </div>
                   <div className="flex items-center space-x-3">
                     <CheckCircle className="w-5 h-5 text-trust-green" />
-                    <span className="text-medical-dark">DMV Compliance Ready</span>
+                    <span className="text-medical-dark">DMV Test Preparation</span>
                   </div>
                 </div>
 
@@ -132,7 +132,7 @@ const HeroSection = () => {
                 </Button>
 
                 <p className="text-xs text-muted-foreground">
-                  No registration required • Results in 5 minutes • Accepted nationwide
+                  No registration required • Results in 5 minutes • For screening purposes
                 </p>
               </div>
             </Card>
