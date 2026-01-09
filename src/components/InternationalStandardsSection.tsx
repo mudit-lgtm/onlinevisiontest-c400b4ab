@@ -1,6 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Globe, Award, Shield, CheckCircle, Eye, Palette } from "lucide-react";
+import { Globe, Award, Shield, CheckCircle, Eye, Palette, ExternalLink } from "lucide-react";
 
 const InternationalStandardsSection = () => {
   const visionStandards = [
@@ -54,48 +54,55 @@ const InternationalStandardsSection = () => {
     }
   ];
 
+  // Updated with accurate state DMV requirements from official sources
   const dmvRequirements = [
     {
-      state: "New York",
-      requirement: "20/40 or better",
+      state: "Illinois",
+      requirement: "20/70 or better (both eyes)",
       colorVision: "Not required",
       peripheralVision: "140° horizontal",
-      onlineAccepted: "Yes"
-    },
-    {
-      state: "California",
-      requirement: "20/40 or better",
-      colorVision: "Required",
-      peripheralVision: "140° horizontal", 
-      onlineAccepted: "Yes"
+      notes: "Daylight only if 20/41-20/70",
+      officialLink: "https://www.ilsos.gov/departments/drivers/"
     },
     {
       state: "Florida",
       requirement: "20/40 or better",
       colorVision: "Not required",
       peripheralVision: "130° horizontal",
-      onlineAccepted: "Yes"
+      notes: "Min 20/70 if not correctable",
+      officialLink: "https://www.flhsmv.gov/driver-licenses-id-cards/medical-review/vision-standards/"
+    },
+    {
+      state: "New York",
+      requirement: "20/70 or better",
+      colorVision: "Not required",
+      peripheralVision: "140° horizontal",
+      notes: "Max 20/100 through carrier lens",
+      officialLink: "https://dmv.ny.gov/driver-license/vision-requirements"
+    },
+    {
+      state: "South Carolina",
+      requirement: "20/120 or better",
+      colorVision: "Not required",
+      peripheralVision: "120° horiz, 80° vert",
+      notes: "In better functioning eye",
+      officialLink: "https://www.scdmvonline.com/"
+    },
+    {
+      state: "California",
+      requirement: "20/40 or better",
+      colorVision: "Required",
+      peripheralVision: "140° horizontal",
+      notes: "Each eye tested separately",
+      officialLink: "https://www.dmv.ca.gov/portal/"
     },
     {
       state: "Texas",
       requirement: "20/50 or better",
       colorVision: "Not required",
       peripheralVision: "140° horizontal",
-      onlineAccepted: "Yes"
-    },
-    {
-      state: "Illinois",
-      requirement: "20/40 or better",
-      colorVision: "Not required",
-      peripheralVision: "140° horizontal",
-      onlineAccepted: "Yes"
-    },
-    {
-      state: "South Carolina",
-      requirement: "20/40 or better",
-      colorVision: "Not required", 
-      peripheralVision: "120° horizontal",
-      onlineAccepted: "Yes"
+      notes: "20/70 with restrictions",
+      officialLink: "https://www.dps.texas.gov/section/driver-license"
     }
   ];
 
@@ -150,6 +157,40 @@ const InternationalStandardsSection = () => {
     }
   ];
 
+  // Authority references for outbound links
+  const authorityReferences = [
+    {
+      name: "World Health Organization - Vision",
+      url: "https://www.who.int/health-topics/blindness-and-vision-loss",
+      description: "Global vision health standards and guidelines"
+    },
+    {
+      name: "American Academy of Ophthalmology",
+      url: "https://www.aao.org/",
+      description: "Clinical standards and eye health education"
+    },
+    {
+      name: "National Eye Institute (NIH)",
+      url: "https://www.nei.nih.gov/",
+      description: "Eye disease research and vision information"
+    },
+    {
+      name: "American Optometric Association",
+      url: "https://www.aoa.org/",
+      description: "Optometry standards and doctor locator"
+    },
+    {
+      name: "Prevent Blindness",
+      url: "https://preventblindness.org/",
+      description: "Vision screening guidelines and resources"
+    },
+    {
+      name: "EyeWiki (AAO)",
+      url: "https://eyewiki.org/",
+      description: "Medical reference for eye conditions"
+    }
+  ];
+
   return (
     <section className="py-20 bg-medical-light">
       <div className="container mx-auto px-4">
@@ -159,8 +200,8 @@ const InternationalStandardsSection = () => {
             International Vision Testing Standards
           </h2>
           <p className="text-xl text-muted-foreground">
-            Our <strong>online vision tests</strong> comply with international standards and 
-            regulations established by leading vision care organizations worldwide.
+            Our <strong>online vision tests</strong> follow international standards and 
+            protocols established by leading vision care organizations worldwide.
           </p>
         </div>
 
@@ -239,7 +280,7 @@ const InternationalStandardsSection = () => {
                   </div>
                   <div className="flex justify-between">
                     <span>20/40</span>
-                    <span className="text-yellow-600">DMV minimum</span>
+                    <span className="text-yellow-600">DMV minimum (most states)</span>
                   </div>
                   <div className="flex justify-between">
                     <span>20/200</span>
@@ -288,32 +329,43 @@ const InternationalStandardsSection = () => {
           </div>
         </div>
 
-        {/* DMV Requirements by State */}
+        {/* DMV Requirements by State with Official Links */}
         <div className="mb-16">
           <h3 className="text-2xl font-bold text-medical-dark mb-8 text-center">
             DMV Vision Requirements by State
           </h3>
+          <p className="text-center text-muted-foreground mb-6 max-w-2xl mx-auto">
+            Official visual acuity requirements for driver's licenses. Click state links for official DMV information.
+          </p>
           
           <div className="overflow-x-auto">
-            <div className="bg-white rounded-lg shadow-card min-w-[700px]">
-              <div className="grid grid-cols-5 gap-2 p-4 bg-trust-green text-white rounded-t-lg text-sm font-semibold">
+            <div className="bg-white rounded-lg shadow-card min-w-[800px]">
+              <div className="grid grid-cols-6 gap-2 p-4 bg-trust-green text-white rounded-t-lg text-sm font-semibold">
                 <div>State</div>
                 <div>Visual Acuity</div>
                 <div>Color Vision</div>
                 <div>Peripheral Vision</div>
-                <div>Online Accepted</div>
+                <div>Notes</div>
+                <div>Official Link</div>
               </div>
               
               {dmvRequirements.map((req, index) => (
-                <div key={index} className={`grid grid-cols-5 gap-2 p-4 border-b border-border text-sm ${index % 2 === 0 ? 'bg-gray-50' : 'bg-white'}`}>
+                <div key={index} className={`grid grid-cols-6 gap-2 p-4 border-b border-border text-sm ${index % 2 === 0 ? 'bg-gray-50' : 'bg-white'}`}>
                   <div className="font-semibold text-medical-dark">{req.state}</div>
                   <div className="text-primary">{req.requirement}</div>
                   <div className="text-muted-foreground">{req.colorVision}</div>
                   <div className="text-muted-foreground">{req.peripheralVision}</div>
+                  <div className="text-xs text-muted-foreground">{req.notes}</div>
                   <div>
-                    <Badge className="bg-trust-green text-white text-xs">
-                      {req.onlineAccepted}
-                    </Badge>
+                    <a 
+                      href={req.officialLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center space-x-1 text-primary hover:underline text-xs"
+                    >
+                      <ExternalLink className="w-3 h-3" />
+                      <span>Official</span>
+                    </a>
                   </div>
                 </div>
               ))}
@@ -365,36 +417,72 @@ const InternationalStandardsSection = () => {
           </div>
         </div>
 
-        {/* Compliance Certifications */}
+        {/* Authoritative References Section */}
+        <div className="mb-16">
+          <h3 className="text-2xl font-bold text-medical-dark mb-8 text-center">
+            Authoritative References & Standards
+          </h3>
+          <p className="text-center text-muted-foreground mb-8 max-w-2xl mx-auto">
+            Our testing methodology is based on standards established by these leading vision care organizations.
+          </p>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {authorityReferences.map((ref, index) => (
+              <a 
+                key={index}
+                href={ref.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-white p-6 rounded-lg shadow-card hover:shadow-hover transition-all border border-border hover:border-primary"
+              >
+                <div className="flex items-center space-x-2 mb-3">
+                  <ExternalLink className="w-5 h-5 text-primary" />
+                  <h4 className="font-semibold text-medical-dark">{ref.name}</h4>
+                </div>
+                <p className="text-sm text-muted-foreground">{ref.description}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {/* Standards Compliance - Updated to remove false FDA claims */}
         <div className="bg-white rounded-lg p-8 shadow-card">
           <h3 className="text-2xl font-bold text-medical-dark mb-6 text-center">
-            Our Compliance & Certifications
+            Our Testing Standards & Methodology
           </h3>
           
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6 text-center">
             <div className="space-y-3">
               <Shield className="w-12 h-12 text-trust-green mx-auto" />
-              <h4 className="font-semibold text-medical-dark">FDA 510(k) Cleared</h4>
-              <p className="text-sm text-muted-foreground">Medical device approval for vision testing</p>
+              <h4 className="font-semibold text-medical-dark">ANSI Z80.1 Standard</h4>
+              <p className="text-sm text-muted-foreground">American National Standards Institute ophthalmic standards</p>
             </div>
             
             <div className="space-y-3">
               <Award className="w-12 h-12 text-primary mx-auto" />
-              <h4 className="font-semibold text-medical-dark">ISO 14155 Compliant</h4>
-              <p className="text-sm text-muted-foreground">Clinical investigation standards</p>
+              <h4 className="font-semibold text-medical-dark">Snellen Chart Protocol</h4>
+              <p className="text-sm text-muted-foreground">Standardized visual acuity testing methodology</p>
             </div>
             
             <div className="space-y-3">
               <CheckCircle className="w-12 h-12 text-trust-green mx-auto" />
-              <h4 className="font-semibold text-medical-dark">ANSI Z80.1 Standard</h4>
-              <p className="text-sm text-muted-foreground">American National Standards Institute</p>
+              <h4 className="font-semibold text-medical-dark">Ishihara Color Plates</h4>
+              <p className="text-sm text-muted-foreground">Internationally recognized color vision assessment</p>
             </div>
             
             <div className="space-y-3">
               <Globe className="w-12 h-12 text-primary mx-auto" />
-              <h4 className="font-semibold text-medical-dark">IEC 62304 Certified</h4>
-              <p className="text-sm text-muted-foreground">Medical device software lifecycle</p>
+              <h4 className="font-semibold text-medical-dark">WHO Guidelines</h4>
+              <p className="text-sm text-muted-foreground">World Health Organization vision screening protocols</p>
             </div>
+          </div>
+          
+          <div className="mt-8 p-4 bg-gray-50 rounded-lg">
+            <p className="text-sm text-muted-foreground text-center">
+              <strong>Important:</strong> Our online vision tests are screening tools designed to provide preliminary vision assessment. 
+              Results do not constitute a medical diagnosis and should be confirmed by a licensed optometrist or ophthalmologist 
+              for official prescriptions, medical treatment, or legal documentation.
+            </p>
           </div>
         </div>
       </div>
