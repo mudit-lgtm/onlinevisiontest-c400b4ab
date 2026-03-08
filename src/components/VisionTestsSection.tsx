@@ -64,63 +64,115 @@ const VisionTestsSection = () => {
       id: "dmv-vision-test",
       icon: Car,
       title: "DMV Vision Test Online",
+      shortDescription: "Practice your state's DMV eye test before your appointment",
       description: "Practice DMV eye test online free to prepare for your driver's license vision screening. Simulate the DMV eye test machine experience at home. Illinois DMV vision test online free (20/70), Florida DMV eye test (20/40), California, Texas, NY, NC, and SC DMV vision test practice. CDL vision test preparation included.",
-      features: ["Practice DMV Eye Test Machine", "State Requirements Guide", "CDL Vision Test Prep", "Instant Results & Feedback"],
+      features: ["State Requirements", "CDL Prep", "Instant Results"],
       badge: "Most Popular",
-      badgeColor: "bg-primary",
+      color: "test-dmv",
       keywords: ["dmv eye test online free", "illinois dmv vision test online free", "free dmv eye test online", "dmv vision test online", "online vision test for dmv", "dmv eye test practice", "cdl vision test"]
     },
     {
       id: "2020-vision-test",
       icon: Eye,
       title: "20/20 Vision Test Online",
+      shortDescription: "Check if you have perfect 20/20 vision with a Snellen chart",
       description: "Free online Snellen chart visual acuity test to determine if you have perfect 20/20 vision. Our clinically-validated online vision test uses standardized testing protocols for accurate screening results. Test your eyesight online free with our calibrated digital display system.",
-      features: ["Snellen Chart Testing", "Distance Vision Check", "Visual Acuity Measurement", "Instant Results"],
+      features: ["Snellen Chart", "Distance Vision", "Visual Acuity"],
       badge: "Free Screening",
-      badgeColor: "bg-secondary",
+      color: "test-acuity",
       keywords: ["20/20 vision test online", "free vision test online", "visual acuity test online", "online eye test free", "test 20 20 vision online"]
     },
     {
       id: "peripheral-vision-test",
       icon: Target,
       title: "Peripheral Vision Test",
+      shortDescription: "Screen for blind spots and glaucoma risk factors",
       description: "Free online visual field test for glaucoma screening and comprehensive peripheral vision assessment. Advanced visual field testing to detect blind spots and screen for potential glaucoma risk factors. Essential for early detection of vision field loss and neurological conditions.",
-      features: ["Glaucoma Test Online Free", "Visual Field Analysis", "Blind Spot Detection", "Comprehensive Field Mapping"],
+      features: ["Glaucoma Screening", "Blind Spot Detection", "Field Mapping"],
       badge: "Glaucoma Screening",
-      badgeColor: "bg-secondary",
+      color: "test-peripheral",
       keywords: ["peripheral vision test online", "visual field test online free", "free online visual field test for glaucoma", "glaucoma test online free", "field of vision test online"]
     },
     {
       id: "prescription-vision-test",
       icon: Glasses,
       title: "Prescription Vision Test",
+      shortDescription: "Estimate your glasses prescription without a prior Rx",
       description: "Free online eye exam for glasses prescription estimation without previous prescription required. Get preliminary measurements for nearsightedness, farsightedness, and astigmatism. Online vision screening for glasses and contact lens assessment - results should be verified by an eye care professional.",
-      features: ["No Previous Prescription Needed", "Glasses & Contact Lens Estimate", "Astigmatism Detection", "Progressive Lens Support"],
+      features: ["No Prior Rx Needed", "Astigmatism Check", "Lens Estimate"],
       badge: "Professional",
-      badgeColor: "bg-secondary",
+      color: "test-prescription",
       keywords: ["free online eye exam for glasses", "online vision test prescription", "online eye exam without previous prescription", "prescription vision test online", "free online contact lens exam"]
     },
     {
       id: "near-vision-test",
       icon: Monitor,
       title: "Near Vision Test Online",
+      shortDescription: "Test your reading vision and presbyopia",
       description: "Free reading glasses test online using Jaeger chart methodology for presbyopia screening. Estimate your reading glasses prescription strength with our near vision assessment. Perfect for adults 40+ experiencing difficulty reading or close-up vision problems.",
-      features: ["Reading Vision Check", "Presbyopia Screening", "Close-up Acuity", "Reading Glasses Guide"],
+      features: ["Reading Vision", "Presbyopia Test", "Age 40+"],
       badge: "Age 40+",
-      badgeColor: "bg-secondary",
+      color: "test-near",
       keywords: ["near vision test online", "reading glasses test online", "reading glasses test online free", "online test for reading glasses"]
     },
     {
       id: "color-vision-test",
       icon: Palette,
       title: "Color Vision Test Online",
+      shortDescription: "Detect color blindness with Ishihara plates",
       description: "Professional Ishihara plate color blindness screening and advanced color vision test online. Detect protanopia, deuteranopia, and tritanopia color deficiencies with clinical accuracy. Free color vision test for employment and medical screening requirements.",
-      features: ["Ishihara Test", "Farnsworth D-15 Test", "Color Deficiency Detection", "Professional Results"],
+      features: ["Ishihara Test", "Color Deficiency", "Clinical Grade"],
       badge: "Clinical Grade",
-      badgeColor: "bg-secondary",
+      color: "test-color",
       keywords: ["color vision test online", "color blindness test", "ishihara test online", "color deficiency screening"]
     }
   ];
+
+  // Color mapping for dynamic classes
+  const colorMap: Record<string, { bg: string; bgLight: string; text: string; border: string; gradient: string }> = {
+    "test-dmv": {
+      bg: "bg-test-dmv",
+      bgLight: "bg-test-dmv/10",
+      text: "text-test-dmv",
+      border: "border-test-dmv/30",
+      gradient: "from-test-dmv to-test-dmv/70",
+    },
+    "test-acuity": {
+      bg: "bg-test-acuity",
+      bgLight: "bg-test-acuity/10",
+      text: "text-test-acuity",
+      border: "border-test-acuity/30",
+      gradient: "from-test-acuity to-test-acuity/70",
+    },
+    "test-peripheral": {
+      bg: "bg-test-peripheral",
+      bgLight: "bg-test-peripheral/10",
+      text: "text-test-peripheral",
+      border: "border-test-peripheral/30",
+      gradient: "from-test-peripheral to-test-peripheral/70",
+    },
+    "test-prescription": {
+      bg: "bg-test-prescription",
+      bgLight: "bg-test-prescription/10",
+      text: "text-test-prescription",
+      border: "border-test-prescription/30",
+      gradient: "from-test-prescription to-test-prescription/70",
+    },
+    "test-near": {
+      bg: "bg-test-near",
+      bgLight: "bg-test-near/10",
+      text: "text-test-near",
+      border: "border-test-near/30",
+      gradient: "from-test-near to-test-near/70",
+    },
+    "test-color": {
+      bg: "bg-test-color",
+      bgLight: "bg-test-color/10",
+      text: "text-test-color",
+      border: "border-test-color/30",
+      gradient: "from-test-color to-test-color/70",
+    },
+  };
 
   // State-specific DMV information with accurate requirements
   const stateDMVInfo = [
@@ -193,152 +245,133 @@ const VisionTestsSection = () => {
   return (
     <section id="vision-tests" className="py-20 bg-background">
       <div className="container mx-auto px-4">
-        {/* Section Header with SEO-optimized content */}
+        {/* Section Header */}
         <div className="text-center max-w-4xl mx-auto mb-16">
-          <h2 className="text-4xl font-bold text-medical-dark mb-6">
+          <h2 className="text-4xl font-bold text-medical-dark mb-4">
             Free Online Vision Tests - Clinically Validated Eye Screening
           </h2>
-          <p className="text-xl text-muted-foreground mb-4">
-            Professional-grade <strong>online vision screening</strong> using standardized testing protocols. 
-            Take a <strong>free eye test online</strong> from home using our calibrated digital assessment tools.
+          <p className="text-lg text-muted-foreground">
+            Professional-grade vision screening from home — fast, free, and calibrated to clinical standards.
           </p>
-          <p className="text-muted-foreground">
-            Our <strong>free online vision test</strong> suite includes 20/20 visual acuity testing, color blindness screening, 
+          {/* SEO-only content */}
+          <span className="sr-only">
+            Our free online vision test suite includes 20/20 visual acuity testing, color blindness screening, 
             DMV vision test preparation (Illinois, Florida, California, Texas, NY, NC, SC, MN), prescription assessment, and peripheral vision evaluation. 
-            <em> Results are for screening purposes and should be verified by an eye care professional.</em>
-          </p>
+            Results are for screening purposes and should be verified by an eye care professional.
+            Take a free eye test online from home using our calibrated digital assessment tools.
+            Professional-grade online vision screening using standardized testing protocols.
+          </span>
         </div>
 
-        {/* Vision Tests Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+        {/* Vision Tests Grid - Colorful Compact Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
           {visionTests.map((test, index) => {
             const IconComponent = test.icon;
+            const colors = colorMap[test.color];
             return (
               <Card 
                 key={index} 
                 id={test.id}
-                className="bg-gradient-card border-border shadow-card hover:shadow-hover transition-all duration-300 h-full scroll-mt-24"
+                className={`overflow-hidden border ${colors.border} hover:shadow-hover transition-all duration-300 h-full scroll-mt-24 group`}
               >
-                <CardHeader className="space-y-4">
-                  <div className="flex items-start justify-between">
-                    <div className="p-3 bg-medical-light rounded-lg">
-                      <IconComponent className="w-8 h-8 text-primary" />
+                {/* Colored top strip */}
+                <div className={`h-1.5 bg-gradient-to-r ${colors.gradient}`} />
+                
+                <CardHeader className="pb-3">
+                  <div className="flex items-center gap-4">
+                    <div className={`p-3 rounded-xl ${colors.bgLight}`}>
+                      <IconComponent className={`w-7 h-7 ${colors.text}`} />
                     </div>
-                    <Badge 
-                      className={`${test.badgeColor || 'bg-secondary'} text-xs`}
-                    >
-                      {test.badge}
-                    </Badge>
-                  </div>
-                  <CardTitle className="text-xl text-medical-dark">
-                    {test.title}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  <p className="text-muted-foreground">
-                    {test.description}
-                  </p>
-                  
-                  <div className="space-y-2">
-                    {test.features.map((feature, idx) => (
-                      <div key={idx} className="flex items-center space-x-2 text-sm">
-                        <div className="w-2 h-2 bg-primary rounded-full"></div>
-                        <span className="text-medical-dark">{feature}</span>
+                    <div className="flex-1">
+                      <div className="flex items-center justify-between mb-1">
+                        <CardTitle className="text-lg text-medical-dark">
+                          {test.title}
+                        </CardTitle>
                       </div>
+                      <Badge className={`${colors.bg} text-primary-foreground text-[10px] px-2 py-0`}>
+                        {test.badge}
+                      </Badge>
+                    </div>
+                  </div>
+                </CardHeader>
+
+                <CardContent className="space-y-4 pt-0">
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {test.shortDescription}
+                  </p>
+                  {/* SEO-only full description */}
+                  <span className="sr-only">{test.description}</span>
+                  
+                  {/* Feature chips */}
+                  <div className="flex flex-wrap gap-1.5">
+                    {test.features.map((feature, idx) => (
+                      <span 
+                        key={idx} 
+                        className={`text-[11px] font-medium px-2.5 py-1 rounded-full ${colors.bgLight} ${colors.text}`}
+                      >
+                        {feature}
+                      </span>
                     ))}
                   </div>
                   
                   <Button 
-                    className="w-full" 
-                    variant="hero"
+                    className={`w-full bg-gradient-to-r ${colors.gradient} text-primary-foreground hover:opacity-90 transition-opacity`}
                     asChild
                   >
-                    <a href={`#${test.id}`}>Start This Test</a>
+                    <a href={`#${test.id}`}>Start Test →</a>
                   </Button>
+
+                  {/* Hidden keywords for SEO */}
+                  <span className="sr-only">{test.keywords?.join(', ')}</span>
                 </CardContent>
               </Card>
             );
           })}
         </div>
 
-        {/* State DMV Section with accurate requirements and official links */}
-        <div className="bg-gradient-card rounded-lg p-8 mb-16 border border-border">
-          <h3 className="text-2xl font-bold text-medical-dark mb-6 text-center">
+        {/* State DMV Section - Compact */}
+        <div className="bg-gradient-card rounded-xl p-8 mb-16 border border-border">
+          <h3 className="text-2xl font-bold text-medical-dark mb-2 text-center">
             State-Specific DMV Vision Test Practice
           </h3>
-          <p className="text-center text-muted-foreground mb-8 max-w-3xl mx-auto">
-            Practice your <strong>DMV eye test online free</strong> before your official screening. 
-            Each state has different visual acuity requirements - see official state requirements below.
+          <p className="text-center text-muted-foreground mb-8 text-sm">
+            Practice your DMV eye test before your official screening — see requirements by state.
           </p>
+          <span className="sr-only">
+            Practice your DMV eye test online free before your official screening. 
+            Each state has different visual acuity requirements for driver's license vision tests.
+          </span>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
-            {stateDMVInfo.slice(0, 4).map((state, idx) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {stateDMVInfo.map((state, idx) => (
               <div 
                 key={idx}
-                className="bg-background p-6 rounded-lg border border-border hover:border-primary hover:shadow-card transition-all duration-300"
+                className="bg-background p-4 rounded-lg border border-border hover:border-test-dmv/40 hover:shadow-card transition-all duration-300"
               >
-                <div className="flex items-center space-x-2 mb-3">
-                  <MapPin className="w-5 h-5 text-primary" />
-                  <h4 className="font-semibold text-medical-dark">{state.state} DMV Vision Test</h4>
+                <div className="flex items-center gap-2 mb-2">
+                  <MapPin className="w-4 h-4 text-test-dmv" />
+                  <h4 className="font-semibold text-sm text-medical-dark">{state.state}</h4>
                 </div>
-                <div className="space-y-2 mb-3">
-                  <p className="text-xs text-primary font-medium">Requirement: {state.requirement}</p>
-                  <p className="text-xs text-muted-foreground">Field: {state.field}</p>
-                </div>
-                <p className="text-sm text-muted-foreground mb-3">{state.description}</p>
-                <div className="space-y-2">
+                <p className="text-xs font-medium text-test-dmv mb-1">{state.requirement}</p>
+                <p className="text-[11px] text-muted-foreground mb-3">Field: {state.field}</p>
+                {/* SEO-only description */}
+                <span className="sr-only">{state.description}</span>
+                <div className="flex items-center justify-between">
                   <a
                     href={`#${state.hashId}`}
-                    className="flex items-center space-x-1 text-primary text-sm font-medium hover:underline"
+                    className="text-xs font-medium text-test-dmv hover:underline flex items-center gap-1"
                   >
-                    <CheckCircle className="w-4 h-4" />
-                    <span>Practice Test</span>
+                    <CheckCircle className="w-3 h-3" />
+                    Practice
                   </a>
                   <a 
                     href={state.officialLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center space-x-1 text-muted-foreground text-xs hover:text-primary transition-colors"
+                    className="text-[11px] text-muted-foreground hover:text-test-dmv transition-colors flex items-center gap-1"
                   >
                     <ExternalLink className="w-3 h-3" />
-                    <span>Official {state.state} DMV</span>
-                  </a>
-                </div>
-              </div>
-            ))}
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {stateDMVInfo.slice(4).map((state, idx) => (
-              <div 
-                key={idx}
-                className="bg-background p-6 rounded-lg border border-border hover:border-primary hover:shadow-card transition-all duration-300"
-              >
-                <div className="flex items-center space-x-2 mb-3">
-                  <MapPin className="w-5 h-5 text-primary" />
-                  <h4 className="font-semibold text-medical-dark">{state.state} DMV Vision Test</h4>
-                </div>
-                <div className="space-y-2 mb-3">
-                  <p className="text-xs text-primary font-medium">Requirement: {state.requirement}</p>
-                  <p className="text-xs text-muted-foreground">Field: {state.field}</p>
-                </div>
-                <p className="text-sm text-muted-foreground mb-3">{state.description}</p>
-                <div className="space-y-2">
-                  <a
-                    href={`#${state.hashId}`}
-                    className="flex items-center space-x-1 text-primary text-sm font-medium hover:underline"
-                  >
-                    <CheckCircle className="w-4 h-4" />
-                    <span>Practice Test</span>
-                  </a>
-                  <a 
-                    href={state.officialLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center space-x-1 text-muted-foreground text-xs hover:text-primary transition-colors"
-                  >
-                    <ExternalLink className="w-3 h-3" />
-                    <span>Official {state.state} DMV</span>
+                    Official
                   </a>
                 </div>
               </div>
@@ -346,56 +379,55 @@ const VisionTestsSection = () => {
           </div>
 
           <p className="text-center text-xs text-muted-foreground mt-6">
-            <strong>Note:</strong> Our online test is for practice and preparation only. Official DMV vision tests must be taken at authorized DMV locations.
+            <strong>Note:</strong> Our online test is for practice only. Official DMV vision tests must be taken at authorized locations.
           </p>
         </div>
 
-        {/* Additional Test Types */}
-        <div className="bg-medical-light rounded-lg p-8">
-          <h3 className="text-2xl font-bold text-medical-dark mb-6 text-center">
+        {/* Specialized Vision Assessments - Compact with color tints */}
+        <div className="bg-medical-light rounded-xl p-8">
+          <h3 className="text-2xl font-bold text-medical-dark mb-2 text-center">
             Specialized Vision Assessments
           </h3>
-          <p className="text-center text-muted-foreground mb-8 max-w-3xl mx-auto">
-            Additional <strong>online vision screening</strong> tests for comprehensive eye health evaluation including 
-            <strong> binocular vision test online</strong>, contrast sensitivity, and astigmatism detection.
+          <p className="text-center text-muted-foreground mb-8 text-sm">
+            Additional screening tests for comprehensive eye health evaluation.
           </p>
+          <span className="sr-only">
+            Additional online vision screening tests for comprehensive eye health evaluation including 
+            binocular vision test online, contrast sensitivity, and astigmatism detection.
+          </span>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div 
-              className="text-center space-y-2 p-4 bg-background rounded-lg cursor-pointer hover:shadow-card transition-all"
-              onClick={() => handleTestClick('20/20 Vision Test Online')}
-            >
-              <Users className="w-8 h-8 text-primary mx-auto" />
-              <h4 className="font-semibold text-medical-dark">Binocular Vision Test</h4>
-              <p className="text-sm text-muted-foreground">Assess eye coordination, depth perception, and double vision online</p>
-            </div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <a href="#2020-vision-test" className="text-center p-5 bg-background rounded-xl border border-border hover:border-test-acuity/40 hover:shadow-card transition-all group">
+              <div className="w-12 h-12 mx-auto mb-3 rounded-xl bg-test-acuity/10 flex items-center justify-center">
+                <Users className="w-6 h-6 text-test-acuity" />
+              </div>
+              <h4 className="font-semibold text-sm text-medical-dark">Binocular Vision</h4>
+              <p className="text-xs text-muted-foreground mt-1">Eye coordination & depth</p>
+            </a>
             
-            <div 
-              className="text-center space-y-2 p-4 bg-background rounded-lg cursor-pointer hover:shadow-card transition-all"
-              onClick={() => handleTestClick('20/20 Vision Test Online')}
-            >
-              <Target className="w-8 h-8 text-primary mx-auto" />
-              <h4 className="font-semibold text-medical-dark">Contrast Sensitivity Test</h4>
-              <p className="text-sm text-muted-foreground">Free VCS test online - evaluate low contrast vision ability</p>
-            </div>
+            <a href="#2020-vision-test" className="text-center p-5 bg-background rounded-xl border border-border hover:border-test-peripheral/40 hover:shadow-card transition-all group">
+              <div className="w-12 h-12 mx-auto mb-3 rounded-xl bg-test-peripheral/10 flex items-center justify-center">
+                <Target className="w-6 h-6 text-test-peripheral" />
+              </div>
+              <h4 className="font-semibold text-sm text-medical-dark">Contrast Sensitivity</h4>
+              <p className="text-xs text-muted-foreground mt-1">Low contrast vision test</p>
+            </a>
             
-            <div 
-              className="text-center space-y-2 p-4 bg-background rounded-lg cursor-pointer hover:shadow-card transition-all"
-              onClick={() => handleTestClick('Prescription Vision Test')}
-            >
-              <Eye className="w-8 h-8 text-primary mx-auto" />
-              <h4 className="font-semibold text-medical-dark">Astigmatism Test</h4>
-              <p className="text-sm text-muted-foreground">Screen for astigmatism with online visual assessment</p>
-            </div>
+            <a href="#prescription-vision-test" className="text-center p-5 bg-background rounded-xl border border-border hover:border-test-prescription/40 hover:shadow-card transition-all group">
+              <div className="w-12 h-12 mx-auto mb-3 rounded-xl bg-test-prescription/10 flex items-center justify-center">
+                <Eye className="w-6 h-6 text-test-prescription" />
+              </div>
+              <h4 className="font-semibold text-sm text-medical-dark">Astigmatism Test</h4>
+              <p className="text-xs text-muted-foreground mt-1">Screen for astigmatism</p>
+            </a>
             
-            <div 
-              className="text-center space-y-2 p-4 bg-background rounded-lg cursor-pointer hover:shadow-card transition-all"
-              onClick={() => handleTestClick('20/20 Vision Test Online')}
-            >
-              <Clock className="w-8 h-8 text-primary mx-auto" />
-              <h4 className="font-semibold text-medical-dark">Complete Vision Screening</h4>
-              <p className="text-sm text-muted-foreground">Comprehensive online vision test covering all assessments</p>
-            </div>
+            <a href="#2020-vision-test" className="text-center p-5 bg-background rounded-xl border border-border hover:border-test-near/40 hover:shadow-card transition-all group">
+              <div className="w-12 h-12 mx-auto mb-3 rounded-xl bg-test-near/10 flex items-center justify-center">
+                <Clock className="w-6 h-6 text-test-near" />
+              </div>
+              <h4 className="font-semibold text-sm text-medical-dark">Complete Screening</h4>
+              <p className="text-xs text-muted-foreground mt-1">All assessments in one</p>
+            </a>
           </div>
         </div>
 
