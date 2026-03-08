@@ -251,9 +251,9 @@ const VisionTestsSection = () => {
                   <Button 
                     className="w-full" 
                     variant="hero"
-                    onClick={() => handleTestClick(test.title)}
+                    asChild
                   >
-                    Start This Test
+                    <a href={`#${test.id}`}>Start This Test</a>
                   </Button>
                 </CardContent>
               </Card>
