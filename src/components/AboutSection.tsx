@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Shield, Award, Eye, CheckCircle, Star, Globe } from "lucide-react";
 import trustBadges from "@/assets/trust-badges.jpg";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const AboutSection = () => {
   const stats = [
@@ -26,9 +27,11 @@ const AboutSection = () => {
     "test-dmv": { bg: "bg-test-dmv/10", text: "text-test-dmv" },
   };
 
+  const { ref, isVisible } = useScrollAnimation();
+
   return (
     <section id="about" className="py-16 sm:py-20 bg-gradient-to-b from-background to-medical-light">
-      <div className="container mx-auto px-4">
+      <div ref={ref} className={`container mx-auto px-4 ${isVisible ? "animate-fade-up" : "opacity-0"}`}>
         {/* Main About Content */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center mb-16">
           <div className="space-y-6">

@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Eye, Palette, Target, Car, Glasses, Monitor, Users, Clock, MapPin, CheckCircle, ExternalLink } from "lucide-react";
 import { useState, useEffect } from "react";
 import VisionTestModal from "./VisionTestModal";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const VisionTestsSection = () => {
   const [selectedTest, setSelectedTest] = useState<string | null>(null);
@@ -242,9 +243,11 @@ const VisionTestsSection = () => {
     }
   ];
 
+  const { ref: sectionRef, isVisible } = useScrollAnimation();
+
   return (
     <section id="vision-tests" className="py-20 bg-background">
-      <div className="container mx-auto px-4">
+      <div ref={sectionRef} className={`container mx-auto px-4 ${isVisible ? "animate-fade-up" : "opacity-0"}`}>
         {/* Section Header */}
         <div className="text-center max-w-4xl mx-auto mb-16">
           <h2 className="text-4xl font-bold text-medical-dark mb-4">
@@ -315,7 +318,7 @@ const VisionTestsSection = () => {
                   </div>
                   
                   <Button 
-                    className={`w-full bg-gradient-to-r ${colors.gradient} text-primary-foreground hover:opacity-90 transition-opacity`}
+                    className={`w-full bg-gradient-to-r ${colors.gradient} text-white font-semibold hover:opacity-90 transition-opacity`}
                     asChild
                   >
                     <a href={`#${test.id}`}>Start Test →</a>

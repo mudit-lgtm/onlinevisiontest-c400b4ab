@@ -2,6 +2,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { HelpCircle, Eye, Shield } from "lucide-react";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const FAQSection = () => {
   const faqCategories = [
@@ -68,9 +69,11 @@ const FAQSection = () => {
     "test-color": { badge: "bg-test-color", border: "border-l-test-color" },
   };
 
+  const { ref, isVisible } = useScrollAnimation();
+
   return (
     <section id="faq" className="py-16 sm:py-20 bg-gradient-to-b from-medical-light to-background">
-      <div className="container mx-auto px-4">
+      <div ref={ref} className={`container mx-auto px-4 ${isVisible ? "animate-fade-up" : "opacity-0"}`}>
         <div className="text-center max-w-3xl mx-auto mb-12">
           <div className="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-test-color/20 to-test-prescription/20 flex items-center justify-center mb-4">
             <HelpCircle className="w-8 h-8 text-test-color" />

@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Globe, Award, Shield, CheckCircle, Eye, Palette, ExternalLink } from "lucide-react";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const InternationalStandardsSection = () => {
   const visionStandards = [
@@ -57,9 +58,11 @@ const InternationalStandardsSection = () => {
     "test-near": "text-test-near",
   };
 
+  const { ref, isVisible } = useScrollAnimation();
+
   return (
     <section className="py-16 sm:py-20 bg-gradient-to-b from-medical-light to-background">
-      <div className="container mx-auto px-4">
+      <div ref={ref} className={`container mx-auto px-4 ${isVisible ? "animate-fade-up" : "opacity-0"}`}>
         <div className="text-center max-w-3xl mx-auto mb-12">
           <span className="inline-block text-sm font-semibold text-test-near uppercase tracking-wider mb-2">Standards</span>
           <h2 className="text-3xl sm:text-4xl font-bold text-medical-dark mb-4">

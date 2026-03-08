@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Check, Clock, MapPin, Eye } from "lucide-react";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const ComparisonSection = () => {
   const comparisonData = [
@@ -32,9 +33,11 @@ const ComparisonSection = () => {
     "Glaucoma screening", "First-time eye exam"
   ];
 
+  const { ref, isVisible } = useScrollAnimation();
+
   return (
     <section className="py-16 sm:py-20 bg-gradient-to-b from-background to-medical-light">
-      <div className="container mx-auto px-4">
+      <div ref={ref} className={`container mx-auto px-4 ${isVisible ? "animate-fade-up" : "opacity-0"}`}>
         <div className="text-center max-w-3xl mx-auto mb-12">
           <span className="inline-block text-sm font-semibold text-test-dmv uppercase tracking-wider mb-2">Compare</span>
           <h2 className="text-3xl sm:text-4xl font-bold text-medical-dark mb-4">
