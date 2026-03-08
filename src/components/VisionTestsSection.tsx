@@ -318,7 +318,7 @@ const VisionTestsSection = () => {
                   </div>
                   
                   <Button 
-                    className={`w-full bg-gradient-to-r ${colors.gradient} text-primary-foreground hover:opacity-90 transition-opacity`}
+                    className={`w-full bg-gradient-to-r ${colors.gradient} text-white font-semibold hover:opacity-90 transition-opacity`}
                     asChild
                   >
                     <a href={`#${test.id}`}>Start Test →</a>

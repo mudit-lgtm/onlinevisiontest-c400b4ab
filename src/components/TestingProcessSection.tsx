@@ -47,9 +47,11 @@ const TestingProcessSection = () => {
     "test-color": { bg: "bg-test-color", text: "text-test-color", gradient: "from-test-color to-test-color/70" },
   };
 
+  const { ref, isVisible } = useScrollAnimation();
+
   return (
     <section className="py-16 sm:py-20 bg-background">
-      <div className="container mx-auto px-4">
+      <div ref={ref} className={`container mx-auto px-4 ${isVisible ? "animate-fade-up" : "opacity-0"}`}>
         <div className="text-center max-w-3xl mx-auto mb-12">
           <span className="inline-block text-sm font-semibold text-test-peripheral uppercase tracking-wider mb-2">How It Works</span>
           <h2 className="text-3xl sm:text-4xl font-bold text-medical-dark mb-4">
