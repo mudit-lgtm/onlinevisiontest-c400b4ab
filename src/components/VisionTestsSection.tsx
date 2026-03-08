@@ -36,7 +36,11 @@ const VisionTestsSection = () => {
         'eye-exam-online': '20/20 Vision Test Online',
         'illinois-dmv-vision-test': 'DMV Vision Test Online',
         'florida-dmv-vision-test': 'DMV Vision Test Online',
+        'california-dmv-vision-test': 'DMV Vision Test Online',
+        'texas-dmv-vision-test': 'DMV Vision Test Online',
         'ny-dmv-vision-test': 'DMV Vision Test Online',
+        'nc-dmv-vision-test': 'DMV Vision Test Online',
+        'mn-dmv-vision-test': 'DMV Vision Test Online',
         'sc-dmv-vision-test': 'DMV Vision Test Online'
       };
       
@@ -57,54 +61,44 @@ const VisionTestsSection = () => {
 
   const visionTests = [
     {
+      id: "dmv-vision-test",
+      icon: Car,
+      title: "DMV Vision Test Online",
+      description: "Practice DMV eye test online free to prepare for your driver's license vision screening. Simulate the DMV eye test machine experience at home. Illinois DMV vision test online free (20/70), Florida DMV eye test (20/40), California, Texas, NY, NC, and SC DMV vision test practice. CDL vision test preparation included.",
+      features: ["Practice DMV Eye Test Machine", "State Requirements Guide", "CDL Vision Test Prep", "Instant Results & Feedback"],
+      badge: "Most Popular",
+      badgeColor: "bg-primary",
+      keywords: ["dmv eye test online free", "illinois dmv vision test online free", "free dmv eye test online", "dmv vision test online", "online vision test for dmv", "dmv eye test practice", "cdl vision test"]
+    },
+    {
       id: "2020-vision-test",
       icon: Eye,
       title: "20/20 Vision Test Online",
       description: "Free online Snellen chart visual acuity test to determine if you have perfect 20/20 vision. Our clinically-validated online vision test uses standardized testing protocols for accurate screening results. Test your eyesight online free with our calibrated digital display system.",
       features: ["Snellen Chart Testing", "Distance Vision Check", "Visual Acuity Measurement", "Instant Results"],
-      badge: "Most Popular",
-      badgeColor: "bg-primary",
-      keywords: ["20/20 vision test online", "free vision test online", "visual acuity test online", "online eye test free", "test 20 20 vision online"]
-    },
-    {
-      id: "color-vision-test",
-      icon: Palette,
-      title: "Color Vision Test Online",
-      description: "Professional Ishihara plate color blindness screening and advanced color vision test online. Detect protanopia, deuteranopia, and tritanopia color deficiencies with clinical accuracy. Free color vision test for employment and medical screening requirements.",
-      features: ["Ishihara Test", "Farnsworth D-15 Test", "Color Deficiency Detection", "Professional Results"],
-      badge: "Clinical Grade",
+      badge: "Free Screening",
       badgeColor: "bg-secondary",
-      keywords: ["color vision test online", "color blindness test", "ishihara test online", "color deficiency screening"]
+      keywords: ["20/20 vision test online", "free vision test online", "visual acuity test online", "online eye test free", "test 20 20 vision online"]
     },
     {
       id: "peripheral-vision-test",
       icon: Target,
       title: "Peripheral Vision Test",
-      description: "Advanced visual field testing online to assess peripheral vision and screen for potential glaucoma. Free online visual field test for glaucoma screening and comprehensive blind spot detection. Essential for early detection of vision field loss and neurological conditions.",
-      features: ["Visual Field Analysis", "Glaucoma Screening", "Blind Spot Detection", "Comprehensive Mapping"],
-      badge: "Medical Grade",
+      description: "Free online visual field test for glaucoma screening and comprehensive peripheral vision assessment. Advanced visual field testing to detect blind spots and screen for potential glaucoma risk factors. Essential for early detection of vision field loss and neurological conditions.",
+      features: ["Glaucoma Test Online Free", "Visual Field Analysis", "Blind Spot Detection", "Comprehensive Field Mapping"],
+      badge: "Glaucoma Screening",
       badgeColor: "bg-secondary",
-      keywords: ["peripheral vision test online", "visual field test online free", "glaucoma test online free", "field of vision test online"]
-    },
-    {
-      id: "dmv-vision-test",
-      icon: Car,
-      title: "DMV Vision Test Online",
-      description: "Practice DMV vision test online to prepare for your driver's license screening. Illinois DMV vision test online free (20/70 requirement), Florida DMV eye test (20/40 requirement), NY and SC DMV vision test preparation. Understand state-specific visual acuity requirements before your official DMV visit.",
-      features: ["State Requirements Info", "Practice Testing", "Instant Results", "Preparation Guide"],
-      badge: "DMV Prep",
-      badgeColor: "bg-secondary",
-      keywords: ["dmv vision test online", "illinois dmv vision test online free", "dmv eye test online free", "florida dmv vision test", "online vision test for dmv"]
+      keywords: ["peripheral vision test online", "visual field test online free", "free online visual field test for glaucoma", "glaucoma test online free", "field of vision test online"]
     },
     {
       id: "prescription-vision-test",
       icon: Glasses,
       title: "Prescription Vision Test",
-      description: "Free online eye test for glasses prescription estimation with our advanced refraction screening. Get preliminary measurements for nearsightedness, farsightedness, and astigmatism. Online vision screening for glasses and contacts - results should be verified by an eye care professional.",
-      features: ["Refraction Screening", "Prescription Estimate", "Contact Lens Info", "Progressive Lens Support"],
+      description: "Free online eye exam for glasses prescription estimation without previous prescription required. Get preliminary measurements for nearsightedness, farsightedness, and astigmatism. Online vision screening for glasses and contact lens assessment - results should be verified by an eye care professional.",
+      features: ["No Previous Prescription Needed", "Glasses & Contact Lens Estimate", "Astigmatism Detection", "Progressive Lens Support"],
       badge: "Professional",
       badgeColor: "bg-secondary",
-      keywords: ["online vision test prescription", "free online eye exam for glasses", "online eye exam without previous prescription", "prescription vision test online"]
+      keywords: ["free online eye exam for glasses", "online vision test prescription", "online eye exam without previous prescription", "prescription vision test online", "free online contact lens exam"]
     },
     {
       id: "near-vision-test",
@@ -115,6 +109,16 @@ const VisionTestsSection = () => {
       badge: "Age 40+",
       badgeColor: "bg-secondary",
       keywords: ["near vision test online", "reading glasses test online", "reading glasses test online free", "online test for reading glasses"]
+    },
+    {
+      id: "color-vision-test",
+      icon: Palette,
+      title: "Color Vision Test Online",
+      description: "Professional Ishihara plate color blindness screening and advanced color vision test online. Detect protanopia, deuteranopia, and tritanopia color deficiencies with clinical accuracy. Free color vision test for employment and medical screening requirements.",
+      features: ["Ishihara Test", "Farnsworth D-15 Test", "Color Deficiency Detection", "Professional Results"],
+      badge: "Clinical Grade",
+      badgeColor: "bg-secondary",
+      keywords: ["color vision test online", "color blindness test", "ishihara test online", "color deficiency screening"]
     }
   ];
 
@@ -137,6 +141,22 @@ const VisionTestsSection = () => {
       officialLink: "https://www.flhsmv.gov/driver-licenses-id-cards/medical-review/vision-standards/"
     },
     {
+      state: "California",
+      requirement: "20/40 or better (both eyes)",
+      field: "No specific field requirement",
+      description: "Prepare for California DMV vision test. Requires 20/40 visual acuity in both eyes together. With one eye, 20/40 in that eye required.",
+      hashId: "california-dmv-vision-test",
+      officialLink: "https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/vision-requirements/"
+    },
+    {
+      state: "Texas",
+      requirement: "20/40 or better",
+      field: "No specific field requirement",
+      description: "Prepare for Texas DPS vision screening. Requires 20/40 visual acuity with both eyes. Corrective lenses restriction if needed.",
+      hashId: "texas-dmv-vision-test",
+      officialLink: "https://www.dps.texas.gov/section/driver-license"
+    },
+    {
       state: "New York",
       requirement: "20/70 or better",
       field: "140° horizontal",
@@ -145,12 +165,28 @@ const VisionTestsSection = () => {
       officialLink: "https://dmv.ny.gov/driver-license/vision-requirements"
     },
     {
+      state: "North Carolina",
+      requirement: "20/40 or better",
+      field: "60° temporal in each eye",
+      description: "Prepare for NC DMV vision screening. Requires 20/40 in each eye or both together. Restricted license possible with 20/70.",
+      hashId: "nc-dmv-vision-test",
+      officialLink: "https://www.ncdot.gov/dmv/license-id/"
+    },
+    {
       state: "South Carolina",
       requirement: "20/120 or better",
       field: "120° horizontal, 80° vertical",
       description: "Prepare for SCDMV vision screening. South Carolina has lenient 20/120 acuity requirement in better functioning eye.",
       hashId: "sc-dmv-vision-test",
       officialLink: "https://www.scdmvonline.com/"
+    },
+    {
+      state: "Minnesota",
+      requirement: "20/40 or better",
+      field: "105° horizontal",
+      description: "Practice for MN DVS vision test. Minnesota requires 20/40 in better eye. Restricted license possible with 20/70.",
+      hashId: "mn-dmv-vision-test",
+      officialLink: "https://dps.mn.gov/divisions/dvs/Pages/default.aspx"
     }
   ];
 
@@ -168,7 +204,7 @@ const VisionTestsSection = () => {
           </p>
           <p className="text-muted-foreground">
             Our <strong>free online vision test</strong> suite includes 20/20 visual acuity testing, color blindness screening, 
-            DMV vision test preparation (Illinois, Florida, NY, SC), prescription assessment, and peripheral vision evaluation. 
+            DMV vision test preparation (Illinois, Florida, California, Texas, NY, NC, SC, MN), prescription assessment, and peripheral vision evaluation. 
             <em> Results are for screening purposes and should be verified by an eye care professional.</em>
           </p>
         </div>
@@ -235,8 +271,8 @@ const VisionTestsSection = () => {
             Each state has different visual acuity requirements - see official state requirements below.
           </p>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {stateDMVInfo.map((state, idx) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+            {stateDMVInfo.slice(0, 4).map((state, idx) => (
               <div 
                 key={idx}
                 className="bg-background p-6 rounded-lg border border-border hover:border-primary hover:shadow-card transition-all duration-300"
@@ -272,6 +308,43 @@ const VisionTestsSection = () => {
             ))}
           </div>
           
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {stateDMVInfo.slice(4).map((state, idx) => (
+              <div 
+                key={idx}
+                className="bg-background p-6 rounded-lg border border-border hover:border-primary hover:shadow-card transition-all duration-300"
+              >
+                <div className="flex items-center space-x-2 mb-3">
+                  <MapPin className="w-5 h-5 text-primary" />
+                  <h4 className="font-semibold text-medical-dark">{state.state} DMV Vision Test</h4>
+                </div>
+                <div className="space-y-2 mb-3">
+                  <p className="text-xs text-primary font-medium">Requirement: {state.requirement}</p>
+                  <p className="text-xs text-muted-foreground">Field: {state.field}</p>
+                </div>
+                <p className="text-sm text-muted-foreground mb-3">{state.description}</p>
+                <div className="space-y-2">
+                  <button
+                    onClick={() => handleTestClick('DMV Vision Test Online')}
+                    className="flex items-center space-x-1 text-primary text-sm font-medium hover:underline"
+                  >
+                    <CheckCircle className="w-4 h-4" />
+                    <span>Practice Test</span>
+                  </button>
+                  <a 
+                    href={state.officialLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center space-x-1 text-muted-foreground text-xs hover:text-primary transition-colors"
+                  >
+                    <ExternalLink className="w-3 h-3" />
+                    <span>Official {state.state} DMV</span>
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+
           <p className="text-center text-xs text-muted-foreground mt-6">
             <strong>Note:</strong> Our online test is for practice and preparation only. Official DMV vision tests must be taken at authorized DMV locations.
           </p>
