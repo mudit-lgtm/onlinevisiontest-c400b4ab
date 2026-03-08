@@ -267,8 +267,8 @@ const VisionTestsSection = () => {
             Each state has different visual acuity requirements - see official state requirements below.
           </p>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {stateDMVInfo.map((state, idx) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+            {stateDMVInfo.slice(0, 4).map((state, idx) => (
               <div 
                 key={idx}
                 className="bg-background p-6 rounded-lg border border-border hover:border-primary hover:shadow-card transition-all duration-300"
