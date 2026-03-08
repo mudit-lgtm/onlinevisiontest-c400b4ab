@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { 
   Monitor, Settings, Eye, FileText, Download, Shield, CheckCircle
 } from "lucide-react";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const TestingProcessSection = () => {
   const processSteps = [
