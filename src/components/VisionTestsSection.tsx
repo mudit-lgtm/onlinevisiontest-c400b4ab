@@ -200,7 +200,7 @@ const VisionTestsSection = () => {
           </p>
           <p className="text-muted-foreground">
             Our <strong>free online vision test</strong> suite includes 20/20 visual acuity testing, color blindness screening, 
-            DMV vision test preparation (Illinois, Florida, NY, SC), prescription assessment, and peripheral vision evaluation. 
+            DMV vision test preparation (Illinois, Florida, California, Texas, NY, NC, SC, MN), prescription assessment, and peripheral vision evaluation. 
             <em> Results are for screening purposes and should be verified by an eye care professional.</em>
           </p>
         </div>
