@@ -287,13 +287,13 @@ const VisionTestsSection = () => {
                 </div>
                 <p className="text-sm text-muted-foreground mb-3">{state.description}</p>
                 <div className="space-y-2">
-                  <button
-                    onClick={() => handleTestClick('DMV Vision Test Online')}
+                  <a
+                    href={`#${state.hashId}`}
                     className="flex items-center space-x-1 text-primary text-sm font-medium hover:underline"
                   >
                     <CheckCircle className="w-4 h-4" />
                     <span>Practice Test</span>
-                  </button>
+                  </a>
                   <a 
                     href={state.officialLink}
                     target="_blank"
