@@ -59,6 +59,14 @@ export default {
         warning: {
           amber: "hsl(var(--warning-amber))",
         },
+        test: {
+          dmv: "hsl(var(--test-dmv))",
+          acuity: "hsl(var(--test-acuity))",
+          peripheral: "hsl(var(--test-peripheral))",
+          prescription: "hsl(var(--test-prescription))",
+          near: "hsl(var(--test-near))",
+          color: "hsl(var(--test-color))",
+        },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
