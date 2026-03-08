@@ -57,54 +57,44 @@ const VisionTestsSection = () => {
 
   const visionTests = [
     {
+      id: "dmv-vision-test",
+      icon: Car,
+      title: "DMV Vision Test Online",
+      description: "Practice DMV eye test online free to prepare for your driver's license vision screening. Simulate the DMV eye test machine experience at home. Illinois DMV vision test online free (20/70), Florida DMV eye test (20/40), California, Texas, NY, NC, and SC DMV vision test practice. CDL vision test preparation included.",
+      features: ["Practice DMV Eye Test Machine", "State Requirements Guide", "CDL Vision Test Prep", "Instant Results & Feedback"],
+      badge: "Most Popular",
+      badgeColor: "bg-primary",
+      keywords: ["dmv eye test online free", "illinois dmv vision test online free", "free dmv eye test online", "dmv vision test online", "online vision test for dmv", "dmv eye test practice", "cdl vision test"]
+    },
+    {
       id: "2020-vision-test",
       icon: Eye,
       title: "20/20 Vision Test Online",
       description: "Free online Snellen chart visual acuity test to determine if you have perfect 20/20 vision. Our clinically-validated online vision test uses standardized testing protocols for accurate screening results. Test your eyesight online free with our calibrated digital display system.",
       features: ["Snellen Chart Testing", "Distance Vision Check", "Visual Acuity Measurement", "Instant Results"],
-      badge: "Most Popular",
-      badgeColor: "bg-primary",
-      keywords: ["20/20 vision test online", "free vision test online", "visual acuity test online", "online eye test free", "test 20 20 vision online"]
-    },
-    {
-      id: "color-vision-test",
-      icon: Palette,
-      title: "Color Vision Test Online",
-      description: "Professional Ishihara plate color blindness screening and advanced color vision test online. Detect protanopia, deuteranopia, and tritanopia color deficiencies with clinical accuracy. Free color vision test for employment and medical screening requirements.",
-      features: ["Ishihara Test", "Farnsworth D-15 Test", "Color Deficiency Detection", "Professional Results"],
-      badge: "Clinical Grade",
+      badge: "Free Screening",
       badgeColor: "bg-secondary",
-      keywords: ["color vision test online", "color blindness test", "ishihara test online", "color deficiency screening"]
+      keywords: ["20/20 vision test online", "free vision test online", "visual acuity test online", "online eye test free", "test 20 20 vision online"]
     },
     {
       id: "peripheral-vision-test",
       icon: Target,
       title: "Peripheral Vision Test",
-      description: "Advanced visual field testing online to assess peripheral vision and screen for potential glaucoma. Free online visual field test for glaucoma screening and comprehensive blind spot detection. Essential for early detection of vision field loss and neurological conditions.",
-      features: ["Visual Field Analysis", "Glaucoma Screening", "Blind Spot Detection", "Comprehensive Mapping"],
-      badge: "Medical Grade",
+      description: "Free online visual field test for glaucoma screening and comprehensive peripheral vision assessment. Advanced visual field testing to detect blind spots and screen for potential glaucoma risk factors. Essential for early detection of vision field loss and neurological conditions.",
+      features: ["Glaucoma Test Online Free", "Visual Field Analysis", "Blind Spot Detection", "Comprehensive Field Mapping"],
+      badge: "Glaucoma Screening",
       badgeColor: "bg-secondary",
-      keywords: ["peripheral vision test online", "visual field test online free", "glaucoma test online free", "field of vision test online"]
-    },
-    {
-      id: "dmv-vision-test",
-      icon: Car,
-      title: "DMV Vision Test Online",
-      description: "Practice DMV vision test online to prepare for your driver's license screening. Illinois DMV vision test online free (20/70 requirement), Florida DMV eye test (20/40 requirement), NY and SC DMV vision test preparation. Understand state-specific visual acuity requirements before your official DMV visit.",
-      features: ["State Requirements Info", "Practice Testing", "Instant Results", "Preparation Guide"],
-      badge: "DMV Prep",
-      badgeColor: "bg-secondary",
-      keywords: ["dmv vision test online", "illinois dmv vision test online free", "dmv eye test online free", "florida dmv vision test", "online vision test for dmv"]
+      keywords: ["peripheral vision test online", "visual field test online free", "free online visual field test for glaucoma", "glaucoma test online free", "field of vision test online"]
     },
     {
       id: "prescription-vision-test",
       icon: Glasses,
       title: "Prescription Vision Test",
-      description: "Free online eye test for glasses prescription estimation with our advanced refraction screening. Get preliminary measurements for nearsightedness, farsightedness, and astigmatism. Online vision screening for glasses and contacts - results should be verified by an eye care professional.",
-      features: ["Refraction Screening", "Prescription Estimate", "Contact Lens Info", "Progressive Lens Support"],
+      description: "Free online eye exam for glasses prescription estimation without previous prescription required. Get preliminary measurements for nearsightedness, farsightedness, and astigmatism. Online vision screening for glasses and contact lens assessment - results should be verified by an eye care professional.",
+      features: ["No Previous Prescription Needed", "Glasses & Contact Lens Estimate", "Astigmatism Detection", "Progressive Lens Support"],
       badge: "Professional",
       badgeColor: "bg-secondary",
-      keywords: ["online vision test prescription", "free online eye exam for glasses", "online eye exam without previous prescription", "prescription vision test online"]
+      keywords: ["free online eye exam for glasses", "online vision test prescription", "online eye exam without previous prescription", "prescription vision test online", "free online contact lens exam"]
     },
     {
       id: "near-vision-test",
@@ -115,6 +105,16 @@ const VisionTestsSection = () => {
       badge: "Age 40+",
       badgeColor: "bg-secondary",
       keywords: ["near vision test online", "reading glasses test online", "reading glasses test online free", "online test for reading glasses"]
+    },
+    {
+      id: "color-vision-test",
+      icon: Palette,
+      title: "Color Vision Test Online",
+      description: "Professional Ishihara plate color blindness screening and advanced color vision test online. Detect protanopia, deuteranopia, and tritanopia color deficiencies with clinical accuracy. Free color vision test for employment and medical screening requirements.",
+      features: ["Ishihara Test", "Farnsworth D-15 Test", "Color Deficiency Detection", "Professional Results"],
+      badge: "Clinical Grade",
+      badgeColor: "bg-secondary",
+      keywords: ["color vision test online", "color blindness test", "ishihara test online", "color deficiency screening"]
     }
   ];
 
