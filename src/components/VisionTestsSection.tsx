@@ -304,6 +304,43 @@ const VisionTestsSection = () => {
             ))}
           </div>
           
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {stateDMVInfo.slice(4).map((state, idx) => (
+              <div 
+                key={idx}
+                className="bg-background p-6 rounded-lg border border-border hover:border-primary hover:shadow-card transition-all duration-300"
+              >
+                <div className="flex items-center space-x-2 mb-3">
+                  <MapPin className="w-5 h-5 text-primary" />
+                  <h4 className="font-semibold text-medical-dark">{state.state} DMV Vision Test</h4>
+                </div>
+                <div className="space-y-2 mb-3">
+                  <p className="text-xs text-primary font-medium">Requirement: {state.requirement}</p>
+                  <p className="text-xs text-muted-foreground">Field: {state.field}</p>
+                </div>
+                <p className="text-sm text-muted-foreground mb-3">{state.description}</p>
+                <div className="space-y-2">
+                  <button
+                    onClick={() => handleTestClick('DMV Vision Test Online')}
+                    className="flex items-center space-x-1 text-primary text-sm font-medium hover:underline"
+                  >
+                    <CheckCircle className="w-4 h-4" />
+                    <span>Practice Test</span>
+                  </button>
+                  <a 
+                    href={state.officialLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center space-x-1 text-muted-foreground text-xs hover:text-primary transition-colors"
+                  >
+                    <ExternalLink className="w-3 h-3" />
+                    <span>Official {state.state} DMV</span>
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+
           <p className="text-center text-xs text-muted-foreground mt-6">
             <strong>Note:</strong> Our online test is for practice and preparation only. Official DMV vision tests must be taken at authorized DMV locations.
           </p>

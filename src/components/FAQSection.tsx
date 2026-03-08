@@ -62,6 +62,22 @@ const FAQSection = () => {
         {
           q: "Which states allow online vision tests for DMV?",
           a: "DMV vision tests must generally be taken at authorized DMV locations or with approved vision care providers. Our online test helps you practice and prepare for your official screening. Each state has specific requirements - visit your state's official DMV website for current acceptance policies and authorized testing locations."
+        },
+        {
+          q: "How do I practice for the DMV eye test machine?",
+          a: "Our online DMV eye test practice simulates the experience of the DMV eye test machine (Optec or Titmus vision screener). Practice identifying letters and numbers at various sizes to prepare for the actual machine test. The DMV eye test machine typically shows a row of letters or numbers through a viewfinder - our practice test replicates this format so you know exactly what to expect at your DMV visit."
+        },
+        {
+          q: "What is the CDL vision test requirement?",
+          a: "Commercial Driver's License (CDL) vision requirements are set by the Federal Motor Carrier Safety Administration (FMCSA). CDL drivers must have at least 20/40 visual acuity in each eye with or without correction, a visual field of at least 70° in the horizontal meridian in each eye, and the ability to recognize traffic signal colors (red, green, amber). Our CDL vision test practice helps commercial drivers prepare for their DOT physical vision screening."
+        },
+        {
+          q: "What are the California DMV vision test requirements?",
+          a: "California requires 20/40 visual acuity or better in both eyes together for an unrestricted license. If you wear corrective lenses to achieve 20/40, a restriction will be placed on your license. If visual acuity is between 20/41 and 20/70, you may receive a daylight-only driving restriction. Practice with our California DMV vision test online to prepare for your visit to the CA DMV office."
+        },
+        {
+          q: "What are the Texas DPS vision test requirements?",
+          a: "Texas requires 20/40 visual acuity or better with both eyes together. If you need corrective lenses to meet the 20/40 standard, a restriction is added to your license. Our Texas DMV vision test practice helps you prepare for your DPS vision screening. Visit dps.texas.gov for complete official requirements."
         }
       ]
     },

@@ -43,8 +43,12 @@ const Header = () => {
   const dmvTestLinks = [
     { name: "Illinois DMV Test", hash: "#illinois-dmv-vision-test", testTitle: "DMV Vision Test Online" },
     { name: "Florida DMV Test", hash: "#florida-dmv-vision-test", testTitle: "DMV Vision Test Online" },
+    { name: "California DMV Test", hash: "#california-dmv-vision-test", testTitle: "DMV Vision Test Online" },
+    { name: "Texas DMV Test", hash: "#texas-dmv-vision-test", testTitle: "DMV Vision Test Online" },
     { name: "New York DMV Test", hash: "#ny-dmv-vision-test", testTitle: "DMV Vision Test Online" },
+    { name: "North Carolina DMV Test", hash: "#nc-dmv-vision-test", testTitle: "DMV Vision Test Online" },
     { name: "South Carolina DMV Test", hash: "#sc-dmv-vision-test", testTitle: "DMV Vision Test Online" },
+    { name: "Minnesota DMV Test", hash: "#mn-dmv-vision-test", testTitle: "DMV Vision Test Online" },
   ];
 
   const navigation = [
