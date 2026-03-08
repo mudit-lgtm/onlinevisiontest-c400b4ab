@@ -1,160 +1,89 @@
 import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { 
-  Monitor, 
-  Settings, 
-  Eye, 
-  FileText, 
-  Download, 
-  Shield,
-  Clock,
-  CheckCircle,
-  ArrowRight
+  Monitor, Settings, Eye, FileText, Download, Shield, CheckCircle
 } from "lucide-react";
 
 const TestingProcessSection = () => {
   const processSteps = [
     {
-      step: 1,
-      icon: Monitor,
-      title: "Device Setup & Calibration",
-      description: "Begin your online vision test by calibrating your screen for accurate measurements. Our system adjusts for different devices and screen sizes.",
-      details: [
-        "Screen size calibration using standard objects",
-        "Display brightness and contrast optimization", 
-        "Distance measurement verification (typically 20 feet equivalent)",
-        "Browser compatibility check for optimal performance"
-      ],
-      duration: "1-2 minutes"
+      step: 1, icon: Monitor, title: "Device Setup & Calibration",
+      description: "Calibrate your screen for accurate measurements across devices.",
+      details: ["Screen calibration", "Brightness optimization", "Distance verification", "Browser compatibility"],
+      duration: "1-2 min", color: "test-acuity"
     },
     {
-      step: 2,
-      icon: Settings,
-      title: "Visual Acuity Assessment",
-      description: "Take the core 20/20 vision test using standardized Snellen charts with letters of decreasing size to measure visual sharpness.",
-      details: [
-        "Standardized Snellen chart presentation",
-        "Progressive letter size reduction testing",
-        "Both eyes tested individually and together", 
-        "Real-time accuracy tracking and validation"
-      ],
-      duration: "3-5 minutes"
+      step: 2, icon: Settings, title: "Visual Acuity Assessment",
+      description: "20/20 vision test using standardized Snellen charts.",
+      details: ["Snellen chart presentation", "Progressive letter sizing", "Both eyes tested", "Real-time tracking"],
+      duration: "3-5 min", color: "test-peripheral"
     },
     {
-      step: 3,
-      icon: Eye,
-      title: "Specialized Vision Tests",
-      description: "Complete additional assessments including color vision, peripheral vision, and prescription measurements based on your needs.",
-      details: [
-        "Ishihara color vision plates for color blindness screening",
-        "Peripheral vision field mapping and blind spot detection",
-        "Near and far vision acuity measurements",
-        "Astigmatism and refractive error assessment"
-      ],
-      duration: "5-8 minutes"
+      step: 3, icon: Eye, title: "Specialized Vision Tests",
+      description: "Color vision, peripheral vision, and prescription measurements.",
+      details: ["Ishihara color plates", "Peripheral field mapping", "Near/far acuity", "Astigmatism check"],
+      duration: "5-8 min", color: "test-prescription"
     },
     {
-      step: 4,
-      icon: FileText,
-      title: "Results Analysis",
-      description: "Receive comprehensive results with detailed analysis, prescription estimates, and professional recommendations.",
-      details: [
-        "Visual acuity measurements (20/20, 20/40, etc.)",
-        "Color vision status and deficiency type identification",
-        "Prescription recommendations for glasses or contacts",
-        "Professional referral suggestions when indicated"
-      ],
-      duration: "Instant"
+      step: 4, icon: FileText, title: "Results Analysis",
+      description: "Comprehensive results with prescription estimates and recommendations.",
+      details: ["Acuity measurements", "Color vision status", "Prescription recommendations", "Referral suggestions"],
+      duration: "Instant", color: "test-dmv"
     },
     {
-      step: 5,
-      icon: Download,
-      title: "Certification & Documentation",
-      description: "Download official test results suitable for DMV submission, employer requirements, or personal records.",
-      details: [
-        "State-compliant DMV vision test documentation",
-        "Professional certification with digital signatures",
-        "Printable PDF reports for official submissions",
-        "Secure digital storage for future access"
-      ],
-      duration: "Immediate"
+      step: 5, icon: Download, title: "Certification & Documentation",
+      description: "Download results for DMV, employer, or personal records.",
+      details: ["DMV-compliant docs", "Digital certification", "Printable PDF reports", "Secure storage"],
+      duration: "Immediate", color: "test-color"
     }
   ];
 
-  const testTypes = [
-    {
-      name: "Basic Vision Screening",
-      description: "Free online vision test with visual acuity measurement",
-      features: ["20/20 vision assessment", "Basic prescription estimate", "DMV compliance check"],
-      price: "Free",
-      duration: "5 minutes",
-      badge: "Most Popular"
-    },
-    {
-      name: "Comprehensive Vision Test", 
-      description: "Complete online eye exam with all vision assessments",
-      features: ["Full visual acuity testing", "Color vision screening", "Peripheral vision test", "Detailed prescription"],
-      price: "$29",
-      duration: "15 minutes",
-      badge: "Recommended"
-    },
-    {
-      name: "Professional Vision Assessment",
-      description: "Advanced testing with specialist review and consultation",
-      features: ["All comprehensive features", "Optometrist review", "Detailed health screening", "Follow-up consultation"],
-      price: "$49", 
-      duration: "20 minutes",
-      badge: "Professional"
-    }
-  ];
+  const colorMap: Record<string, { bg: string; text: string; gradient: string }> = {
+    "test-acuity": { bg: "bg-test-acuity", text: "text-test-acuity", gradient: "from-test-acuity to-test-acuity/70" },
+    "test-peripheral": { bg: "bg-test-peripheral", text: "text-test-peripheral", gradient: "from-test-peripheral to-test-peripheral/70" },
+    "test-prescription": { bg: "bg-test-prescription", text: "text-test-prescription", gradient: "from-test-prescription to-test-prescription/70" },
+    "test-dmv": { bg: "bg-test-dmv", text: "text-test-dmv", gradient: "from-test-dmv to-test-dmv/70" },
+    "test-color": { bg: "bg-test-color", text: "text-test-color", gradient: "from-test-color to-test-color/70" },
+  };
 
   return (
-    <section className="py-20 bg-background">
+    <section className="py-16 sm:py-20 bg-background">
       <div className="container mx-auto px-4">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-4xl font-bold text-medical-dark mb-6">
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <span className="inline-block text-sm font-semibold text-test-peripheral uppercase tracking-wider mb-2">How It Works</span>
+          <h2 className="text-3xl sm:text-4xl font-bold text-medical-dark mb-4">
             How Our Online Vision Test Works
           </h2>
-          <p className="text-xl text-muted-foreground">
-            Our <strong>online vision test</strong> follows a scientifically validated 5-step process 
-            ensuring clinical-grade accuracy from the comfort of your home.
+          <p className="text-muted-foreground">
+            A scientifically validated 5-step process ensuring clinical-grade accuracy from home.
           </p>
         </div>
 
-        {/* Process Steps */}
-        <div className="space-y-12 mb-20">
+        {/* Process Steps - Timeline */}
+        <div className="space-y-4 sm:space-y-6 mb-16">
           {processSteps.map((step, index) => {
             const IconComponent = step.icon;
+            const colors = colorMap[step.color];
             return (
-              <Card key={index} className="bg-gradient-card shadow-card overflow-hidden">
+              <Card key={index} className="overflow-hidden border-0 shadow-card hover:shadow-hover transition-all">
                 <CardContent className="p-0">
-                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-0">
-                    {/* Step Number & Icon */}
-                    <div className="bg-primary text-primary-foreground p-8 flex flex-col items-center justify-center text-center lg:text-left">
-                      <div className="text-4xl font-bold mb-4">Step {step.step}</div>
-                      <IconComponent className="w-16 h-16 mb-4" />
-                      <Badge className="bg-white/20 text-white">
-                        {step.duration}
-                      </Badge>
+                  <div className="flex flex-col sm:flex-row">
+                    {/* Step indicator */}
+                    <div className={`bg-gradient-to-br ${colors.gradient} text-white p-4 sm:p-6 flex sm:flex-col items-center justify-center gap-3 sm:gap-2 sm:w-32 sm:min-h-[140px]`}>
+                      <span className="text-2xl sm:text-3xl font-bold">{step.step}</span>
+                      <IconComponent className="w-6 h-6 sm:w-8 sm:h-8" />
+                      <Badge className="bg-white/20 text-white text-[10px]">{step.duration}</Badge>
                     </div>
                     
                     {/* Content */}
-                    <div className="lg:col-span-2 p-8">
-                      <h3 className="text-2xl font-bold text-medical-dark mb-4">
-                        {step.title}
-                      </h3>
-                      <p className="text-muted-foreground mb-6">
-                        {step.description}
-                      </p>
-                      
-                      <div className="space-y-3">
+                    <div className="flex-1 p-4 sm:p-6">
+                      <h3 className="text-lg font-bold text-medical-dark mb-2">{step.title}</h3>
+                      <p className="text-sm text-muted-foreground mb-3">{step.description}</p>
+                      <div className="flex flex-wrap gap-2">
                         {step.details.map((detail, idx) => (
-                          <div key={idx} className="flex items-start space-x-3">
-                            <CheckCircle className="w-5 h-5 text-trust-green mt-1 flex-shrink-0" />
-                            <span className="text-sm text-medical-dark">{detail}</span>
-                          </div>
+                          <span key={idx} className={`text-[11px] font-medium px-2.5 py-1 rounded-full ${colors.text} ${colors.bg}/10`}>
+                            {detail}
+                          </span>
                         ))}
                       </div>
                     </div>
@@ -165,52 +94,36 @@ const TestingProcessSection = () => {
           })}
         </div>
 
-        {/* Free Vision Testing Information */}
-        <div className="mb-16 text-center">
-          <h3 className="text-3xl font-bold text-medical-dark mb-6">
+        {/* Free Testing Banner */}
+        <div className="mb-12 text-center bg-gradient-to-r from-test-peripheral/10 via-primary/10 to-test-prescription/10 rounded-2xl p-6 sm:p-10">
+          <h3 className="text-2xl sm:text-3xl font-bold text-medical-dark mb-3">
             All Vision Tests Are Completely Free
           </h3>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            We believe everyone deserves access to quality vision screening. All our tests are 
-            free of charge and provide professional-grade results for DMV compliance, 
-            prescription estimates, and comprehensive vision assessment.
+          <p className="text-muted-foreground max-w-2xl mx-auto text-sm sm:text-base">
+            We believe everyone deserves access to quality vision screening. All tests are 
+            free and provide professional-grade results.
           </p>
         </div>
 
-        {/* Security & Compliance */}
-        <Card className="bg-medical-light p-8">
-          <div className="text-center mb-8">
-            <Shield className="w-16 h-16 text-trust-green mx-auto mb-4" />
-            <h3 className="text-2xl font-bold text-medical-dark mb-4">
-              Security & Privacy Protection
-            </h3>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              Your vision test results and personal information are protected by enterprise-grade 
-              security measures and full HIPAA compliance standards.
+        {/* Security */}
+        <Card className="bg-gradient-to-br from-trust-green/5 to-test-peripheral/5 p-6 sm:p-8 border-0">
+          <div className="text-center mb-6">
+            <div className="w-16 h-16 mx-auto rounded-2xl bg-trust-green/10 flex items-center justify-center mb-4">
+              <Shield className="w-8 h-8 text-trust-green" />
+            </div>
+            <h3 className="text-xl font-bold text-medical-dark mb-2">Security & Privacy</h3>
+            <p className="text-sm text-muted-foreground max-w-xl mx-auto">
+              Enterprise-grade security with full HIPAA compliance.
             </p>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 text-center">
-            <div>
-              <Shield className="w-8 h-8 text-trust-green mx-auto mb-2" />
-              <h4 className="font-semibold text-medical-dark">HIPAA Compliant</h4>
-              <p className="text-sm text-muted-foreground">Healthcare privacy protection</p>
-            </div>
-            <div>
-              <Shield className="w-8 h-8 text-trust-green mx-auto mb-2" />
-              <h4 className="font-semibold text-medical-dark">SSL Encryption</h4>
-              <p className="text-sm text-muted-foreground">256-bit data encryption</p>
-            </div>
-            <div>
-              <Shield className="w-8 h-8 text-trust-green mx-auto mb-2" />
-              <h4 className="font-semibold text-medical-dark">FDA Approved</h4>
-              <p className="text-sm text-muted-foreground">Medical device compliance</p>
-            </div>
-            <div>
-              <Shield className="w-8 h-8 text-trust-green mx-auto mb-2" />
-              <h4 className="font-semibold text-medical-dark">ISO 27001</h4>
-              <p className="text-sm text-muted-foreground">Information security standard</p>
-            </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+            {["HIPAA Compliant", "SSL Encryption", "FDA Approved", "ISO 27001"].map((label, idx) => (
+              <div key={idx} className="p-3 bg-white rounded-xl">
+                <CheckCircle className="w-6 h-6 text-trust-green mx-auto mb-1.5" />
+                <h4 className="font-semibold text-xs sm:text-sm text-medical-dark">{label}</h4>
+              </div>
+            ))}
           </div>
         </Card>
       </div>
