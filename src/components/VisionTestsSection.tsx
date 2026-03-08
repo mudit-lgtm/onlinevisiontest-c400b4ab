@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Eye, Palette, Target, Car, Glasses, Monitor, Users, Clock, MapPin, CheckCircle, ExternalLink } from "lucide-react";
 import { useState, useEffect } from "react";
 import VisionTestModal from "./VisionTestModal";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const VisionTestsSection = () => {
   const [selectedTest, setSelectedTest] = useState<string | null>(null);
