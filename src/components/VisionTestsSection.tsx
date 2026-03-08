@@ -243,9 +243,11 @@ const VisionTestsSection = () => {
     }
   ];
 
+  const { ref: sectionRef, isVisible } = useScrollAnimation();
+
   return (
     <section id="vision-tests" className="py-20 bg-background">
-      <div className="container mx-auto px-4">
+      <div ref={sectionRef} className={`container mx-auto px-4 ${isVisible ? "animate-fade-up" : "opacity-0"}`}>
         {/* Section Header */}
         <div className="text-center max-w-4xl mx-auto mb-16">
           <h2 className="text-4xl font-bold text-medical-dark mb-4">
