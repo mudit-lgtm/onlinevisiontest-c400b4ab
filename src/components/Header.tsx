@@ -45,24 +45,24 @@ const Header = () => {
   ];
 
   return (
-    <header className="bg-background border-b border-border shadow-card sticky top-0 z-50">
-      {/* Top bar with contact info */}
-      <div className="bg-medical-light border-b border-border">
-        <div className="container mx-auto px-4 py-2">
-          <div className="flex justify-between items-center text-sm text-medical-dark">
-            <div className="hidden md:flex items-center space-x-6">
-              <div className="flex items-center space-x-2">
-                <Phone className="w-4 h-4" />
+    <header className="bg-background/95 backdrop-blur-md border-b border-border shadow-sm sticky top-0 z-50">
+      {/* Top bar */}
+      <div className="bg-gradient-to-r from-primary to-test-prescription text-primary-foreground">
+        <div className="container mx-auto px-4 py-1.5">
+          <div className="flex justify-between items-center text-xs">
+            <div className="hidden md:flex items-center gap-4">
+              <div className="flex items-center gap-1.5">
+                <Phone className="w-3 h-3" />
                 <span>1-800-VISION</span>
               </div>
-              <div className="flex items-center space-x-2">
-                <Mail className="w-4 h-4" />
+              <div className="flex items-center gap-1.5">
+                <Mail className="w-3 h-3" />
                 <span>info@visiontest.com</span>
               </div>
             </div>
-            <div className="flex items-center space-x-2">
-              <MapPin className="w-4 h-4" />
-              <span>Available Nationwide | FDA Approved</span>
+            <div className="flex items-center gap-1.5 mx-auto md:mx-0">
+              <MapPin className="w-3 h-3" />
+              <span>Available Nationwide | Clinically Validated</span>
             </div>
           </div>
         </div>
@@ -70,29 +70,30 @@ const Header = () => {
 
       {/* Main navigation */}
       <div className="container mx-auto px-4">
-        <div className="flex justify-between items-center h-16">
+        <div className="flex justify-between items-center h-14 sm:h-16">
           {/* Logo */}
-          <a href="#home" className="flex items-center space-x-2">
-            <Eye className="w-8 h-8 text-primary" />
-            <span className="text-xl font-bold text-medical-dark">VisionTest Online</span>
+          <a href="#home" className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-test-prescription flex items-center justify-center">
+              <Eye className="w-5 h-5 text-white" />
+            </div>
+            <span className="text-lg sm:text-xl font-bold text-medical-dark">VisionTest<span className="text-primary">Online</span></span>
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-6">
+          <nav className="hidden lg:flex items-center gap-5">
             {navigation.map((item) => (
               <a
                 key={item.name}
                 href={item.href}
                 onClick={item.onClick}
-                className="text-medical-dark hover:text-primary transition-colors duration-200 font-medium cursor-pointer"
+                className="text-medical-dark hover:text-primary transition-colors duration-200 font-medium text-sm"
               >
                 {item.name}
               </a>
             ))}
             
-            {/* Vision Tests Dropdown */}
             <DropdownMenu>
-              <DropdownMenuTrigger className="flex items-center space-x-1 text-medical-dark hover:text-primary transition-colors duration-200 font-medium cursor-pointer">
+              <DropdownMenuTrigger className="flex items-center gap-1 text-medical-dark hover:text-primary transition-colors duration-200 font-medium text-sm">
                 <span>Vision Tests</span>
                 <ChevronDown className="w-4 h-4" />
               </DropdownMenuTrigger>
@@ -115,7 +116,7 @@ const Header = () => {
             </DropdownMenu>
 
             <Button 
-              className="bg-gradient-primary text-primary-foreground hover:shadow-hover transition-all duration-300"
+              className="bg-gradient-to-r from-primary to-test-prescription text-primary-foreground hover:opacity-90 transition-all shadow-md hover:shadow-lg"
               asChild
             >
               <a href="#dmv-vision-test">Start Free Test</a>
@@ -123,7 +124,7 @@ const Header = () => {
           </nav>
 
           {/* Mobile Navigation */}
-          <div className="md:hidden">
+          <div className="lg:hidden">
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
               <SheetTrigger asChild>
                 <Button variant="ghost" size="icon">
@@ -131,7 +132,7 @@ const Header = () => {
                 </Button>
               </SheetTrigger>
               <SheetContent side="right" className="w-[300px] overflow-y-auto">
-                <div className="flex flex-col space-y-6 mt-8">
+                <div className="flex flex-col space-y-5 mt-8">
                   {navigation.map((item) => (
                     <a
                       key={item.name}
@@ -143,16 +144,15 @@ const Header = () => {
                     </a>
                   ))}
                   
-                  {/* Mobile Vision Tests */}
                   <div className="border-t pt-4">
-                    <p className="text-sm font-semibold text-muted-foreground mb-3">Vision Tests</p>
-                    <div className="flex flex-col space-y-3">
+                    <p className="text-xs font-semibold text-muted-foreground mb-3 uppercase tracking-wider">Vision Tests</p>
+                    <div className="flex flex-col space-y-2.5">
                       {visionTestLinks.map((test) => (
                         <a
                           key={test.name}
                           href={test.hash}
                           onClick={() => setIsOpen(false)}
-                          className="text-left text-medical-dark hover:text-primary transition-colors"
+                          className="text-sm text-medical-dark hover:text-primary transition-colors pl-2 border-l-2 border-transparent hover:border-primary"
                         >
                           {test.name}
                         </a>
@@ -160,16 +160,15 @@ const Header = () => {
                     </div>
                   </div>
 
-                  {/* Mobile DMV Tests */}
                   <div className="border-t pt-4">
-                    <p className="text-sm font-semibold text-muted-foreground mb-3">State DMV Tests</p>
-                    <div className="flex flex-col space-y-3">
+                    <p className="text-xs font-semibold text-muted-foreground mb-3 uppercase tracking-wider">State DMV Tests</p>
+                    <div className="flex flex-col space-y-2.5">
                       {dmvTestLinks.map((test) => (
                         <a
                           key={test.name}
                           href={test.hash}
                           onClick={() => setIsOpen(false)}
-                          className="text-left text-medical-dark hover:text-primary transition-colors"
+                          className="text-sm text-medical-dark hover:text-primary transition-colors pl-2 border-l-2 border-transparent hover:border-test-dmv"
                         >
                           {test.name}
                         </a>
@@ -178,7 +177,7 @@ const Header = () => {
                   </div>
 
                   <Button 
-                    className="bg-gradient-primary text-primary-foreground w-full"
+                    className="bg-gradient-to-r from-primary to-test-prescription text-primary-foreground w-full"
                     asChild
                   >
                     <a href="#dmv-vision-test" onClick={() => setIsOpen(false)}>Start Free Test</a>

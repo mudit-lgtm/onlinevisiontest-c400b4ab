@@ -4,367 +4,169 @@ import { Globe, Award, Shield, CheckCircle, Eye, Palette, ExternalLink } from "l
 
 const InternationalStandardsSection = () => {
   const visionStandards = [
-    {
-      testType: "Visual Acuity",
-      usStandard: "20/20",
-      metricStandard: "6/6",
-      description: "Normal vision - can read standard letter at 20 feet",
-      dmvRequirement: "20/40 or better",
-      internationalNorm: "LogMAR 0.0"
-    },
-    {
-      testType: "Color Vision",
-      usStandard: "Ishihara 38 Plates",
-      metricStandard: "D-15 Farnsworth",
-      description: "Ability to distinguish red-green color differences",
-      dmvRequirement: "Pass/Fail basis",
-      internationalNorm: "CIE 1931 Standard"
-    },
-    {
-      testType: "Peripheral Vision",
-      usStandard: "140° Horizontal",
-      metricStandard: "Visual Field 30-2",
-      description: "Side vision extent from central fixation",
-      dmvRequirement: "110° minimum",
-      internationalNorm: "Goldmann Perimetry"
-    },
-    {
-      testType: "Near Vision",
-      usStandard: "20/40 at 16 inches",
-      metricStandard: "N8 at 40cm",
-      description: "Reading vision at normal distance",
-      dmvRequirement: "Not required",
-      internationalNorm: "Jaeger J2"
-    },
-    {
-      testType: "Contrast Sensitivity",
-      usStandard: "Pelli-Robson 1.65",
-      metricStandard: "MARS Letter 1.52",
-      description: "Ability to see objects in low contrast",
-      dmvRequirement: "Not standardized",
-      internationalNorm: "Log CS 1.5"
-    },
-    {
-      testType: "Binocular Vision",
-      usStandard: "40 arc seconds",
-      metricStandard: "Stereoacuity 60\"",
-      description: "Depth perception and eye coordination",
-      dmvRequirement: "Monocular allowed",
-      internationalNorm: "TNO Test"
-    }
+    { testType: "Visual Acuity", usStandard: "20/20", metricStandard: "6/6", description: "Normal vision at 20 feet", dmvRequirement: "20/40 or better", internationalNorm: "LogMAR 0.0", range: "20/15 to 20/25" },
+    { testType: "Color Vision", usStandard: "Ishihara 38 Plates", metricStandard: "D-15 Farnsworth", description: "Red-green color distinction", dmvRequirement: "Pass/Fail basis", internationalNorm: "CIE 1931", range: "12-14/14 plates" },
+    { testType: "Peripheral Vision", usStandard: "140° Horizontal", metricStandard: "Visual Field 30-2", description: "Side vision from central fixation", dmvRequirement: "110° minimum", internationalNorm: "Goldmann", range: "140-170°" },
+    { testType: "Near Vision", usStandard: "20/40 at 16\"", metricStandard: "N8 at 40cm", description: "Reading vision", dmvRequirement: "Not required", internationalNorm: "Jaeger J2", range: "J1-J2" },
+    { testType: "Contrast", usStandard: "Pelli-Robson 1.65", metricStandard: "MARS 1.52", description: "Low contrast objects", dmvRequirement: "Not standardized", internationalNorm: "Log CS 1.5", range: "1.5-2.0 Log CS" },
+    { testType: "Binocular", usStandard: "40 arc sec", metricStandard: "Stereoacuity 60\"", description: "Depth perception", dmvRequirement: "Monocular allowed", internationalNorm: "TNO Test", range: "40-60 arc sec" },
   ];
 
-  // Updated with accurate state DMV requirements from official sources
   const dmvRequirements = [
-    {
-      state: "Illinois",
-      requirement: "20/70 or better (both eyes)",
-      colorVision: "Not required",
-      peripheralVision: "140° horizontal",
-      notes: "Daylight only if 20/41-20/70",
-      officialLink: "https://www.ilsos.gov/departments/drivers/"
-    },
-    {
-      state: "Florida",
-      requirement: "20/40 or better",
-      colorVision: "Not required",
-      peripheralVision: "130° horizontal",
-      notes: "Min 20/70 if not correctable",
-      officialLink: "https://www.flhsmv.gov/driver-licenses-id-cards/medical-review/vision-standards/"
-    },
-    {
-      state: "New York",
-      requirement: "20/70 or better",
-      colorVision: "Not required",
-      peripheralVision: "140° horizontal",
-      notes: "Max 20/100 through carrier lens",
-      officialLink: "https://dmv.ny.gov/driver-license/vision-requirements"
-    },
-    {
-      state: "South Carolina",
-      requirement: "20/120 or better",
-      colorVision: "Not required",
-      peripheralVision: "120° horiz, 80° vert",
-      notes: "In better functioning eye",
-      officialLink: "https://www.scdmvonline.com/"
-    },
-    {
-      state: "California",
-      requirement: "20/40 or better",
-      colorVision: "Required",
-      peripheralVision: "140° horizontal",
-      notes: "Each eye tested separately",
-      officialLink: "https://www.dmv.ca.gov/portal/"
-    },
-    {
-      state: "Texas",
-      requirement: "20/50 or better",
-      colorVision: "Not required",
-      peripheralVision: "140° horizontal",
-      notes: "20/70 with restrictions",
-      officialLink: "https://www.dps.texas.gov/section/driver-license"
-    }
+    { state: "Illinois", requirement: "20/70", colorVision: "No", peripheral: "140°", notes: "Daylight if 20/41-20/70", officialLink: "https://www.ilsos.gov/departments/drivers/" },
+    { state: "Florida", requirement: "20/40", colorVision: "No", peripheral: "130°", notes: "Min 20/70 if not correctable", officialLink: "https://www.flhsmv.gov/driver-licenses-id-cards/medical-review/vision-standards/" },
+    { state: "New York", requirement: "20/70", colorVision: "No", peripheral: "140°", notes: "Max 20/100 carrier lens", officialLink: "https://dmv.ny.gov/driver-license/vision-requirements" },
+    { state: "South Carolina", requirement: "20/120", colorVision: "No", peripheral: "120°H, 80°V", notes: "Better functioning eye", officialLink: "https://www.scdmvonline.com/" },
+    { state: "California", requirement: "20/40", colorVision: "Yes", peripheral: "140°", notes: "Each eye separately", officialLink: "https://www.dmv.ca.gov/portal/" },
+    { state: "Texas", requirement: "20/50", colorVision: "No", peripheral: "140°", notes: "20/70 with restrictions", officialLink: "https://www.dps.texas.gov/section/driver-license" },
   ];
 
   const internationalComparison = [
-    {
-      country: "United States",
-      standard: "Snellen 20/20",
-      drivingRequirement: "20/40",
-      colorTest: "Ishihara 38 plates",
-      agency: "ANSI Z80.1",
-      peripheralReq: "140° horizontal"
-    },
-    {
-      country: "United Kingdom", 
-      standard: "Snellen 6/6",
-      drivingRequirement: "6/12",
-      colorTest: "Ishihara 24 plates",
-      agency: "DVLA Standards",
-      peripheralReq: "120° horizontal"
-    },
-    {
-      country: "Canada",
-      standard: "Snellen 20/20",
-      drivingRequirement: "20/50",
-      colorTest: "Ishihara/D-15",
-      agency: "CAN/CSA-Z94.3",
-      peripheralReq: "150° horizontal"
-    },
-    {
-      country: "Australia",
-      standard: "Snellen 6/6",
-      drivingRequirement: "6/12",
-      colorTest: "Ishihara/D-15",
-      agency: "Austroads Guide",
-      peripheralReq: "110° horizontal"
-    },
-    {
-      country: "European Union",
-      standard: "LogMAR 0.0",
-      drivingRequirement: "0.5 decimal",
-      colorTest: "Ishihara/Farnsworth",
-      agency: "ISO 8596",
-      peripheralReq: "120° horizontal"
-    },
-    {
-      country: "Japan",
-      standard: "Landolt C 1.0",
-      drivingRequirement: "0.7 decimal",
-      colorTest: "Ishihara (Japanese)",
-      agency: "JIS T 7309",
-      peripheralReq: "140° horizontal"
-    }
+    { country: "United States", standard: "Snellen 20/20", drivingReq: "20/40", colorTest: "Ishihara 38", agency: "ANSI Z80.1", peripheral: "140°", color: "test-acuity" },
+    { country: "United Kingdom", standard: "Snellen 6/6", drivingReq: "6/12", colorTest: "Ishihara 24", agency: "DVLA", peripheral: "120°", color: "test-peripheral" },
+    { country: "Canada", standard: "Snellen 20/20", drivingReq: "20/50", colorTest: "Ishihara/D-15", agency: "CSA-Z94.3", peripheral: "150°", color: "test-color" },
+    { country: "Australia", standard: "Snellen 6/6", drivingReq: "6/12", colorTest: "Ishihara/D-15", agency: "Austroads", peripheral: "110°", color: "test-dmv" },
+    { country: "European Union", standard: "LogMAR 0.0", drivingReq: "0.5 decimal", colorTest: "Ishihara/Farnsworth", agency: "ISO 8596", peripheral: "120°", color: "test-prescription" },
+    { country: "Japan", standard: "Landolt C 1.0", drivingReq: "0.7 decimal", colorTest: "Ishihara (JP)", agency: "JIS T 7309", peripheral: "140°", color: "test-near" },
   ];
 
-  // Authority references for outbound links
   const authorityReferences = [
-    {
-      name: "World Health Organization - Vision",
-      url: "https://www.who.int/health-topics/blindness-and-vision-loss",
-      description: "Global vision health standards and guidelines"
-    },
-    {
-      name: "American Academy of Ophthalmology",
-      url: "https://www.aao.org/",
-      description: "Clinical standards and eye health education"
-    },
-    {
-      name: "National Eye Institute (NIH)",
-      url: "https://www.nei.nih.gov/",
-      description: "Eye disease research and vision information"
-    },
-    {
-      name: "American Optometric Association",
-      url: "https://www.aoa.org/",
-      description: "Optometry standards and doctor locator"
-    },
-    {
-      name: "Prevent Blindness",
-      url: "https://preventblindness.org/",
-      description: "Vision screening guidelines and resources"
-    },
-    {
-      name: "EyeWiki (AAO)",
-      url: "https://eyewiki.org/",
-      description: "Medical reference for eye conditions"
-    }
+    { name: "WHO - Vision", url: "https://www.who.int/health-topics/blindness-and-vision-loss", desc: "Global vision health standards" },
+    { name: "American Academy of Ophthalmology", url: "https://www.aao.org/", desc: "Clinical standards" },
+    { name: "National Eye Institute (NIH)", url: "https://www.nei.nih.gov/", desc: "Eye disease research" },
+    { name: "American Optometric Association", url: "https://www.aoa.org/", desc: "Optometry standards" },
+    { name: "Prevent Blindness", url: "https://preventblindness.org/", desc: "Screening guidelines" },
+    { name: "EyeWiki (AAO)", url: "https://eyewiki.org/", desc: "Medical reference" },
   ];
+
+  const colorMap: Record<string, string> = {
+    "test-acuity": "border-test-acuity/30",
+    "test-peripheral": "border-test-peripheral/30",
+    "test-color": "border-test-color/30",
+    "test-dmv": "border-test-dmv/30",
+    "test-prescription": "border-test-prescription/30",
+    "test-near": "border-test-near/30",
+  };
+
+  const iconColorMap: Record<string, string> = {
+    "test-acuity": "text-test-acuity",
+    "test-peripheral": "text-test-peripheral",
+    "test-color": "text-test-color",
+    "test-dmv": "text-test-dmv",
+    "test-prescription": "text-test-prescription",
+    "test-near": "text-test-near",
+  };
 
   return (
-    <section className="py-20 bg-medical-light">
+    <section className="py-16 sm:py-20 bg-gradient-to-b from-medical-light to-background">
       <div className="container mx-auto px-4">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-4xl font-bold text-medical-dark mb-6">
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <span className="inline-block text-sm font-semibold text-test-near uppercase tracking-wider mb-2">Standards</span>
+          <h2 className="text-3xl sm:text-4xl font-bold text-medical-dark mb-4">
             International Vision Testing Standards
           </h2>
-          <p className="text-xl text-muted-foreground">
-            Our <strong>online vision tests</strong> follow international standards and 
-            protocols established by leading vision care organizations worldwide.
+          <p className="text-muted-foreground">
+            Our tests follow international standards and protocols from leading vision care organizations.
           </p>
         </div>
 
-        {/* Vision Test Standards Table */}
-        <div className="mb-16">
-          <h3 className="text-2xl font-bold text-medical-dark mb-8 text-center">
-            Vision Test Standards by Type
-          </h3>
-          
+        {/* Vision Standards Table */}
+        <div className="mb-12">
+          <h3 className="text-xl font-bold text-medical-dark mb-6 text-center">Standards by Test Type</h3>
           <div className="overflow-x-auto">
-            <div className="bg-white rounded-lg shadow-card min-w-[1000px]">
-              <div className="grid grid-cols-7 gap-2 p-4 bg-primary text-primary-foreground rounded-t-lg text-sm font-semibold">
-                <div>Test Type</div>
-                <div>US Standard</div>
-                <div>Metric Standard</div>
-                <div>DMV Requirement</div>
-                <div>International Norm</div>
-                <div>Normal Range</div>
-                <div>Description</div>
+            <div className="bg-white rounded-xl shadow-card min-w-[800px]">
+              <div className="grid grid-cols-7 gap-1 p-3 bg-gradient-to-r from-test-near to-test-prescription text-white rounded-t-xl text-[10px] sm:text-xs font-semibold">
+                <div>Test</div><div>US</div><div>Metric</div><div>DMV Req</div><div>Int'l Norm</div><div>Normal</div><div>Description</div>
               </div>
-              
-              {visionStandards.map((standard, index) => (
-                <div key={index} className={`grid grid-cols-7 gap-2 p-4 border-b border-border text-sm ${index % 2 === 0 ? 'bg-gray-50' : 'bg-white'}`}>
-                  <div className="font-semibold text-medical-dark">{standard.testType}</div>
-                  <div className="text-primary font-medium">{standard.usStandard}</div>
-                  <div className="text-muted-foreground">{standard.metricStandard}</div>
-                  <div className="text-trust-green">{standard.dmvRequirement}</div>
-                  <div className="text-muted-foreground">{standard.internationalNorm}</div>
-                  <div className="text-medical-dark font-medium">
-                    {standard.testType === 'Visual Acuity' && '20/15 to 20/25'}
-                    {standard.testType === 'Color Vision' && '12-14/14 plates'}
-                    {standard.testType === 'Peripheral Vision' && '140-170°'}
-                    {standard.testType === 'Near Vision' && 'J1-J2 (Jaeger)'}
-                    {standard.testType === 'Contrast Sensitivity' && '1.5-2.0 Log CS'}
-                    {standard.testType === 'Binocular Vision' && '40-60 arc sec'}
-                  </div>
-                  <div className="text-muted-foreground">{standard.description}</div>
+              {visionStandards.map((s, i) => (
+                <div key={i} className={`grid grid-cols-7 gap-1 p-3 border-b border-border text-[10px] sm:text-xs ${i % 2 === 0 ? 'bg-accent/30' : 'bg-white'}`}>
+                  <div className="font-semibold text-medical-dark">{s.testType}</div>
+                  <div className="text-primary font-medium">{s.usStandard}</div>
+                  <div className="text-muted-foreground">{s.metricStandard}</div>
+                  <div className="text-trust-green">{s.dmvRequirement}</div>
+                  <div className="text-muted-foreground">{s.internationalNorm}</div>
+                  <div className="text-medical-dark">{s.range}</div>
+                  <div className="text-muted-foreground">{s.description}</div>
                 </div>
               ))}
             </div>
           </div>
         </div>
 
-        {/* Detailed Test Parameters Table */}
-        <div className="mb-16">
-          <h3 className="text-2xl font-bold text-medical-dark mb-8 text-center">
-            Detailed Test Parameters & Scoring
-          </h3>
-          
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {/* Visual Acuity Details */}
-            <Card className="shadow-card">
-              <CardHeader>
-                <CardTitle className="text-lg text-medical-dark flex items-center space-x-2">
-                  <Eye className="w-5 h-5 text-primary" />
-                  <span>Visual Acuity Testing</span>
+        {/* Detailed Test Cards */}
+        <div className="mb-12">
+          <h3 className="text-xl font-bold text-medical-dark mb-6 text-center">Test Parameters & Scoring</h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+            <Card className="shadow-card border-0 overflow-hidden">
+              <div className="h-1.5 bg-gradient-to-r from-test-acuity to-test-acuity/60" />
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base flex items-center gap-2">
+                  <Eye className="w-5 h-5 text-test-acuity" /> Visual Acuity Testing
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="space-y-3 text-sm">
-                  <div className="flex justify-between border-b pb-2">
-                    <span className="font-medium">Snellen Result</span>
-                    <span className="font-medium">Interpretation</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>20/15</span>
-                    <span className="text-trust-green">Better than normal</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>20/20</span>
-                    <span className="text-trust-green">Normal vision</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>20/25</span>
-                    <span className="text-medical-dark">Slight blur</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>20/40</span>
-                    <span className="text-yellow-600">DMV minimum (most states)</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>20/200</span>
-                    <span className="text-red-600">Legal blindness</span>
-                  </div>
+                <div className="space-y-2 text-xs sm:text-sm">
+                  {[
+                    ["20/15", "Better than normal", "text-trust-green"],
+                    ["20/20", "Normal vision", "text-trust-green"],
+                    ["20/25", "Slight blur", "text-medical-dark"],
+                    ["20/40", "DMV minimum", "text-test-dmv"],
+                    ["20/200", "Legal blindness", "text-destructive"],
+                  ].map(([val, label, color], i) => (
+                    <div key={i} className="flex justify-between">
+                      <span className="font-medium">{val}</span>
+                      <span className={color as string}>{label}</span>
+                    </div>
+                  ))}
                 </div>
               </CardContent>
             </Card>
 
-            {/* Color Vision Details */}
-            <Card className="shadow-card">
-              <CardHeader>
-                <CardTitle className="text-lg text-medical-dark flex items-center space-x-2">
-                  <Palette className="w-5 h-5 text-primary" />
-                  <span>Color Vision Assessment</span>
+            <Card className="shadow-card border-0 overflow-hidden">
+              <div className="h-1.5 bg-gradient-to-r from-test-color to-test-color/60" />
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base flex items-center gap-2">
+                  <Palette className="w-5 h-5 text-test-color" /> Color Vision Assessment
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="space-y-3 text-sm">
-                  <div className="flex justify-between border-b pb-2">
-                    <span className="font-medium">Plates Correct</span>
-                    <span className="font-medium">Color Vision Status</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>13-14/14</span>
-                    <span className="text-trust-green">Normal</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>10-12/14</span>
-                    <span className="text-medical-dark">Mild deficiency</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>6-9/14</span>
-                    <span className="text-yellow-600">Moderate deficiency</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>&lt;6/14</span>
-                    <span className="text-red-600">Severe deficiency</span>
-                  </div>
-                  <div className="text-xs text-muted-foreground pt-2">
-                    *Red-green deficiency affects 8% of men, 0.5% of women
-                  </div>
+                <div className="space-y-2 text-xs sm:text-sm">
+                  {[
+                    ["13-14/14", "Normal", "text-trust-green"],
+                    ["10-12/14", "Mild deficiency", "text-medical-dark"],
+                    ["6-9/14", "Moderate", "text-test-dmv"],
+                    ["<6/14", "Severe", "text-destructive"],
+                  ].map(([val, label, color], i) => (
+                    <div key={i} className="flex justify-between">
+                      <span className="font-medium">{val}</span>
+                      <span className={color as string}>{label}</span>
+                    </div>
+                  ))}
+                  <p className="text-[10px] text-muted-foreground pt-1">*Affects 8% of men, 0.5% of women</p>
                 </div>
               </CardContent>
             </Card>
           </div>
         </div>
 
-        {/* DMV Requirements by State with Official Links */}
-        <div className="mb-16">
-          <h3 className="text-2xl font-bold text-medical-dark mb-8 text-center">
-            DMV Vision Requirements by State
-          </h3>
-          <p className="text-center text-muted-foreground mb-6 max-w-2xl mx-auto">
-            Official visual acuity requirements for driver's licenses. Click state links for official DMV information.
-          </p>
-          
+        {/* DMV Requirements */}
+        <div className="mb-12">
+          <h3 className="text-xl font-bold text-medical-dark mb-6 text-center">DMV Requirements by State</h3>
           <div className="overflow-x-auto">
-            <div className="bg-white rounded-lg shadow-card min-w-[800px]">
-              <div className="grid grid-cols-6 gap-2 p-4 bg-trust-green text-white rounded-t-lg text-sm font-semibold">
-                <div>State</div>
-                <div>Visual Acuity</div>
-                <div>Color Vision</div>
-                <div>Peripheral Vision</div>
-                <div>Notes</div>
-                <div>Official Link</div>
+            <div className="bg-white rounded-xl shadow-card min-w-[600px]">
+              <div className="grid grid-cols-6 gap-1 p-3 bg-gradient-to-r from-trust-green to-test-peripheral text-white rounded-t-xl text-[10px] sm:text-xs font-semibold">
+                <div>State</div><div>Acuity</div><div>Color</div><div>Peripheral</div><div>Notes</div><div>Link</div>
               </div>
-              
-              {dmvRequirements.map((req, index) => (
-                <div key={index} className={`grid grid-cols-6 gap-2 p-4 border-b border-border text-sm ${index % 2 === 0 ? 'bg-gray-50' : 'bg-white'}`}>
-                  <div className="font-semibold text-medical-dark">{req.state}</div>
-                  <div className="text-primary">{req.requirement}</div>
-                  <div className="text-muted-foreground">{req.colorVision}</div>
-                  <div className="text-muted-foreground">{req.peripheralVision}</div>
-                  <div className="text-xs text-muted-foreground">{req.notes}</div>
+              {dmvRequirements.map((r, i) => (
+                <div key={i} className={`grid grid-cols-6 gap-1 p-3 border-b border-border text-[10px] sm:text-xs ${i % 2 === 0 ? 'bg-accent/30' : 'bg-white'}`}>
+                  <div className="font-semibold text-medical-dark">{r.state}</div>
+                  <div className="text-primary">{r.requirement}</div>
+                  <div className="text-muted-foreground">{r.colorVision}</div>
+                  <div className="text-muted-foreground">{r.peripheral}</div>
+                  <div className="text-muted-foreground">{r.notes}</div>
                   <div>
-                    <a 
-                      href={req.officialLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center space-x-1 text-primary hover:underline text-xs"
-                    >
-                      <ExternalLink className="w-3 h-3" />
-                      <span>Official</span>
+                    <a href={r.officialLink} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline flex items-center gap-0.5">
+                      <ExternalLink className="w-3 h-3" />Official
                     </a>
                   </div>
                 </div>
@@ -373,115 +175,73 @@ const InternationalStandardsSection = () => {
           </div>
         </div>
 
-        {/* International Comparison */}
-        <div className="mb-16">
-          <h3 className="text-2xl font-bold text-medical-dark mb-8 text-center">
-            International Standards Comparison
-          </h3>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {internationalComparison.map((country, index) => (
-              <Card key={index} className="bg-gradient-card shadow-card">
-                <CardHeader className="pb-3">
-                  <CardTitle className="text-lg text-medical-dark flex items-center space-x-2">
-                    <Globe className="w-5 h-5 text-primary" />
-                    <span>{country.country}</span>
+        {/* International Comparison Cards */}
+        <div className="mb-12">
+          <h3 className="text-xl font-bold text-medical-dark mb-6 text-center">International Standards</h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {internationalComparison.map((c, i) => (
+              <Card key={i} className={`shadow-card border ${colorMap[c.color]} overflow-hidden`}>
+                <div className={`h-1 bg-gradient-to-r from-${c.color} to-${c.color}/60`} />
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-sm flex items-center gap-2">
+                    <Globe className={`w-4 h-4 ${iconColorMap[c.color]}`} />{c.country}
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-3">
-                  <div className="space-y-2 text-sm">
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Vision Standard:</span>
-                      <span className="font-medium text-medical-dark">{country.standard}</span>
+                <CardContent className="space-y-1.5 text-xs">
+                  {[
+                    ["Standard", c.standard],
+                    ["Driving", c.drivingReq],
+                    ["Color Test", c.colorTest],
+                    ["Peripheral", c.peripheral],
+                    ["Authority", c.agency],
+                  ].map(([label, val], j) => (
+                    <div key={j} className="flex justify-between">
+                      <span className="text-muted-foreground">{label}:</span>
+                      <span className="font-medium text-medical-dark">{val}</span>
                     </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Driving Req:</span>
-                      <span className="font-medium text-trust-green">{country.drivingRequirement}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Color Test:</span>
-                      <span className="font-medium text-medical-dark">{country.colorTest}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Peripheral:</span>
-                      <span className="font-medium text-primary">{country.peripheralReq}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Authority:</span>
-                      <span className="font-medium text-primary">{country.agency}</span>
-                    </div>
-                  </div>
+                  ))}
                 </CardContent>
               </Card>
             ))}
           </div>
         </div>
 
-        {/* Authoritative References Section */}
-        <div className="mb-16">
-          <h3 className="text-2xl font-bold text-medical-dark mb-8 text-center">
-            Authoritative References & Standards
-          </h3>
-          <p className="text-center text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Our testing methodology is based on standards established by these leading vision care organizations.
-          </p>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {authorityReferences.map((ref, index) => (
-              <a 
-                key={index}
-                href={ref.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-white p-6 rounded-lg shadow-card hover:shadow-hover transition-all border border-border hover:border-primary"
-              >
-                <div className="flex items-center space-x-2 mb-3">
-                  <ExternalLink className="w-5 h-5 text-primary" />
-                  <h4 className="font-semibold text-medical-dark">{ref.name}</h4>
-                </div>
-                <p className="text-sm text-muted-foreground">{ref.description}</p>
+        {/* Authority References */}
+        <div className="mb-12">
+          <h3 className="text-xl font-bold text-medical-dark mb-6 text-center">Authoritative References</h3>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            {authorityReferences.map((ref, i) => (
+              <a key={i} href={ref.url} target="_blank" rel="noopener noreferrer" 
+                className="bg-white p-4 rounded-xl shadow-card hover:shadow-hover transition-all border border-border hover:border-primary text-center group">
+                <ExternalLink className="w-4 h-4 text-primary mx-auto mb-2 group-hover:scale-110 transition-transform" />
+                <h4 className="font-semibold text-xs text-medical-dark mb-1">{ref.name}</h4>
+                <p className="text-[10px] text-muted-foreground">{ref.desc}</p>
               </a>
             ))}
           </div>
         </div>
 
-        {/* Standards Compliance - Updated to remove false FDA claims */}
-        <div className="bg-white rounded-lg p-8 shadow-card">
-          <h3 className="text-2xl font-bold text-medical-dark mb-6 text-center">
-            Our Testing Standards & Methodology
-          </h3>
-          
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 text-center">
-            <div className="space-y-3">
-              <Shield className="w-12 h-12 text-trust-green mx-auto" />
-              <h4 className="font-semibold text-medical-dark">ANSI Z80.1 Standard</h4>
-              <p className="text-sm text-muted-foreground">American National Standards Institute ophthalmic standards</p>
-            </div>
-            
-            <div className="space-y-3">
-              <Award className="w-12 h-12 text-primary mx-auto" />
-              <h4 className="font-semibold text-medical-dark">Snellen Chart Protocol</h4>
-              <p className="text-sm text-muted-foreground">Standardized visual acuity testing methodology</p>
-            </div>
-            
-            <div className="space-y-3">
-              <CheckCircle className="w-12 h-12 text-trust-green mx-auto" />
-              <h4 className="font-semibold text-medical-dark">Ishihara Color Plates</h4>
-              <p className="text-sm text-muted-foreground">Internationally recognized color vision assessment</p>
-            </div>
-            
-            <div className="space-y-3">
-              <Globe className="w-12 h-12 text-primary mx-auto" />
-              <h4 className="font-semibold text-medical-dark">WHO Guidelines</h4>
-              <p className="text-sm text-muted-foreground">World Health Organization vision screening protocols</p>
-            </div>
+        {/* Standards Compliance */}
+        <div className="bg-white rounded-xl p-6 sm:p-8 shadow-card">
+          <h3 className="text-xl font-bold text-medical-dark mb-6 text-center">Our Testing Methodology</h3>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+            {[
+              { icon: Shield, label: "ANSI Z80.1", desc: "Ophthalmic standards", color: "text-trust-green" },
+              { icon: Award, label: "Snellen Protocol", desc: "Visual acuity testing", color: "text-test-acuity" },
+              { icon: CheckCircle, label: "Ishihara Plates", desc: "Color vision assessment", color: "text-test-color" },
+              { icon: Globe, label: "WHO Guidelines", desc: "Screening protocols", color: "text-test-prescription" },
+            ].map((item, i) => (
+              <div key={i} className="space-y-2">
+                <item.icon className={`w-10 h-10 ${item.color} mx-auto`} />
+                <h4 className="font-semibold text-xs sm:text-sm text-medical-dark">{item.label}</h4>
+                <p className="text-[10px] sm:text-xs text-muted-foreground">{item.desc}</p>
+              </div>
+            ))}
           </div>
-          
-          <div className="mt-8 p-4 bg-gray-50 rounded-lg">
-            <p className="text-sm text-muted-foreground text-center">
-              <strong>Important:</strong> Our online vision tests are screening tools designed to provide preliminary vision assessment. 
-              Results do not constitute a medical diagnosis and should be confirmed by a licensed optometrist or ophthalmologist 
-              for official prescriptions, medical treatment, or legal documentation.
+          <div className="mt-6 p-4 bg-accent/50 rounded-xl">
+            <p className="text-[10px] sm:text-xs text-muted-foreground text-center">
+              <strong>Important:</strong> Our online vision tests are screening tools. Results should be confirmed by a licensed 
+              optometrist or ophthalmologist for official prescriptions, medical treatment, or legal documentation.
             </p>
           </div>
         </div>
