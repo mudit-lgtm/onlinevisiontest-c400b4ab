@@ -137,6 +137,22 @@ const VisionTestsSection = () => {
       officialLink: "https://www.flhsmv.gov/driver-licenses-id-cards/medical-review/vision-standards/"
     },
     {
+      state: "California",
+      requirement: "20/40 or better (both eyes)",
+      field: "No specific field requirement",
+      description: "Prepare for California DMV vision test. Requires 20/40 visual acuity in both eyes together. With one eye, 20/40 in that eye required.",
+      hashId: "california-dmv-vision-test",
+      officialLink: "https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/vision-requirements/"
+    },
+    {
+      state: "Texas",
+      requirement: "20/40 or better",
+      field: "No specific field requirement",
+      description: "Prepare for Texas DPS vision screening. Requires 20/40 visual acuity with both eyes. Corrective lenses restriction if needed.",
+      hashId: "texas-dmv-vision-test",
+      officialLink: "https://www.dps.texas.gov/section/driver-license"
+    },
+    {
       state: "New York",
       requirement: "20/70 or better",
       field: "140° horizontal",
@@ -145,12 +161,28 @@ const VisionTestsSection = () => {
       officialLink: "https://dmv.ny.gov/driver-license/vision-requirements"
     },
     {
+      state: "North Carolina",
+      requirement: "20/40 or better",
+      field: "60° temporal in each eye",
+      description: "Prepare for NC DMV vision screening. Requires 20/40 in each eye or both together. Restricted license possible with 20/70.",
+      hashId: "nc-dmv-vision-test",
+      officialLink: "https://www.ncdot.gov/dmv/license-id/"
+    },
+    {
       state: "South Carolina",
       requirement: "20/120 or better",
       field: "120° horizontal, 80° vertical",
       description: "Prepare for SCDMV vision screening. South Carolina has lenient 20/120 acuity requirement in better functioning eye.",
       hashId: "sc-dmv-vision-test",
       officialLink: "https://www.scdmvonline.com/"
+    },
+    {
+      state: "Minnesota",
+      requirement: "20/40 or better",
+      field: "105° horizontal",
+      description: "Practice for MN DVS vision test. Minnesota requires 20/40 in better eye. Restricted license possible with 20/70.",
+      hashId: "mn-dmv-vision-test",
+      officialLink: "https://dps.mn.gov/divisions/dvs/Pages/default.aspx"
     }
   ];
 
