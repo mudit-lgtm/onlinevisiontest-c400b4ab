@@ -137,7 +137,7 @@ const HeroSection = () => {
               <Button
                 size="lg"
                 variant="outline"
-                className="border-2 border-white/50 text-white hover:bg-white/10 text-base sm:text-lg px-6 sm:px-8 py-5 sm:py-6 font-semibold"
+                className="border-2 border-white/50 text-black hover:bg-white/10 text-base sm:text-lg px-6 sm:px-8 py-5 sm:py-6 font-semibold"
                 onClick={() => document.getElementById('vision-tests')?.scrollIntoView({ behavior: 'smooth' })}
               >
                 Explore All Tests
