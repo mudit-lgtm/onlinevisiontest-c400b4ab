@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Shield, Award, Eye, CheckCircle, Star, Globe } from "lucide-react";
 import trustBadges from "@/assets/trust-badges.jpg";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const AboutSection = () => {
   const stats = [
