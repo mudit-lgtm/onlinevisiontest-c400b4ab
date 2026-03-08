@@ -1,48 +1,36 @@
 import { Eye, Phone, Mail, MapPin, Shield, Award, Clock, ExternalLink } from "lucide-react";
-import { useState } from "react";
-import VisionTestModal from "./VisionTestModal";
 
 const Footer = () => {
-  const [selectedTest, setSelectedTest] = useState<string | null>(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
-  const handleTestClick = (testTitle: string) => {
-    setSelectedTest(testTitle);
-    setIsModalOpen(true);
-  };
-
-  const handleCloseModal = () => {
-    setSelectedTest(null);
-    setIsModalOpen(false);
-  };
-
   const visionTestLinks = [
-    { name: "Free Online Vision Test", testTitle: "20/20 Vision Test Online" },
-    { name: "20/20 Vision Test Online", testTitle: "20/20 Vision Test Online" },
-    { name: "Color Vision Test Online", testTitle: "Color Vision Test Online" },
-    { name: "DMV Vision Test Practice", testTitle: "DMV Vision Test Online" },
-    { name: "Peripheral Vision Test", testTitle: "Peripheral Vision Test" },
-    { name: "Near Vision Test Online", testTitle: "Near Vision Test Online" },
-    { name: "Reading Glasses Test", testTitle: "Near Vision Test Online" },
+    { name: "Free Online Vision Test", hash: "#2020-vision-test" },
+    { name: "20/20 Vision Test Online", hash: "#2020-vision-test" },
+    { name: "Color Vision Test Online", hash: "#color-vision-test" },
+    { name: "DMV Vision Test Practice", hash: "#dmv-vision-test" },
+    { name: "Peripheral Vision Test", hash: "#peripheral-vision-test" },
+    { name: "Near Vision Test Online", hash: "#near-vision-test" },
+    { name: "Reading Glasses Test", hash: "#near-vision-test" },
   ];
 
   const dmvTestLinks = [
-    { name: "Illinois DMV Vision Test", testTitle: "DMV Vision Test Online" },
-    { name: "Florida DMV Eye Test", testTitle: "DMV Vision Test Online" },
-    { name: "NY DMV Vision Test", testTitle: "DMV Vision Test Online" },
-    { name: "SC DMV Vision Test", testTitle: "DMV Vision Test Online" },
+    { name: "Illinois DMV Vision Test", hash: "#illinois-dmv-vision-test" },
+    { name: "Florida DMV Eye Test", hash: "#florida-dmv-vision-test" },
+    { name: "California DMV Vision Test", hash: "#california-dmv-vision-test" },
+    { name: "Texas DMV Vision Test", hash: "#texas-dmv-vision-test" },
+    { name: "NY DMV Vision Test", hash: "#ny-dmv-vision-test" },
+    { name: "NC DMV Vision Test", hash: "#nc-dmv-vision-test" },
+    { name: "SC DMV Vision Test", hash: "#sc-dmv-vision-test" },
+    { name: "MN DMV Vision Test", hash: "#mn-dmv-vision-test" },
   ];
 
   const serviceLinks = [
-    { name: "Vision Prescription Estimate", testTitle: "Prescription Vision Test" },
-    { name: "Eye Test Online Free", testTitle: "20/20 Vision Test Online" },
-    { name: "Glaucoma Screening Test", testTitle: "Peripheral Vision Test" },
-    { name: "Visual Acuity Test Online", testTitle: "20/20 Vision Test Online" },
-    { name: "Binocular Vision Test", testTitle: "20/20 Vision Test Online" },
-    { name: "Visual Field Test Online", testTitle: "Peripheral Vision Test" },
+    { name: "Vision Prescription Estimate", hash: "#prescription-vision-test" },
+    { name: "Eye Test Online Free", hash: "#2020-vision-test" },
+    { name: "Glaucoma Screening Test", hash: "#peripheral-vision-test" },
+    { name: "Visual Acuity Test Online", hash: "#2020-vision-test" },
+    { name: "Binocular Vision Test", hash: "#binocular-vision-test" },
+    { name: "Visual Field Test Online", hash: "#peripheral-vision-test" },
   ];
 
-  // Authority links for SEO and trust
   const authorityLinks = [
     { name: "American Academy of Ophthalmology", url: "https://www.aao.org/" },
     { name: "National Eye Institute (NIH)", url: "https://www.nei.nih.gov/" },
@@ -51,10 +39,11 @@ const Footer = () => {
     { name: "Prevent Blindness", url: "https://preventblindness.org/" },
   ];
 
-  // Official DMV links
   const officialDmvLinks = [
     { name: "Illinois SOS", url: "https://www.ilsos.gov/departments/drivers/" },
     { name: "Florida HSMV", url: "https://www.flhsmv.gov/" },
+    { name: "California DMV", url: "https://www.dmv.ca.gov/" },
+    { name: "Texas DPS", url: "https://www.dps.texas.gov/" },
     { name: "New York DMV", url: "https://dmv.ny.gov/" },
     { name: "South Carolina DMV", url: "https://www.scdmvonline.com/" },
   ];
@@ -85,12 +74,12 @@ const Footer = () => {
             <ul className="space-y-2 text-sm">
               {visionTestLinks.map((link, idx) => (
                 <li key={idx}>
-                  <button 
-                    onClick={() => handleTestClick(link.testTitle)} 
-                    className="hover:text-primary-glow transition-colors text-left"
+                  <a 
+                    href={link.hash}
+                    className="hover:text-primary-glow transition-colors"
                   >
                     {link.name}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -102,12 +91,12 @@ const Footer = () => {
             <ul className="space-y-2 text-sm">
               {dmvTestLinks.map((link, idx) => (
                 <li key={idx}>
-                  <button 
-                    onClick={() => handleTestClick(link.testTitle)} 
-                    className="hover:text-primary-glow transition-colors text-left"
+                  <a 
+                    href={link.hash}
+                    className="hover:text-primary-glow transition-colors"
                   >
                     {link.name}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -135,12 +124,12 @@ const Footer = () => {
             <ul className="space-y-2 text-sm">
               {serviceLinks.map((link, idx) => (
                 <li key={idx}>
-                  <button 
-                    onClick={() => handleTestClick(link.testTitle)} 
-                    className="hover:text-primary-glow transition-colors text-left"
+                  <a 
+                    href={link.hash}
+                    className="hover:text-primary-glow transition-colors"
                   >
                     {link.name}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -189,7 +178,7 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Trust Indicators - Updated to remove false claims */}
+        {/* Trust Indicators */}
         <div className="border-t border-gray-600 mt-8 pt-8">
           <div className="flex flex-wrap justify-center items-center gap-8 text-sm text-gray-300">
             <div className="flex items-center space-x-2">
@@ -211,7 +200,7 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Disclaimer - Enhanced for legal compliance */}
+        {/* Disclaimer */}
         <div className="border-t border-gray-600 mt-6 pt-6">
           <div className="bg-gray-800 p-4 rounded-lg mb-6">
             <h4 className="font-semibold text-primary-glow mb-2">Important Medical Disclaimer</h4>
@@ -235,15 +224,6 @@ const Footer = () => {
           </div>
         </div>
       </div>
-      
-      {/* Test Modal */}
-      {selectedTest && (
-        <VisionTestModal
-          isOpen={isModalOpen}
-          onClose={handleCloseModal}
-          testType={selectedTest}
-        />
-      )}
     </footer>
   );
 };

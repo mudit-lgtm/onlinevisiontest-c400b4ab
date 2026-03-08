@@ -9,46 +9,32 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import VisionTestModal from "./VisionTestModal";
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [selectedTest, setSelectedTest] = useState<string | null>(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
-  const handleTestClick = (testTitle: string) => {
-    setSelectedTest(testTitle);
-    setIsModalOpen(true);
-    setIsOpen(false);
-  };
-
-  const handleCloseModal = () => {
-    setSelectedTest(null);
-    setIsModalOpen(false);
-  };
 
   const handleContactClick = () => {
     document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const visionTestLinks = [
-    { name: "20/20 Vision Test", hash: "#2020-vision-test", testTitle: "20/20 Vision Test Online" },
-    { name: "Color Vision Test", hash: "#color-vision-test", testTitle: "Color Vision Test Online" },
-    { name: "Peripheral Vision Test", hash: "#peripheral-vision-test", testTitle: "Peripheral Vision Test" },
-    { name: "DMV Vision Test", hash: "#dmv-vision-test", testTitle: "DMV Vision Test Online" },
-    { name: "Prescription Test", hash: "#prescription-vision-test", testTitle: "Prescription Vision Test" },
-    { name: "Near Vision Test", hash: "#near-vision-test", testTitle: "Near Vision Test Online" },
+    { name: "20/20 Vision Test", hash: "#2020-vision-test" },
+    { name: "Color Vision Test", hash: "#color-vision-test" },
+    { name: "Peripheral Vision Test", hash: "#peripheral-vision-test" },
+    { name: "DMV Vision Test", hash: "#dmv-vision-test" },
+    { name: "Prescription Test", hash: "#prescription-vision-test" },
+    { name: "Near Vision Test", hash: "#near-vision-test" },
   ];
 
   const dmvTestLinks = [
-    { name: "Illinois DMV Test", hash: "#illinois-dmv-vision-test", testTitle: "DMV Vision Test Online" },
-    { name: "Florida DMV Test", hash: "#florida-dmv-vision-test", testTitle: "DMV Vision Test Online" },
-    { name: "California DMV Test", hash: "#california-dmv-vision-test", testTitle: "DMV Vision Test Online" },
-    { name: "Texas DMV Test", hash: "#texas-dmv-vision-test", testTitle: "DMV Vision Test Online" },
-    { name: "New York DMV Test", hash: "#ny-dmv-vision-test", testTitle: "DMV Vision Test Online" },
-    { name: "North Carolina DMV Test", hash: "#nc-dmv-vision-test", testTitle: "DMV Vision Test Online" },
-    { name: "South Carolina DMV Test", hash: "#sc-dmv-vision-test", testTitle: "DMV Vision Test Online" },
-    { name: "Minnesota DMV Test", hash: "#mn-dmv-vision-test", testTitle: "DMV Vision Test Online" },
+    { name: "Illinois DMV Test", hash: "#illinois-dmv-vision-test" },
+    { name: "Florida DMV Test", hash: "#florida-dmv-vision-test" },
+    { name: "California DMV Test", hash: "#california-dmv-vision-test" },
+    { name: "Texas DMV Test", hash: "#texas-dmv-vision-test" },
+    { name: "New York DMV Test", hash: "#ny-dmv-vision-test" },
+    { name: "North Carolina DMV Test", hash: "#nc-dmv-vision-test" },
+    { name: "South Carolina DMV Test", hash: "#sc-dmv-vision-test" },
+    { name: "Minnesota DMV Test", hash: "#mn-dmv-vision-test" },
   ];
 
   const navigation = [
@@ -112,12 +98,8 @@ const Header = () => {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56">
                 {visionTestLinks.map((test) => (
-                  <DropdownMenuItem 
-                    key={test.name}
-                    onClick={() => handleTestClick(test.testTitle)}
-                    className="cursor-pointer"
-                  >
-                    {test.name}
+                  <DropdownMenuItem key={test.name} asChild className="cursor-pointer">
+                    <a href={test.hash}>{test.name}</a>
                   </DropdownMenuItem>
                 ))}
                 <DropdownMenuSeparator />
@@ -125,12 +107,8 @@ const Header = () => {
                   State DMV Tests
                 </DropdownMenuItem>
                 {dmvTestLinks.map((test) => (
-                  <DropdownMenuItem 
-                    key={test.name}
-                    onClick={() => handleTestClick(test.testTitle)}
-                    className="cursor-pointer pl-4"
-                  >
-                    {test.name}
+                  <DropdownMenuItem key={test.name} asChild className="cursor-pointer pl-4">
+                    <a href={test.hash}>{test.name}</a>
                   </DropdownMenuItem>
                 ))}
               </DropdownMenuContent>
@@ -138,9 +116,9 @@ const Header = () => {
 
             <Button 
               className="bg-gradient-primary text-primary-foreground hover:shadow-hover transition-all duration-300"
-              onClick={() => handleTestClick('20/20 Vision Test Online')}
+              asChild
             >
-              Start Free Test
+              <a href="#dmv-vision-test">Start Free Test</a>
             </Button>
           </nav>
 
@@ -170,13 +148,14 @@ const Header = () => {
                     <p className="text-sm font-semibold text-muted-foreground mb-3">Vision Tests</p>
                     <div className="flex flex-col space-y-3">
                       {visionTestLinks.map((test) => (
-                        <button
+                        <a
                           key={test.name}
-                          onClick={() => handleTestClick(test.testTitle)}
+                          href={test.hash}
+                          onClick={() => setIsOpen(false)}
                           className="text-left text-medical-dark hover:text-primary transition-colors"
                         >
                           {test.name}
-                        </button>
+                        </a>
                       ))}
                     </div>
                   </div>
@@ -186,22 +165,23 @@ const Header = () => {
                     <p className="text-sm font-semibold text-muted-foreground mb-3">State DMV Tests</p>
                     <div className="flex flex-col space-y-3">
                       {dmvTestLinks.map((test) => (
-                        <button
+                        <a
                           key={test.name}
-                          onClick={() => handleTestClick(test.testTitle)}
+                          href={test.hash}
+                          onClick={() => setIsOpen(false)}
                           className="text-left text-medical-dark hover:text-primary transition-colors"
                         >
                           {test.name}
-                        </button>
+                        </a>
                       ))}
                     </div>
                   </div>
 
                   <Button 
                     className="bg-gradient-primary text-primary-foreground w-full"
-                    onClick={() => handleTestClick('20/20 Vision Test Online')}
+                    asChild
                   >
-                    Start Free Test
+                    <a href="#dmv-vision-test" onClick={() => setIsOpen(false)}>Start Free Test</a>
                   </Button>
                 </div>
               </SheetContent>
@@ -209,15 +189,6 @@ const Header = () => {
           </div>
         </div>
       </div>
-      
-      {/* Test Modal */}
-      {selectedTest && (
-        <VisionTestModal
-          isOpen={isModalOpen}
-          onClose={handleCloseModal}
-          testType={selectedTest}
-        />
-      )}
     </header>
   );
 };
