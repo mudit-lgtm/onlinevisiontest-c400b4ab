@@ -36,7 +36,11 @@ const VisionTestsSection = () => {
         'eye-exam-online': '20/20 Vision Test Online',
         'illinois-dmv-vision-test': 'DMV Vision Test Online',
         'florida-dmv-vision-test': 'DMV Vision Test Online',
+        'california-dmv-vision-test': 'DMV Vision Test Online',
+        'texas-dmv-vision-test': 'DMV Vision Test Online',
         'ny-dmv-vision-test': 'DMV Vision Test Online',
+        'nc-dmv-vision-test': 'DMV Vision Test Online',
+        'mn-dmv-vision-test': 'DMV Vision Test Online',
         'sc-dmv-vision-test': 'DMV Vision Test Online'
       };
       
