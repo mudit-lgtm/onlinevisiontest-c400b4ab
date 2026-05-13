@@ -10,28 +10,28 @@ const heroSlides = [
     tagline: "Pass Your DMV Vision Test",
     subtitle: "Practice state-specific DMV eye tests from home",
     cta: "Start DMV Practice",
-    href: "#dmv-vision-test",
+    href: "/dmv-vision-test",
   },
   {
     gradient: "from-primary via-test-acuity to-test-near",
     tagline: "Check Your 20/20 Vision",
     subtitle: "Clinically-validated Snellen chart screening",
     cta: "Test Your Vision",
-    href: "#2020-vision-test",
+    href: "/2020-vision-test",
   },
   {
     gradient: "from-test-peripheral via-test-peripheral/80 to-trust-green/60",
     tagline: "Screen for Glaucoma",
     subtitle: "Detect blind spots with peripheral vision testing",
     cta: "Start Screening",
-    href: "#peripheral-vision-test",
+    href: "/peripheral-vision-test",
   },
   {
     gradient: "from-test-prescription via-test-prescription/80 to-test-color/60",
     tagline: "Get Your Prescription Estimate",
     subtitle: "Estimate glasses prescription without a prior Rx",
     cta: "Estimate Prescription",
-    href: "#prescription-vision-test",
+    href: "/prescription-vision-test",
   },
 ];
 
@@ -203,7 +203,7 @@ const HeroSection = () => {
                   className="w-full bg-gradient-to-r from-primary to-test-prescription text-white py-5 text-base font-bold hover:opacity-90"
                   asChild
                 >
-                  <a href="#2020-vision-test">Begin Your Free Test Now</a>
+                  <a href="/2020-vision-test">Begin Your Free Test Now</a>
                 </Button>
 
                 <p className="text-xs text-muted-foreground">

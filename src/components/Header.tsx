@@ -119,7 +119,7 @@ const Header = () => {
               className="bg-gradient-to-r from-primary to-test-prescription text-primary-foreground hover:opacity-90 transition-all shadow-md hover:shadow-lg"
               asChild
             >
-              <a href="#dmv-vision-test">Start Free Test</a>
+              <a href="/dmv-vision-test">Start Free Test</a>
             </Button>
           </nav>
 
@@ -180,7 +180,7 @@ const Header = () => {
                     className="bg-gradient-to-r from-primary to-test-prescription text-primary-foreground w-full"
                     asChild
                   >
-                    <a href="#dmv-vision-test" onClick={() => setIsOpen(false)}>Start Free Test</a>
+                    <a href="/dmv-vision-test" onClick={() => setIsOpen(false)}>Start Free Test</a>
                   </Button>
                 </div>
               </SheetContent>
