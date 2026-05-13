@@ -1,4 +1,4 @@
-import { useParams, Link, Navigate } from "react-router-dom";
+import { useLocation, Link, Navigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowLeft, CheckCircle, Eye } from "lucide-react";
@@ -19,7 +19,8 @@ const accentMap: Record<string, { bg: string; bgLight: string; text: string; gra
 };
 
 const TestPage = () => {
-  const { slug } = useParams<{ slug: string }>();
+  const { pathname } = useLocation();
+  const slug = pathname.replace(/^\//, "");
   const [isOpen, setIsOpen] = useState(false);
 
   const page = testPages.find((t) => t.slug === slug);

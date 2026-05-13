@@ -1,4 +1,4 @@
-import { useParams, Link, Navigate } from "react-router-dom";
+import { useLocation, Link, Navigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowLeft, Car, CheckCircle, ExternalLink, MapPin } from "lucide-react";
@@ -10,7 +10,8 @@ import VisionTestModal from "@/components/VisionTestModal";
 import { dmvStates } from "@/data/dmvStates";
 
 const DmvStatePage = () => {
-  const { slug } = useParams<{ slug: string }>();
+  const { pathname } = useLocation();
+  const slug = pathname.replace(/^\//, "");
   const [isOpen, setIsOpen] = useState(false);
 
   const state = dmvStates.find((s) => s.slug === slug);
