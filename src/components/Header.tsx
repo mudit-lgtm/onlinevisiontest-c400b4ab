@@ -18,23 +18,23 @@ const Header = () => {
   };
 
   const visionTestLinks = [
-    { name: "20/20 Vision Test", hash: "#2020-vision-test" },
-    { name: "Color Vision Test", hash: "#color-vision-test" },
-    { name: "Peripheral Vision Test", hash: "#peripheral-vision-test" },
-    { name: "DMV Vision Test", hash: "#dmv-vision-test" },
-    { name: "Prescription Test", hash: "#prescription-vision-test" },
-    { name: "Near Vision Test", hash: "#near-vision-test" },
+    { name: "20/20 Vision Test", hash: "/2020-vision-test" },
+    { name: "Color Vision Test", hash: "/color-vision-test" },
+    { name: "Peripheral Vision Test", hash: "/peripheral-vision-test" },
+    { name: "DMV Vision Test", hash: "/dmv-vision-test" },
+    { name: "Prescription Test", hash: "/prescription-vision-test" },
+    { name: "Near Vision Test", hash: "/near-vision-test" },
   ];
 
   const dmvTestLinks = [
-    { name: "Illinois DMV Test", hash: "#illinois-dmv-vision-test" },
-    { name: "Florida DMV Test", hash: "#florida-dmv-vision-test" },
-    { name: "California DMV Test", hash: "#california-dmv-vision-test" },
-    { name: "Texas DMV Test", hash: "#texas-dmv-vision-test" },
-    { name: "New York DMV Test", hash: "#ny-dmv-vision-test" },
-    { name: "North Carolina DMV Test", hash: "#nc-dmv-vision-test" },
-    { name: "South Carolina DMV Test", hash: "#sc-dmv-vision-test" },
-    { name: "Minnesota DMV Test", hash: "#mn-dmv-vision-test" },
+    { name: "Illinois DMV Test", hash: "/illinois-dmv-vision-test" },
+    { name: "Florida DMV Test", hash: "/florida-dmv-vision-test" },
+    { name: "California DMV Test", hash: "/california-dmv-vision-test" },
+    { name: "Texas DMV Test", hash: "/texas-dmv-vision-test" },
+    { name: "New York DMV Test", hash: "/ny-dmv-vision-test" },
+    { name: "North Carolina DMV Test", hash: "/nc-dmv-vision-test" },
+    { name: "South Carolina DMV Test", hash: "/sc-dmv-vision-test" },
+    { name: "Minnesota DMV Test", hash: "/mn-dmv-vision-test" },
   ];
 
   const navigation = [
