@@ -321,7 +321,7 @@ const VisionTestsSection = () => {
                     className={`w-full bg-gradient-to-r ${colors.gradient} text-white font-semibold hover:opacity-90 transition-opacity`}
                     asChild
                   >
-                    <a href={`#${test.id}`}>Start Test →</a>
+                    <a href={`/${test.id}`}>Start Test →</a>
                   </Button>
 
                   {/* Hidden keywords for SEO */}
@@ -361,7 +361,7 @@ const VisionTestsSection = () => {
                 <span className="sr-only">{state.description}</span>
                 <div className="flex items-center justify-between">
                   <a
-                    href={`#${state.hashId}`}
+                    href={`/${state.hashId}`}
                     className="text-xs font-medium text-test-dmv hover:underline flex items-center gap-1"
                   >
                     <CheckCircle className="w-3 h-3" />
