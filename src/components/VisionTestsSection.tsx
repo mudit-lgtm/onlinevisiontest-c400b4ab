@@ -321,7 +321,7 @@ const VisionTestsSection = () => {
                     className={`w-full bg-gradient-to-r ${colors.gradient} text-white font-semibold hover:opacity-90 transition-opacity`}
                     asChild
                   >
-                    <a href={`#${test.id}`}>Start Test →</a>
+                    <a href={`/${test.id}`}>Start Test →</a>
                   </Button>
 
                   {/* Hidden keywords for SEO */}
@@ -361,7 +361,7 @@ const VisionTestsSection = () => {
                 <span className="sr-only">{state.description}</span>
                 <div className="flex items-center justify-between">
                   <a
-                    href={`#${state.hashId}`}
+                    href={`/${state.hashId}`}
                     className="text-xs font-medium text-test-dmv hover:underline flex items-center gap-1"
                   >
                     <CheckCircle className="w-3 h-3" />
@@ -400,7 +400,7 @@ const VisionTestsSection = () => {
           </span>
           
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <a href="#2020-vision-test" className="text-center p-5 bg-background rounded-xl border border-border hover:border-test-acuity/40 hover:shadow-card transition-all group">
+            <a href="/2020-vision-test" className="text-center p-5 bg-background rounded-xl border border-border hover:border-test-acuity/40 hover:shadow-card transition-all group">
               <div className="w-12 h-12 mx-auto mb-3 rounded-xl bg-test-acuity/10 flex items-center justify-center">
                 <Users className="w-6 h-6 text-test-acuity" />
               </div>
@@ -408,7 +408,7 @@ const VisionTestsSection = () => {
               <p className="text-xs text-muted-foreground mt-1">Eye coordination & depth</p>
             </a>
             
-            <a href="#2020-vision-test" className="text-center p-5 bg-background rounded-xl border border-border hover:border-test-peripheral/40 hover:shadow-card transition-all group">
+            <a href="/2020-vision-test" className="text-center p-5 bg-background rounded-xl border border-border hover:border-test-peripheral/40 hover:shadow-card transition-all group">
               <div className="w-12 h-12 mx-auto mb-3 rounded-xl bg-test-peripheral/10 flex items-center justify-center">
                 <Target className="w-6 h-6 text-test-peripheral" />
               </div>
@@ -416,7 +416,7 @@ const VisionTestsSection = () => {
               <p className="text-xs text-muted-foreground mt-1">Low contrast vision test</p>
             </a>
             
-            <a href="#prescription-vision-test" className="text-center p-5 bg-background rounded-xl border border-border hover:border-test-prescription/40 hover:shadow-card transition-all group">
+            <a href="/prescription-vision-test" className="text-center p-5 bg-background rounded-xl border border-border hover:border-test-prescription/40 hover:shadow-card transition-all group">
               <div className="w-12 h-12 mx-auto mb-3 rounded-xl bg-test-prescription/10 flex items-center justify-center">
                 <Eye className="w-6 h-6 text-test-prescription" />
               </div>
@@ -424,7 +424,7 @@ const VisionTestsSection = () => {
               <p className="text-xs text-muted-foreground mt-1">Screen for astigmatism</p>
             </a>
             
-            <a href="#2020-vision-test" className="text-center p-5 bg-background rounded-xl border border-border hover:border-test-near/40 hover:shadow-card transition-all group">
+            <a href="/2020-vision-test" className="text-center p-5 bg-background rounded-xl border border-border hover:border-test-near/40 hover:shadow-card transition-all group">
               <div className="w-12 h-12 mx-auto mb-3 rounded-xl bg-test-near/10 flex items-center justify-center">
                 <Clock className="w-6 h-6 text-test-near" />
               </div>

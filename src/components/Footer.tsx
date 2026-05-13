@@ -2,33 +2,33 @@ import { Eye, Phone, Mail, MapPin, Shield, Award, Clock, ExternalLink } from "lu
 
 const Footer = () => {
   const visionTestLinks = [
-    { name: "Free Online Vision Test", hash: "#2020-vision-test" },
-    { name: "20/20 Vision Test Online", hash: "#2020-vision-test" },
-    { name: "Color Vision Test Online", hash: "#color-vision-test" },
-    { name: "DMV Vision Test Practice", hash: "#dmv-vision-test" },
-    { name: "Peripheral Vision Test", hash: "#peripheral-vision-test" },
-    { name: "Near Vision Test Online", hash: "#near-vision-test" },
-    { name: "Reading Glasses Test", hash: "#near-vision-test" },
+    { name: "Free Online Vision Test", hash: "/2020-vision-test" },
+    { name: "20/20 Vision Test Online", hash: "/2020-vision-test" },
+    { name: "Color Vision Test Online", hash: "/color-vision-test" },
+    { name: "DMV Vision Test Practice", hash: "/dmv-vision-test" },
+    { name: "Peripheral Vision Test", hash: "/peripheral-vision-test" },
+    { name: "Near Vision Test Online", hash: "/near-vision-test" },
+    { name: "Reading Glasses Test", hash: "/near-vision-test" },
   ];
 
   const dmvTestLinks = [
-    { name: "Illinois DMV Vision Test", hash: "#illinois-dmv-vision-test" },
-    { name: "Florida DMV Eye Test", hash: "#florida-dmv-vision-test" },
-    { name: "California DMV Vision Test", hash: "#california-dmv-vision-test" },
-    { name: "Texas DMV Vision Test", hash: "#texas-dmv-vision-test" },
-    { name: "NY DMV Vision Test", hash: "#ny-dmv-vision-test" },
-    { name: "NC DMV Vision Test", hash: "#nc-dmv-vision-test" },
-    { name: "SC DMV Vision Test", hash: "#sc-dmv-vision-test" },
-    { name: "MN DMV Vision Test", hash: "#mn-dmv-vision-test" },
+    { name: "Illinois DMV Vision Test", hash: "/illinois-dmv-vision-test" },
+    { name: "Florida DMV Eye Test", hash: "/florida-dmv-vision-test" },
+    { name: "California DMV Vision Test", hash: "/california-dmv-vision-test" },
+    { name: "Texas DMV Vision Test", hash: "/texas-dmv-vision-test" },
+    { name: "NY DMV Vision Test", hash: "/ny-dmv-vision-test" },
+    { name: "NC DMV Vision Test", hash: "/nc-dmv-vision-test" },
+    { name: "SC DMV Vision Test", hash: "/sc-dmv-vision-test" },
+    { name: "MN DMV Vision Test", hash: "/mn-dmv-vision-test" },
   ];
 
   const serviceLinks = [
-    { name: "Vision Prescription Estimate", hash: "#prescription-vision-test" },
-    { name: "Eye Test Online Free", hash: "#2020-vision-test" },
-    { name: "Glaucoma Screening Test", hash: "#peripheral-vision-test" },
-    { name: "Visual Acuity Test Online", hash: "#2020-vision-test" },
-    { name: "Binocular Vision Test", hash: "#binocular-vision-test" },
-    { name: "Visual Field Test Online", hash: "#peripheral-vision-test" },
+    { name: "Vision Prescription Estimate", hash: "/prescription-vision-test" },
+    { name: "Eye Test Online Free", hash: "/2020-vision-test" },
+    { name: "Glaucoma Screening Test", hash: "/peripheral-vision-test" },
+    { name: "Visual Acuity Test Online", hash: "/2020-vision-test" },
+    { name: "Binocular Vision Test", hash: "/binocular-vision-test" },
+    { name: "Visual Field Test Online", hash: "/peripheral-vision-test" },
   ];
 
   const authorityLinks = [
