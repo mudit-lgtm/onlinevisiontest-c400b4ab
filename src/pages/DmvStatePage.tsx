@@ -7,6 +7,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import VisionTestModal from "@/components/VisionTestModal";
+import RelatedTests from "@/components/RelatedTests";
 import { dmvStates } from "@/data/dmvStates";
 
 const DmvStatePage = () => {
@@ -68,9 +69,7 @@ const DmvStatePage = () => {
               <MapPin className="w-5 h-5" /> <span className="font-medium">{state.state} ({state.abbr})</span>
             </div>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 max-w-3xl">{state.h1}</h1>
-            <p className="text-lg sm:text-xl text-white/90 max-w-2xl">
-              Practice the {state.state} DMV eye test before your driver's license appointment.
-            </p>
+            <p className="text-lg sm:text-xl text-white/90 max-w-2xl">{state.intro}</p>
             <Button size="lg" className="mt-6 bg-white text-medical-dark hover:bg-white/90 font-bold" onClick={() => setIsOpen(true)}>
               <Car className="w-5 h-5 mr-2" /> Start {state.abbr} Practice Test
             </Button>
@@ -116,6 +115,82 @@ const DmvStatePage = () => {
                 </a>
               </CardContent>
             </Card>
+
+            <Card>
+              <CardContent className="p-6 sm:p-8 space-y-3">
+                <h2 className="text-2xl font-bold text-medical-dark">Renewal cycle & senior rules</h2>
+                <div>
+                  <h3 className="font-semibold text-medical-dark mb-1">Renewal cycle</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{state.renewalCycle}</p>
+                </div>
+                <div>
+                  <h3 className="font-semibold text-medical-dark mb-1">Senior driver rules</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{state.seniorRules}</p>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardContent className="p-6 sm:p-8 space-y-3">
+                <h2 className="text-2xl font-bold text-medical-dark">{state.state} license vision restrictions</h2>
+                <p className="text-sm text-muted-foreground">If your vision is borderline, {state.state} may issue your license with one or more of these restriction codes:</p>
+                <ul className="space-y-2">
+                  {state.restrictions.map((r, i) => (
+                    <li key={i} className="flex gap-2 text-sm text-muted-foreground">
+                      <CheckCircle className="w-4 h-4 text-test-dmv flex-shrink-0 mt-0.5" /> {r}
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardContent className="p-6 sm:p-8 space-y-3">
+                <h2 className="text-2xl font-bold text-medical-dark">Booking & appointment tips</h2>
+                <ul className="space-y-2">
+                  {state.bookingTips.map((t, i) => (
+                    <li key={i} className="flex gap-2 text-sm text-muted-foreground leading-relaxed">
+                      <CheckCircle className="w-4 h-4 text-test-dmv flex-shrink-0 mt-0.5" /> {t}
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href={state.officialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-test-dmv hover:underline text-sm font-medium pt-2"
+                >
+                  Official {state.officialName} site <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardContent className="p-6 sm:p-8 space-y-5">
+                <h2 className="text-2xl font-bold text-medical-dark">{state.state} DMV vision test FAQs</h2>
+                {state.faqs.map((f, i) => (
+                  <div key={i}>
+                    <h3 className="font-semibold text-medical-dark mb-1">{f.q}</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{f.a}</p>
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardContent className="p-6 sm:p-8 space-y-3">
+                <h2 className="text-2xl font-bold text-medical-dark">Authoritative resources</h2>
+                <ul className="space-y-2">
+                  {state.outboundLinks.map((l, i) => (
+                    <li key={i}>
+                      <a href={l.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-test-dmv hover:underline font-medium">
+                        {l.label} <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
           </div>
 
           <aside>
@@ -137,6 +212,15 @@ const DmvStatePage = () => {
             </Card>
           </aside>
         </section>
+
+        <RelatedTests
+          related={[
+            { slug: "dmv-vision-test", title: "General DMV Vision Test", blurb: "Universal DMV practice test with state requirements overview." },
+            { slug: "2020-vision-test", title: "20/20 Vision Test", blurb: "Distance acuity Snellen chart screening." },
+            { slug: "peripheral-vision-test", title: "Peripheral Vision Test", blurb: "Visual field & glaucoma screening." },
+          ]}
+          nextStep={{ slug: "2020-vision-test", title: "Confirm your distance vision", blurb: `Pair your ${state.abbr} DMV practice with a Snellen acuity check.` }}
+        />
 
         {isOpen && (
           <VisionTestModal isOpen={isOpen} onClose={() => setIsOpen(false)} testType="DMV Vision Test Online" />

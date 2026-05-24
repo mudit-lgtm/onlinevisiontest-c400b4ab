@@ -1,12 +1,13 @@
 import { useLocation, Link, Navigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { ArrowLeft, CheckCircle, Eye } from "lucide-react";
+import { ArrowLeft, CheckCircle, Eye, AlertCircle, ExternalLink } from "lucide-react";
 import { useState } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import VisionTestModal from "@/components/VisionTestModal";
+import RelatedTests from "@/components/RelatedTests";
 import { testPages } from "@/data/testPages";
 
 const accentMap: Record<string, { bg: string; bgLight: string; text: string; gradient: string }> = {
@@ -96,6 +97,94 @@ const TestPage = () => {
               </CardContent>
             </Card>
 
+            <Card>
+              <CardContent className="p-6 sm:p-8 space-y-3">
+                <h2 className="text-2xl font-bold text-medical-dark">Why take this test</h2>
+                <ul className="space-y-2 text-muted-foreground">
+                  {page.whyTake.map((w, i) => (
+                    <li key={i} className="flex gap-2 leading-relaxed">
+                      <CheckCircle className={`w-4 h-4 ${colors.text} flex-shrink-0 mt-1`} />
+                      <span>{w}</span>
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardContent className="p-6 sm:p-8 space-y-4">
+                <h2 className="text-2xl font-bold text-medical-dark">How the test works</h2>
+                {page.howItWorks.map((s, i) => (
+                  <div key={i}>
+                    <h3 className="font-semibold text-medical-dark mb-1">{s.heading}</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{s.body}</p>
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardContent className="p-6 sm:p-8 space-y-4">
+                <h2 className="text-2xl font-bold text-medical-dark">Understanding your results</h2>
+                <div className="overflow-x-auto -mx-2">
+                  <table className="w-full text-sm">
+                    <thead>
+                      <tr className={`${colors.bgLight}`}>
+                        <th className={`text-left p-3 ${colors.text} font-semibold`}>Result</th>
+                        <th className={`text-left p-3 ${colors.text} font-semibold`}>What it means</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {page.resultsExplained.map((r, i) => (
+                        <tr key={i} className="border-b border-border">
+                          <td className="p-3 font-semibold text-medical-dark whitespace-nowrap">{r.result}</td>
+                          <td className="p-3 text-muted-foreground">{r.meaning}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardContent className="p-6 sm:p-8 space-y-3">
+                <h2 className="text-2xl font-bold text-medical-dark">How to prepare</h2>
+                <ul className="space-y-2 text-muted-foreground">
+                  {page.preparation.map((p, i) => (
+                    <li key={i} className="flex gap-2 leading-relaxed">
+                      <CheckCircle className={`w-4 h-4 ${colors.text} flex-shrink-0 mt-1`} />
+                      <span>{p}</span>
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+
+            <Card className="border-warning-amber/40 bg-warning-amber/5">
+              <CardContent className="p-6 sm:p-8 space-y-3">
+                <div className="flex items-center gap-2">
+                  <AlertCircle className="w-5 h-5 text-warning-amber" />
+                  <h2 className="text-2xl font-bold text-medical-dark">When to see an eye doctor</h2>
+                </div>
+                <ul className="space-y-2 text-muted-foreground">
+                  {page.whenToSeeDoctor.map((w, i) => (
+                    <li key={i} className="flex gap-2 leading-relaxed">
+                      <span className="text-warning-amber font-bold">•</span>
+                      <span>{w}</span>
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardContent className="p-6 sm:p-8 space-y-2">
+                <h2 className="text-2xl font-bold text-medical-dark">Accuracy & limitations</h2>
+                <p className="text-muted-foreground leading-relaxed">{page.accuracy}</p>
+              </CardContent>
+            </Card>
+
             {page.faqs && page.faqs.length > 0 && (
               <Card>
                 <CardContent className="p-6 sm:p-8 space-y-5">
@@ -103,9 +192,32 @@ const TestPage = () => {
                   {page.faqs.map((f, i) => (
                     <div key={i}>
                       <h3 className="font-semibold text-medical-dark mb-1">{f.q}</h3>
-                      <p className="text-sm text-muted-foreground">{f.a}</p>
+                      <p className="text-sm text-muted-foreground leading-relaxed">{f.a}</p>
                     </div>
                   ))}
+                </CardContent>
+              </Card>
+            )}
+
+            {page.outboundLinks && page.outboundLinks.length > 0 && (
+              <Card>
+                <CardContent className="p-6 sm:p-8 space-y-3">
+                  <h2 className="text-2xl font-bold text-medical-dark">Authoritative resources</h2>
+                  <ul className="space-y-2">
+                    {page.outboundLinks.map((l, i) => (
+                      <li key={i}>
+                        <a
+                          href={l.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`inline-flex items-center gap-1 ${colors.text} hover:underline font-medium`}
+                        >
+                          {l.label} <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                        {l.note && <span className="text-xs text-muted-foreground"> — {l.note}</span>}
+                      </li>
+                    ))}
+                  </ul>
                 </CardContent>
               </Card>
             )}
@@ -130,6 +242,8 @@ const TestPage = () => {
             </Card>
           </aside>
         </section>
+
+        <RelatedTests related={page.related} nextStep={page.nextStep} />
 
         {isOpen && (
           <VisionTestModal isOpen={isOpen} onClose={() => setIsOpen(false)} testType={page.modalType} />

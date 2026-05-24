@@ -54,7 +54,7 @@ const Footer = () => {
         <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-5 gap-6 sm:gap-8">
           {/* Company Info */}
           <div className="col-span-2 sm:col-span-2 lg:col-span-1 space-y-4">
-            <a href="#home" className="flex items-center gap-2">
+            <a href="/" className="flex items-center gap-2" aria-label="VisionTest Online — Home">
               <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-test-prescription flex items-center justify-center">
                 <Eye className="w-5 h-5 text-white" />
               </div>
