@@ -243,6 +243,8 @@ const TestPage = () => {
           </aside>
         </section>
 
+        <RelatedTests related={page.related} nextStep={page.nextStep} />
+
         {isOpen && (
           <VisionTestModal isOpen={isOpen} onClose={() => setIsOpen(false)} testType={page.modalType} />
         )}
