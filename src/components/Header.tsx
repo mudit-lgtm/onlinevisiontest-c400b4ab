@@ -14,28 +14,29 @@ import {
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
 
-  const handleContactClick = () => {
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-  };
+  // Primary tests surfaced directly in the top nav
+  const primaryTests = [
+    { name: "DMV Test", to: "/dmv-vision-test", color: "hover:text-test-dmv" },
+    { name: "20/20", to: "/2020-vision-test", color: "hover:text-test-acuity" },
+    { name: "Color", to: "/color-vision-test", color: "hover:text-test-color" },
+    { name: "Peripheral", to: "/peripheral-vision-test", color: "hover:text-test-peripheral" },
+    { name: "Prescription", to: "/prescription-vision-test", color: "hover:text-test-prescription" },
+  ];
 
-  const visionTestLinks = [
-    { name: "20/20 Vision Test", hash: "/2020-vision-test" },
-    { name: "Color Vision Test", hash: "/color-vision-test" },
-    { name: "Peripheral Vision Test", hash: "/peripheral-vision-test" },
-    { name: "DMV Vision Test", hash: "/dmv-vision-test" },
-    { name: "Prescription Test", hash: "/prescription-vision-test" },
-    { name: "Near Vision Test", hash: "/near-vision-test" },
+  const moreTestLinks = [
+    { name: "Near / Reading Vision Test", to: "/near-vision-test" },
+    { name: "Binocular Vision Test", to: "/binocular-vision-test" },
   ];
 
   const dmvTestLinks = [
-    { name: "Illinois DMV Test", hash: "/illinois-dmv-vision-test" },
-    { name: "Florida DMV Test", hash: "/florida-dmv-vision-test" },
-    { name: "California DMV Test", hash: "/california-dmv-vision-test" },
-    { name: "Texas DMV Test", hash: "/texas-dmv-vision-test" },
-    { name: "New York DMV Test", hash: "/ny-dmv-vision-test" },
-    { name: "North Carolina DMV Test", hash: "/nc-dmv-vision-test" },
-    { name: "South Carolina DMV Test", hash: "/sc-dmv-vision-test" },
-    { name: "Minnesota DMV Test", hash: "/mn-dmv-vision-test" },
+    { name: "Illinois DMV Test", to: "/illinois-dmv-vision-test" },
+    { name: "Florida DMV Test", to: "/florida-dmv-vision-test" },
+    { name: "California DMV Test", to: "/california-dmv-vision-test" },
+    { name: "Texas DMV Test", to: "/texas-dmv-vision-test" },
+    { name: "New York DMV Test", to: "/ny-dmv-vision-test" },
+    { name: "North Carolina DMV Test", to: "/nc-dmv-vision-test" },
+    { name: "South Carolina DMV Test", to: "/sc-dmv-vision-test" },
+    { name: "Minnesota DMV Test", to: "/mn-dmv-vision-test" },
   ];
 
   const navigation = [
@@ -71,116 +72,194 @@ const Header = () => {
 
       {/* Main navigation */}
       <div className="container mx-auto px-4">
-        <div className="flex justify-between items-center h-14 sm:h-16">
+        <div className="flex justify-between items-center h-14 sm:h-16 gap-4">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2" aria-label="VisionTest Online — Home">
+          <Link to="/" className="flex items-center gap-2 flex-shrink-0" aria-label="VisionTest Online — Home">
             <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-test-prescription flex items-center justify-center">
               <Eye className="w-5 h-5 text-white" />
             </div>
-            <span className="text-lg sm:text-xl font-bold text-medical-dark">VisionTest<span className="text-primary">Online</span></span>
+            <span className="text-base sm:text-xl font-bold text-medical-dark whitespace-nowrap">
+              VisionTest<span className="text-primary">Online</span>
+            </span>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-5">
-            {navigation.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                className="text-medical-dark hover:text-primary transition-colors duration-200 font-medium text-sm"
+          <nav className="hidden xl:flex items-center gap-4">
+            <Link to="/" className="text-medical-dark hover:text-primary transition-colors font-medium text-sm">
+              Home
+            </Link>
+
+            {primaryTests.map((t) => (
+              <Link
+                key={t.to}
+                to={t.to}
+                className={`text-medical-dark transition-colors font-medium text-sm ${t.color}`}
               >
-                {item.name}
-              </a>
+                {t.name}
+              </Link>
             ))}
-            
+
             <DropdownMenu>
-              <DropdownMenuTrigger className="flex items-center gap-1 text-medical-dark hover:text-primary transition-colors duration-200 font-medium text-sm">
-                <span>Vision Tests</span>
+              <DropdownMenuTrigger className="flex items-center gap-1 text-medical-dark hover:text-primary transition-colors font-medium text-sm">
+                <span>More</span>
                 <ChevronDown className="w-4 h-4" />
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56">
-                {visionTestLinks.map((test) => (
-                  <DropdownMenuItem key={test.name} asChild className="cursor-pointer">
-                    <a href={test.hash}>{test.name}</a>
+              <DropdownMenuContent align="end" className="w-60 bg-background z-50">
+                {moreTestLinks.map((t) => (
+                  <DropdownMenuItem key={t.to} asChild className="cursor-pointer">
+                    <Link to={t.to}>{t.name}</Link>
+                  </DropdownMenuItem>
+                ))}
+                <DropdownMenuSeparator />
+                <DropdownMenuItem disabled className="text-xs text-muted-foreground">
+                  State DMV Practice Tests
+                </DropdownMenuItem>
+                {dmvTestLinks.map((t) => (
+                  <DropdownMenuItem key={t.to} asChild className="cursor-pointer pl-4">
+                    <Link to={t.to}>{t.name}</Link>
+                  </DropdownMenuItem>
+                ))}
+                <DropdownMenuSeparator />
+                <DropdownMenuItem asChild className="cursor-pointer">
+                  <a href="/#about">About</a>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild className="cursor-pointer">
+                  <a href="/#faq">FAQ</a>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild className="cursor-pointer">
+                  <a href="/#contact">Contact</a>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+
+            <Button
+              className="bg-gradient-to-r from-primary to-test-prescription text-primary-foreground hover:opacity-90 transition-all shadow-md hover:shadow-lg"
+              asChild
+            >
+              <Link to="/dmv-vision-test">Start Free Test</Link>
+            </Button>
+          </nav>
+
+          {/* Compact nav (md–xl) — keeps About/FAQ/Contact visible */}
+          <nav className="hidden md:flex xl:hidden items-center gap-4">
+            {navigation.map((item) =>
+              item.href.startsWith("/#") ? (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  className="text-medical-dark hover:text-primary transition-colors font-medium text-sm"
+                >
+                  {item.name}
+                </a>
+              ) : (
+                <Link
+                  key={item.name}
+                  to={item.href}
+                  className="text-medical-dark hover:text-primary transition-colors font-medium text-sm"
+                >
+                  {item.name}
+                </Link>
+              ),
+            )}
+            <DropdownMenu>
+              <DropdownMenuTrigger className="flex items-center gap-1 text-medical-dark hover:text-primary font-medium text-sm">
+                <span>Tests</span>
+                <ChevronDown className="w-4 h-4" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-60 bg-background z-50">
+                {[...primaryTests, ...moreTestLinks].map((t) => (
+                  <DropdownMenuItem key={t.to} asChild className="cursor-pointer">
+                    <Link to={t.to}>{t.name}</Link>
                   </DropdownMenuItem>
                 ))}
                 <DropdownMenuSeparator />
                 <DropdownMenuItem disabled className="text-xs text-muted-foreground">
                   State DMV Tests
                 </DropdownMenuItem>
-                {dmvTestLinks.map((test) => (
-                  <DropdownMenuItem key={test.name} asChild className="cursor-pointer pl-4">
-                    <a href={test.hash}>{test.name}</a>
+                {dmvTestLinks.map((t) => (
+                  <DropdownMenuItem key={t.to} asChild className="cursor-pointer pl-4">
+                    <Link to={t.to}>{t.name}</Link>
                   </DropdownMenuItem>
                 ))}
               </DropdownMenuContent>
             </DropdownMenu>
-
-            <Button 
-              className="bg-gradient-to-r from-primary to-test-prescription text-primary-foreground hover:opacity-90 transition-all shadow-md hover:shadow-lg"
-              asChild
-            >
-              <a href="/dmv-vision-test">Start Free Test</a>
-            </Button>
           </nav>
 
           {/* Mobile Navigation */}
-          <div className="lg:hidden">
+          <div className="md:hidden">
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
               <SheetTrigger asChild>
                 <Button variant="ghost" size="icon">
                   <Menu className="w-6 h-6" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-[300px] overflow-y-auto">
+              <SheetContent side="right" className="w-[300px] overflow-y-auto bg-background">
                 <div className="flex flex-col space-y-5 mt-8">
-                  {navigation.map((item) => (
-                    <a
-                      key={item.name}
-                      href={item.href}
-                      className="text-lg font-medium text-medical-dark hover:text-primary transition-colors"
-                      onClick={() => setIsOpen(false)}
-                    >
-                      {item.name}
-                    </a>
-                  ))}
-                  
+                  {navigation.map((item) =>
+                    item.href.startsWith("/#") ? (
+                      <a
+                        key={item.name}
+                        href={item.href}
+                        className="text-lg font-medium text-medical-dark hover:text-primary transition-colors"
+                        onClick={() => setIsOpen(false)}
+                      >
+                        {item.name}
+                      </a>
+                    ) : (
+                      <Link
+                        key={item.name}
+                        to={item.href}
+                        className="text-lg font-medium text-medical-dark hover:text-primary transition-colors"
+                        onClick={() => setIsOpen(false)}
+                      >
+                        {item.name}
+                      </Link>
+                    ),
+                  )}
+
                   <div className="border-t pt-4">
-                    <p className="text-xs font-semibold text-muted-foreground mb-3 uppercase tracking-wider">Vision Tests</p>
+                    <p className="text-xs font-semibold text-muted-foreground mb-3 uppercase tracking-wider">
+                      Vision Tests
+                    </p>
                     <div className="flex flex-col space-y-2.5">
-                      {visionTestLinks.map((test) => (
-                        <a
-                          key={test.name}
-                          href={test.hash}
+                      {[...primaryTests, ...moreTestLinks].map((t) => (
+                        <Link
+                          key={t.to}
+                          to={t.to}
                           onClick={() => setIsOpen(false)}
                           className="text-sm text-medical-dark hover:text-primary transition-colors pl-2 border-l-2 border-transparent hover:border-primary"
                         >
-                          {test.name}
-                        </a>
+                          {t.name}
+                        </Link>
                       ))}
                     </div>
                   </div>
 
                   <div className="border-t pt-4">
-                    <p className="text-xs font-semibold text-muted-foreground mb-3 uppercase tracking-wider">State DMV Tests</p>
+                    <p className="text-xs font-semibold text-muted-foreground mb-3 uppercase tracking-wider">
+                      State DMV Tests
+                    </p>
                     <div className="flex flex-col space-y-2.5">
-                      {dmvTestLinks.map((test) => (
-                        <a
-                          key={test.name}
-                          href={test.hash}
+                      {dmvTestLinks.map((t) => (
+                        <Link
+                          key={t.to}
+                          to={t.to}
                           onClick={() => setIsOpen(false)}
                           className="text-sm text-medical-dark hover:text-primary transition-colors pl-2 border-l-2 border-transparent hover:border-test-dmv"
                         >
-                          {test.name}
-                        </a>
+                          {t.name}
+                        </Link>
                       ))}
                     </div>
                   </div>
 
-                  <Button 
+                  <Button
                     className="bg-gradient-to-r from-primary to-test-prescription text-primary-foreground w-full"
                     asChild
                   >
-                    <a href="/dmv-vision-test" onClick={() => setIsOpen(false)}>Start Free Test</a>
+                    <Link to="/dmv-vision-test" onClick={() => setIsOpen(false)}>
+                      Start Free Test
+                    </Link>
                   </Button>
                 </div>
               </SheetContent>
