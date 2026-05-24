@@ -191,6 +191,7 @@ const DmvStatePage = () => {
                 </ul>
               </CardContent>
             </Card>
+          </div>
 
           <aside>
             <Card className="border-2 border-test-dmv/20">
@@ -211,6 +212,15 @@ const DmvStatePage = () => {
             </Card>
           </aside>
         </section>
+
+        <RelatedTests
+          related={[
+            { slug: "dmv-vision-test", title: "General DMV Vision Test", blurb: "Universal DMV practice test with state requirements overview." },
+            { slug: "2020-vision-test", title: "20/20 Vision Test", blurb: "Distance acuity Snellen chart screening." },
+            { slug: "peripheral-vision-test", title: "Peripheral Vision Test", blurb: "Visual field & glaucoma screening." },
+          ]}
+          nextStep={{ slug: "2020-vision-test", title: "Confirm your distance vision", blurb: `Pair your ${state.abbr} DMV practice with a Snellen acuity check.` }}
+        />
 
         {isOpen && (
           <VisionTestModal isOpen={isOpen} onClose={() => setIsOpen(false)} testType="DMV Vision Test Online" />
