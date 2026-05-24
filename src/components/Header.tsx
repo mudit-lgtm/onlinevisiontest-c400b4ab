@@ -86,7 +86,6 @@ const Header = () => {
               <a
                 key={item.name}
                 href={item.href}
-                onClick={item.onClick}
                 className="text-medical-dark hover:text-primary transition-colors duration-200 font-medium text-sm"
               >
                 {item.name}
