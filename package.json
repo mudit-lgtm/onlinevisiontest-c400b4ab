@@ -8,9 +8,35 @@
     "dev": "vite",
     "prebuild": "tsx scripts/generate-sitemap.ts",
     "build": "vite build",
+    "postbuild": "react-snap || echo 'react-snap failed; continuing without prerender'",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview"
+  },
+  "reactSnap": {
+    "source": "dist",
+    "include": [
+      "/",
+      "/dmv-vision-test",
+      "/2020-vision-test",
+      "/color-vision-test",
+      "/peripheral-vision-test",
+      "/prescription-vision-test",
+      "/near-vision-test",
+      "/binocular-vision-test",
+      "/illinois-dmv-vision-test",
+      "/florida-dmv-vision-test",
+      "/california-dmv-vision-test",
+      "/texas-dmv-vision-test",
+      "/ny-dmv-vision-test",
+      "/nc-dmv-vision-test",
+      "/sc-dmv-vision-test",
+      "/mn-dmv-vision-test"
+    ],
+    "puppeteerArgs": ["--no-sandbox", "--disable-setuid-sandbox"],
+    "inlineCss": false,
+    "skipThirdPartyRequests": true,
+    "minifyHtml": { "collapseWhitespace": false, "removeComments": false }
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
