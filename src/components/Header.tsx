@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, Eye, Phone, MapPin, Mail, ChevronDown } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -38,10 +39,10 @@ const Header = () => {
   ];
 
   const navigation = [
-    { name: "Home", href: "#home" },
-    { name: "About", href: "#about" },
-    { name: "FAQ", href: "#faq" },
-    { name: "Contact", href: "#contact", onClick: handleContactClick },
+    { name: "Home", href: "/" },
+    { name: "About", href: "/#about" },
+    { name: "FAQ", href: "/#faq" },
+    { name: "Contact", href: "/#contact" },
   ];
 
   return (
@@ -72,12 +73,12 @@ const Header = () => {
       <div className="container mx-auto px-4">
         <div className="flex justify-between items-center h-14 sm:h-16">
           {/* Logo */}
-          <a href="#home" className="flex items-center gap-2">
+          <Link to="/" className="flex items-center gap-2" aria-label="VisionTest Online — Home">
             <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-test-prescription flex items-center justify-center">
               <Eye className="w-5 h-5 text-white" />
             </div>
             <span className="text-lg sm:text-xl font-bold text-medical-dark">VisionTest<span className="text-primary">Online</span></span>
-          </a>
+          </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-5">
