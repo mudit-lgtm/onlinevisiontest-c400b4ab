@@ -12,7 +12,9 @@ interface SEOProps {
 
 const SEO = ({ title, description, path, jsonLd, ogImage }: SEOProps) => {
   const url = `${SITE_URL}${path}`;
-  const image = ogImage ?? `${SITE_URL}/og-image.png`;
+  const slug = path.replace(/^\//, "").replace(/\/$/, "");
+  const defaultImage = slug ? `${SITE_URL}/og/${slug}.png` : `${SITE_URL}/og/home.png`;
+  const image = ogImage ?? defaultImage;
   const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
   return (
