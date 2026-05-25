@@ -40,6 +40,10 @@ const Header = () => {
 
   const navigation = [
     { name: "Home", href: "/" },
+    { name: "DMV Test", href: "/dmv-vision-test" },
+    { name: "20/20 Test", href: "/2020-vision-test" },
+    { name: "Color Test", href: "/color-vision-test" },
+    { name: "Peripheral", href: "/peripheral-vision-test" },
     { name: "About", href: "/#about" },
     { name: "FAQ", href: "/#faq" },
     { name: "Contact", href: "/#contact" },

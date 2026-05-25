@@ -176,11 +176,10 @@ const Footer = () => {
           </div>
           
           <div className="text-center text-[10px] sm:text-xs text-blue-200/40">
-            <p>&copy; 2026 VisionTest Online. All rights reserved. | 
-              <a href="#" className="hover:text-primary-glow ml-1">Privacy Policy</a> | 
-              <a href="#" className="hover:text-primary-glow ml-1">Terms of Service</a> | 
-              <a href="#" className="hover:text-primary-glow ml-1">Accessibility</a> |
-              <a href="#" className="hover:text-primary-glow ml-1">Sitemap</a>
+            <p>&copy; 2026 VisionTest Online. All rights reserved. |
+              <a href="/#about" className="hover:text-primary-glow ml-1">About</a> |
+              <a href="/#contact" className="hover:text-primary-glow ml-1">Contact</a> |
+              <a href="/sitemap.xml" className="hover:text-primary-glow ml-1">Sitemap</a>
             </p>
           </div>
         </div>
