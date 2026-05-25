@@ -6,7 +6,7 @@
   "scripts": {
     "predev": "tsx scripts/generate-sitemap.ts",
     "dev": "vite",
-    "prebuild": "tsx scripts/generate-sitemap.ts && tsx scripts/generate-og-images.ts",
+    "prebuild": "tsx scripts/generate-sitemap.ts",
     "build": "vite build",
     "postbuild": "tsx scripts/generate-static-routes.ts",
     "build:dev": "vite build --mode development",
