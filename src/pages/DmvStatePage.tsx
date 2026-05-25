@@ -26,6 +26,12 @@ const DmvStatePage = () => {
       name: state.title,
       description: state.metaDescription,
       url,
+      lastReviewed: "2026-01-15",
+      medicalAudience: {
+        "@type": "MedicalAudience",
+        audienceType: "Patient",
+        geographicArea: { "@type": "State", name: state.state },
+      },
       about: { "@type": "MedicalTest", name: `${state.state} DMV Vision Test` },
     },
     {

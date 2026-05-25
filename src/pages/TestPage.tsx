@@ -36,6 +36,12 @@ const TestPage = () => {
       name: page.title,
       description: page.metaDescription,
       url: `https://onlinevisiontest.vercel.app/${page.slug}`,
+      lastReviewed: "2026-01-15",
+      medicalAudience: {
+        "@type": "MedicalAudience",
+        audienceType: "Patient",
+        geographicArea: { "@type": "Country", name: "United States" },
+      },
       about: { "@type": "MedicalTest", name: page.h1 },
     },
     {
