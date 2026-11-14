@@ -52,22 +52,22 @@ export const testPages: TestPageConfig[] = [
   {
     slug: "dmv-vision-test",
     modalType: "DMV Vision Test Online",
-    title: "Free DMV Eye Test Online — Practice DMV Vision Test 2026",
+    title: "Free DMV Eye Test Online — Instant Practice, No Signup",
     metaDescription:
-      "Free DMV eye test online — practice the DMV vision screening for your driver's license. Simulate the DMV eye test machine at home. State requirements included.",
+      "Practice the DMV eye test online free. Check your vision against your state's requirement in minutes — no signup. Practice only, not an official test.",
     h1: "Free DMV Vision Test Online",
     intro:
       "Practice the DMV eye test before your driver's license appointment. Free, no signup, simulates the DMV vision screening machine used at most state DMV offices.",
     longDescription:
-      "Our free DMV vision test online lets you practice the visual acuity screening required to obtain or renew a US driver's license. The screening mirrors the DMV eye test machine you'll encounter at your local Department of Motor Vehicles and helps you confirm in advance that you meet your state's minimum requirement — most states require 20/40 vision in at least one eye, with or without corrective lenses. The test also includes CDL vision test preparation for commercial driver candidates, who face stricter 20/40 in each eye plus 70° peripheral vision requirements.",
+      "Our free DMV vision test online lets you practice the visual acuity screening required to obtain or renew a US driver's license. The screening is similar in format to the DMV eye screening you'll encounter at your local Department of Motor Vehicles and helps you confirm in advance that you meet your state's minimum requirement — most states require 20/40 vision in at least one eye, with or without corrective lenses. The test also includes CDL vision test preparation for commercial driver candidates, who face stricter 20/40 in each eye plus 70° peripheral vision requirements.",
     features: ["State Requirements", "CDL Prep", "Instant Results", "Snellen Chart"],
     accent: "test-dmv",
     whyTake: [
-      "Confirm you meet your state's 20/40 (or 20/70 for restricted) requirement before you walk into the DMV",
+      "Check whether you are likely to meet your state's minimum (usually around 20/40) before you go to the DMV",
       "Avoid a wasted trip — failing the in-person test usually means restarting the renewal process",
       "Test both eyes individually and together — the way DMV examiners actually score you",
       "Find out whether you need updated glasses or contacts before your appointment, not after",
-      "Practice the Snellen chart with the exact letter sizes used in DMV vision booths",
+      "Practice reading a Snellen-style chart so you know what to expect",
     ],
     howItWorks: [
       { heading: "Step 1 — Position your screen", body: "Sit roughly 20 feet (6 metres) from your screen on a desktop or laptop. Mobile phones aren't recommended because the screen is too small to calibrate Snellen letter sizes accurately. Lighting should be even — no glare on the screen, no strong backlight." },
@@ -76,9 +76,9 @@ export const testPages: TestPageConfig[] = [
       { heading: "Step 4 — Both eyes together", body: "Finally, read with both eyes open. Binocular vision is typically slightly sharper than monocular vision — that's normal. The final result shows your acuity for left eye, right eye, and both eyes, and tells you whether you'd pass in your state." },
     ],
     resultsExplained: [
-      { result: "20/20", meaning: "Perfect distance vision. You'll pass the DMV vision test in every US state with no restrictions." },
-      { result: "20/30 — 20/40", meaning: "Passes the unrestricted DMV requirement in all 50 states. No restrictions on your license." },
-      { result: "20/50 — 20/70", meaning: "Borderline. Passes in IL and NY with daylight-only or corrective-lens restriction. Other states require corrective lenses." },
+      { result: "20/20", meaning: "Excellent distance vision. This meets the acuity requirement in virtually every state." },
+      { result: "20/30 — 20/40", meaning: "Meets the standard 20/40 requirement in most states. Confirm your state's rule." },
+      { result: "20/50 — 20/70", meaning: "Borderline. Some states, such as Illinois, issue a daylight-only license in this range; others require corrective lenses. Check your state." },
       { result: "20/80 — 20/100", meaning: "Restricted license possible in some states. See an optometrist before your DMV visit — updated glasses likely needed." },
       { result: "Worse than 20/100", meaning: "Below the legal threshold in every US state. You must see an eye care professional before driving." },
     ],
@@ -91,7 +91,7 @@ export const testPages: TestPageConfig[] = [
       "Trouble reading road signs you used to read easily",
       "Failing this online screening at the 20/40 line",
     ],
-    accuracy: "Our online DMV vision test uses a calibrated Snellen chart sized for typical 13–27 inch screens at a 20-foot viewing distance. While the underlying methodology matches the ANSI Z80.1 standard used by DMV vision booths, results depend on your monitor size, viewing distance, ambient lighting, and screen brightness. The test is designed for self-screening and practice — it is not a substitute for the official DMV vision exam, which must be taken in person at a DMV office or completed by a licensed eye care professional who signs the DMV's vision report form.",
+    accuracy: "Our online DMV vision test uses a calibrated Snellen chart sized for typical 13–27 inch screens at a 20-foot viewing distance. Results depend on screen size, viewing distance, ambient lighting, and screen brightness. The test is designed for practice and self-screening only — it is not a substitute for the official DMV vision exam, which must be taken in person at a DMV office or completed by a licensed eye care professional who signs the DMV's vision report form.",
     preparation: [
       "Take the test in good lighting — even ambient light, no glare on the screen",
       "If you normally wear glasses or contacts for driving, wear them for the test (and bring them to your DMV appointment)",
@@ -102,7 +102,7 @@ export const testPages: TestPageConfig[] = [
     ],
     faqs: [
       { q: "Is this online DMV eye test accepted by the DMV?", a: "No. Official DMV vision tests must be completed in person at a DMV office or by a licensed eye care professional who signs the DMV's vision report form. This site is for practice and self-screening only." },
-      { q: "What vision is required to pass the DMV test?", a: "Most US states require 20/40 visual acuity in at least one eye (with or without corrective lenses). Illinois and New York accept 20/70 with a daylight-only or corrective-lens restriction. South Carolina is the most lenient at 20/120 in the better eye." },
+      { q: "What vision is required to pass the DMV test?", a: "Most US states require about 20/40 visual acuity (with or without corrective lenses), but rules differ by state. For example, Illinois requires 20/40 for an unrestricted license, and 20/41 to 20/70 results in a daylight-only license. South Carolina's screening checks for 20/40 or better. Always confirm with your state's DMV." },
       { q: "Can I take the DMV vision test with one eye?", a: "Yes, in most states. If one eye is 20/40 or better and you have at least 105° of peripheral vision, you can usually obtain a regular license — though some states add a restriction." },
       { q: "Do I need glasses for the DMV vision test?", a: "Wear whatever you normally use to drive. If you pass with glasses, your license will carry a 'corrective lenses' restriction. If you pass without them, no restriction applies." },
       { q: "What happens if I fail the DMV vision test?", a: "You'll be referred to an eye care professional for a comprehensive exam. After updated glasses or treatment, you bring the DMV's vision report form back signed by the provider and continue your application." },
@@ -111,6 +111,9 @@ export const testPages: TestPageConfig[] = [
       { q: "How is the CDL vision test different?", a: "Commercial Driver's License (CDL) applicants must have 20/40 vision in each eye separately (not just both together), at least 70° of peripheral vision in each eye, and the ability to recognize red, green, and yellow traffic signal colors." },
       { q: "Is the DMV vision test the same in every state?", a: "No — minimum acuity, peripheral vision requirement, and restriction options vary. Pick your state from the cards below or use the DMV practice tests we've built for IL, FL, CA, TX, NY, NC, SC and MN." },
       { q: "Can I prepare for the DMV vision test?", a: "Yes. Practicing with our Snellen chart helps you know what to expect, identifies whether you need new glasses, and removes test anxiety. If you wear contacts only occasionally, wear them on test day for your best result." },
+      { q: "Can I take a DMV eye test online for free?", a: "You can practice a DMV-style eye test online for free on this page. It is a self-screening tool only. The official DMV vision test must be done in person at the DMV or by a licensed eye care professional." },
+      { q: "How can I practice the DMV eye test at home?", a: "Sit at the recommended distance from your screen in good lighting, wear the glasses or contacts you normally drive with, cover one eye and read down the chart, then repeat with the other eye and with both eyes together. If you struggle with the 20/40 line, book an eye exam before your DMV visit." },
+      { q: "Is there a trick to pass the DMV eye exam?", a: "There is no legitimate trick. The best preparation is wearing up-to-date glasses or contacts and practicing so you know what to expect. If you cannot read the 20/40 line, an eye exam and a prescription are the proper fix." },
     ],
     outboundLinks: [
       ...COMMON_AUTHORITY_LINKS,
@@ -119,7 +122,7 @@ export const testPages: TestPageConfig[] = [
     related: [
       { slug: "2020-vision-test", title: "20/20 Vision Test", blurb: "Standard Snellen chart visual acuity screening." },
       { slug: "peripheral-vision-test", title: "Peripheral Vision Test", blurb: "Required for CDL drivers — 70° in each eye." },
-      { slug: "illinois-dmv-vision-test", title: "Illinois DMV Vision Test", blurb: "IL requires 20/70 — state-specific practice." },
+      { slug: "illinois-dmv-vision-test", title: "Illinois DMV Vision Test", blurb: "Illinois: 20/40 unrestricted, 20/41–20/70 daylight-only." },
     ],
     nextStep: { slug: "illinois-dmv-vision-test", title: "Practice your state's DMV test", blurb: "State requirements vary. Pick yours for tailored prep." },
   },
