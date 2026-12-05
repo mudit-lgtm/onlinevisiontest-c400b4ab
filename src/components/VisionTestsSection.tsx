@@ -77,7 +77,7 @@ const VisionTestsSection = () => {
       icon: Eye,
       title: "20/20 Vision Test Online",
       shortDescription: "Check if you have perfect 20/20 vision with a Snellen chart",
-      description: "Free online Snellen chart visual acuity test to determine if you have perfect 20/20 vision. Our clinically-validated online vision test uses standardized testing protocols for accurate screening results. Test your eyesight online free with our calibrated digital display system.",
+      description: "Free online Snellen chart visual acuity test to determine if you have perfect 20/20 vision. Our online vision test uses a standard Snellen-style chart for screening. Results depend on your screen and viewing distance. Test your eyesight online for free.",
       features: ["Snellen Chart", "Distance Vision", "Visual Acuity"],
       badge: "Free Screening",
       color: "test-acuity",
@@ -121,9 +121,9 @@ const VisionTestsSection = () => {
       icon: Palette,
       title: "Color Vision Test Online",
       shortDescription: "Detect color blindness with Ishihara plates",
-      description: "Professional Ishihara plate color blindness screening and advanced color vision test online. Detect protanopia, deuteranopia, and tritanopia color deficiencies with clinical accuracy. Free color vision test for employment and medical screening requirements.",
-      features: ["Ishihara Test", "Color Deficiency", "Clinical Grade"],
-      badge: "Clinical Grade",
+      description: "Free Ishihara-style color blindness screening online. Screen for protanopia, deuteranopia, and tritanopia color deficiencies. A screening tool only; it cannot confirm a diagnosis.",
+      features: ["Ishihara Test", "Color Deficiency", "Free Screening"],
+      badge: "Free Screening",
       color: "test-color",
       keywords: ["color vision test online", "color blindness test", "ishihara test online", "color deficiency screening"]
     }
@@ -251,10 +251,10 @@ const VisionTestsSection = () => {
         {/* Section Header */}
         <div className="text-center max-w-4xl mx-auto mb-16">
           <h2 className="text-4xl font-bold text-medical-dark mb-4">
-            Free Online Vision Tests - Clinically Validated Eye Screening
+            Free Online Vision Tests - Eye Screening for Practice and Self-Check
           </h2>
           <p className="text-lg text-muted-foreground">
-            Professional-grade vision screening from home — fast, free, and calibrated to clinical standards.
+            Vision screening from home — fast and free. For practice and self-check, not a substitute for an eye exam.
           </p>
           {/* SEO-only content */}
           <span className="sr-only">
@@ -262,7 +262,6 @@ const VisionTestsSection = () => {
             DMV vision test preparation (Illinois, Florida, California, Texas, NY, NC, SC, MN), prescription assessment, and peripheral vision evaluation. 
             Results are for screening purposes and should be verified by an eye care professional.
             Take a free eye test online from home using our calibrated digital assessment tools.
-            Professional-grade online vision screening using standardized testing protocols.
           </span>
         </div>
 

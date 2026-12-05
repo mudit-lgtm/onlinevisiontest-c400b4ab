@@ -66,7 +66,7 @@ const NotFound = () => {
                   <CardContent className={`p-5 flex items-center justify-between gap-3 border-l-4 border-${t.color}`}>
                     <div>
                       <h3 className="font-semibold text-medical-dark group-hover:text-primary transition-colors">{t.name}</h3>
-                      <p className="text-xs text-muted-foreground">Free, clinically-validated screening</p>
+                      <p className="text-xs text-muted-foreground">Free vision screening tools</p>
                     </div>
                     <ArrowRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors flex-shrink-0" />
                   </CardContent>

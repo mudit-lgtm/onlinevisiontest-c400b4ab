@@ -61,12 +61,11 @@ const Footer = () => {
               <span className="text-lg font-bold">VisionTest<span className="text-primary-glow">Online</span></span>
             </a>
             <p className="text-xs text-blue-200/70 leading-relaxed">
-              Professional online vision screening using clinically-validated methodology. 
-              Trusted by millions for free eye tests online.
+              Free online vision screening tools for practice and self-check. Not a medical device and not a substitute for an eye exam.
             </p>
             <div className="flex items-center gap-2">
               <Shield className="w-4 h-4 text-trust-green" />
-              <span className="text-xs text-blue-200/80">Clinically Validated & HIPAA Compliant</span>
+              <span className="text-xs text-blue-200/80">Free Screening Tool</span>
             </div>
           </div>
 
@@ -150,10 +149,10 @@ const Footer = () => {
         <div className="border-t border-white/10 mt-6 pt-6">
           <div className="flex flex-wrap justify-center gap-4 sm:gap-8 text-xs text-blue-200/60">
             {[
-              { icon: Shield, label: "Clinically Validated", color: "text-trust-green" },
-              { icon: Award, label: "HIPAA Compliant", color: "text-test-dmv" },
+              { icon: Shield, label: "Free Screening Tool", color: "text-trust-green" },
+              { icon: Award, label: "No Signup", color: "text-test-dmv" },
               { icon: Shield, label: "SSL Secured", color: "text-test-peripheral" },
-              { icon: Award, label: "ANSI Z80.1", color: "text-test-prescription" },
+              { icon: Award, label: "Not a Medical Device", color: "text-test-prescription" },
             ].map((item, idx) => (
               <div key={idx} className="flex items-center gap-1.5">
                 <item.icon className={`w-3.5 h-3.5 ${item.color}`} />
@@ -169,8 +168,7 @@ const Footer = () => {
             <h4 className="font-semibold text-primary-glow text-xs mb-1.5">Important Medical Disclaimer</h4>
             <p className="text-[10px] sm:text-xs text-blue-200/60 leading-relaxed">
               This online vision test is for <strong>screening and informational purposes only</strong> and does not replace 
-              a comprehensive eye examination by a licensed optometrist or ophthalmologist. Results do not constitute a 
-              medical diagnosis. For official prescriptions, medical treatment, or legal documentation (including DMV requirements), 
+              a comprehensive eye examination by a licensed optometrist or ophthalmologist. This is not a medical device, and results do not constitute a medical diagnosis. For official prescriptions, medical treatment, or legal documentation (including DMV requirements), 
               please consult with an eye care professional.
             </p>
           </div>

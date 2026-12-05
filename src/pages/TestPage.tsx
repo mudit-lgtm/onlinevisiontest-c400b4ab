@@ -236,7 +236,7 @@ const TestPage = () => {
                 <ul className="space-y-2 text-sm text-muted-foreground">
                   <li className="flex gap-2"><CheckCircle className={`w-4 h-4 ${colors.text} flex-shrink-0 mt-0.5`} /> 100% free, no signup</li>
                   <li className="flex gap-2"><CheckCircle className={`w-4 h-4 ${colors.text} flex-shrink-0 mt-0.5`} /> Results in under 5 minutes</li>
-                  <li className="flex gap-2"><CheckCircle className={`w-4 h-4 ${colors.text} flex-shrink-0 mt-0.5`} /> Clinically validated protocols</li>
+                  <li className="flex gap-2"><CheckCircle className={`w-4 h-4 ${colors.text} flex-shrink-0 mt-0.5`} /> Standard screening formats</li>
                 </ul>
                 <Button
                   className={`w-full bg-gradient-to-r ${colors.gradient} text-white font-semibold`}

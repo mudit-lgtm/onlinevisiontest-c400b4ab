@@ -67,7 +67,7 @@ const Header = () => {
             </div>
             <div className="flex items-center gap-1.5 mx-auto md:mx-0">
               <MapPin className="w-3 h-3" />
-              <span>Available Nationwide | Clinically Validated</span>
+              <span>Available Nationwide | Free Vision Screening</span>
             </div>
           </div>
         </div>
