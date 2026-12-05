@@ -103,7 +103,7 @@ export const testPages: TestPageConfig[] = [
     faqs: [
       { q: "Is this online DMV eye test accepted by the DMV?", a: "No. Official DMV vision tests must be completed in person at a DMV office or by a licensed eye care professional who signs the DMV's vision report form. This site is for practice and self-screening only." },
       { q: "What vision is required to pass the DMV test?", a: "Most US states require about 20/40 visual acuity (with or without corrective lenses), but rules differ by state. For example, Illinois requires 20/40 for an unrestricted license, and 20/41 to 20/70 results in a daylight-only license. South Carolina's screening checks for 20/40 or better. Always confirm with your state's DMV." },
-      { q: "Can I take the DMV vision test with one eye?", a: "Yes, in most states. If one eye is 20/40 or better and you have at least 105° of peripheral vision, you can usually obtain a regular license — though some states add a restriction." },
+      { q: "Can I take the DMV vision test with one eye?", a: "Often yes, but rules vary by state. In general the working eye must meet your state's acuity standard, and some states also set a minimum visual field or add a restriction. Check your state's DMV for the current rule." },
       { q: "Do I need glasses for the DMV vision test?", a: "Wear whatever you normally use to drive. If you pass with glasses, your license will carry a 'corrective lenses' restriction. If you pass without them, no restriction applies." },
       { q: "What happens if I fail the DMV vision test?", a: "You'll be referred to an eye care professional for a comprehensive exam. After updated glasses or treatment, you bring the DMV's vision report form back signed by the provider and continue your application." },
       { q: "How often do I need to retake the DMV vision test?", a: "Vision is rechecked at every license renewal in most states — typically every 4 to 8 years. Some states require more frequent testing for drivers over 65 or 70." },
@@ -274,13 +274,13 @@ export const testPages: TestPageConfig[] = [
       "Free peripheral vision test online for glaucoma screening. Detect blind spots and assess your visual field range from home in 5 minutes.",
     h1: "Peripheral Vision Test Online",
     intro:
-      "Free visual field test for glaucoma screening and peripheral vision assessment. Detects blind spots and side-vision loss across 8 positions.",
+      "Free visual field test to check your side vision and spot possible blind spots across 8 positions. It cannot diagnose glaucoma or any other condition.",
     longDescription:
-      "A peripheral vision test — clinically called a visual field test or perimetry — measures the full horizontal and vertical range of what you can see while looking straight ahead. Normal peripheral vision extends roughly 90° temporally (toward the ear), 60° nasally (toward the nose), 60° upward, and 75° downward in each eye. Loss of peripheral vision is the earliest warning sign of glaucoma — the world's leading cause of irreversible blindness — and can also indicate retinal detachment, stroke, brain tumor, optic nerve disease, or pituitary adenoma. Early detection is everything: glaucoma damage caught early can be slowed, but vision already lost cannot be restored.",
-    features: ["Glaucoma Screening", "Blind Spot Detection", "Field Mapping"],
+      "A peripheral vision test — clinically called a visual field test or perimetry — measures the full horizontal and vertical range of what you can see while looking straight ahead. Normal peripheral vision extends roughly 90° temporally (toward the ear), 60° nasally (toward the nose), 60° upward, and 75° downward in each eye. Loss of peripheral vision can be an early sign of glaucoma, a leading cause of irreversible blindness, and can also be associated with retinal detachment, stroke, brain tumor, optic nerve disease, or pituitary adenoma. Glaucoma caught early can often be slowed, but vision already lost cannot be restored. This online test cannot diagnose any condition; only an eye care professional can.",
+    features: ["Visual Field Screening", "Blind Spot Check", "Field Mapping"],
     accent: "test-peripheral",
     whyTake: [
-      "Screen for early glaucoma before noticeable vision loss begins",
+      "Notice possible side-vision changes early and use them as a prompt to book an eye exam",
       "Detect blind spots (scotomas) you may not be aware of consciously",
       "Confirm you meet the visual field requirement for commercial driving (CDL requires 70° each eye)",
       "Establish a baseline visual field if you have a family history of glaucoma or retinal disease",
@@ -295,7 +295,7 @@ export const testPages: TestPageConfig[] = [
       { result: "140° or wider horizontal field", meaning: "Normal peripheral vision. Within range for unrestricted driving in every US state." },
       { result: "110° — 130°", meaning: "Mildly reduced but typically still within driving requirements. Schedule a clinical visual field test if reduced from a prior measurement." },
       { result: "90° — 105°", meaning: "Moderately reduced. May not meet driving requirements in some states. Comprehensive exam recommended." },
-      { result: "Below 90°", meaning: "Significantly reduced. May indicate glaucoma or other neurological cause. See an eye care professional promptly." },
+      { result: "Below 90°", meaning: "Significantly reduced. Can be associated with eye or neurological conditions, or with how the test was taken. See an eye care professional promptly." },
     ],
     whenToSeeDoctor: [
       "Family history of glaucoma — annual visual field testing is recommended",
@@ -315,7 +315,7 @@ export const testPages: TestPageConfig[] = [
     ],
     faqs: [
       { q: "What is peripheral vision?", a: "Peripheral vision is everything you can see without looking directly at it — the outer portion of your visual field. It's how you catch movement to the side, navigate crowded spaces, and see traffic approaching from the cross street." },
-      { q: "How does glaucoma affect peripheral vision?", a: "Glaucoma damages the optic nerve gradually and almost always starts by eroding the peripheral visual field. By the time central vision is affected, most of the field is already gone. That's why early peripheral screening matters." },
+      { q: "How does glaucoma affect peripheral vision?", a: "Glaucoma damages the optic nerve gradually and almost always starts by eroding the peripheral visual field. By the time central vision is affected, most of the field is already gone. That's why regular comprehensive eye exams matter." },
       { q: "Is online perimetry the same as a Humphrey visual field test?", a: "No. Humphrey perimetry uses a precisely-controlled hemispheric bowl with hundreds of test points and is the clinical gold standard. Our test is a screening tool that flags possible concern for follow-up." },
       { q: "What is a normal visual field?", a: "About 90° temporally, 60° nasally, 60° superior, and 75° inferior in each eye — roughly a 180° total horizontal field with both eyes open." },
       { q: "What does 'tunnel vision' mean?", a: "Tunnel vision is severe loss of the peripheral field with intact central vision. Causes include advanced glaucoma, retinitis pigmentosa, and stroke." },

@@ -21,7 +21,7 @@ const heroSlides = [
   },
   {
     gradient: "from-test-peripheral via-test-peripheral/80 to-trust-green/60",
-    tagline: "Screen for Glaucoma",
+    tagline: "Check Your Side Vision",
     subtitle: "Detect blind spots with peripheral vision testing",
     cta: "Start Screening",
     href: "/peripheral-vision-test",
