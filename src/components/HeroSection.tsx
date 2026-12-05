@@ -15,7 +15,7 @@ const heroSlides = [
   {
     gradient: "from-primary via-test-acuity to-test-near",
     tagline: "Check Your 20/20 Vision",
-    subtitle: "Clinically-validated Snellen chart screening",
+    subtitle: "Free Snellen chart screening",
     cta: "Test Your Vision",
     href: "/2020-vision-test",
   },
@@ -98,7 +98,7 @@ const HeroSection = () => {
                 Free Online Vision Test & DMV Eye Exam Practice
               </h1>
               <p className="text-base sm:text-lg md:text-xl text-white/80 max-w-xl">
-                Clinically-validated vision screening with instant results.
+                Free vision screening with instant results.
                 Free eye test online for glasses prescription assessment and 20/20 visual acuity screening.
               </p>
               <span className="sr-only">
@@ -110,7 +110,7 @@ const HeroSection = () => {
             <div className="flex flex-wrap gap-3 text-sm">
               <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2">
                 <Shield className="w-4 h-4 text-trust-green" />
-                <span>Clinically Validated</span>
+                <span>Free Screening Tool</span>
               </div>
               <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2">
                 <Clock className="w-4 h-4 text-warning-amber" />
@@ -118,7 +118,7 @@ const HeroSection = () => {
               </div>
               <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2">
                 <Award className="w-4 h-4 text-test-dmv" />
-                <span>HIPAA Compliant</span>
+                <span>No Signup</span>
               </div>
             </div>
 

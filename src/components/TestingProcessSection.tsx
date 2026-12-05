@@ -32,9 +32,9 @@ const TestingProcessSection = () => {
       duration: "Instant", color: "test-dmv"
     },
     {
-      step: 5, icon: Download, title: "Certification & Documentation",
-      description: "Download results for DMV, employer, or personal records.",
-      details: ["DMV-compliant docs", "Digital certification", "Printable PDF reports", "Secure storage"],
+      step: 5, icon: Download, title: "Save Your Results",
+      description: "Download a summary of your results for your own reference.",
+      details: ["Results summary", "Text report download", "For personal reference", "Not an official document"],
       duration: "Immediate", color: "test-color"
     }
   ];
@@ -58,7 +58,7 @@ const TestingProcessSection = () => {
             How Our Online Vision Test Works
           </h2>
           <p className="text-muted-foreground">
-            A scientifically validated 5-step process ensuring clinical-grade accuracy from home.
+            A simple 5-step process for screening your vision from home.
           </p>
         </div>
 
@@ -104,7 +104,7 @@ const TestingProcessSection = () => {
           </h3>
           <p className="text-muted-foreground max-w-2xl mx-auto text-sm sm:text-base">
             We believe everyone deserves access to quality vision screening. All tests are 
-            free and provide professional-grade results.
+            free and designed for practice and self-screening.
           </p>
         </div>
 
@@ -116,12 +116,12 @@ const TestingProcessSection = () => {
             </div>
             <h3 className="text-xl font-bold text-medical-dark mb-2">Security & Privacy</h3>
             <p className="text-sm text-muted-foreground max-w-xl mx-auto">
-              Enterprise-grade security with full HIPAA compliance.
+              Our site is served over a secure HTTPS connection.
             </p>
           </div>
           
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
-            {["HIPAA Compliant", "SSL Encryption", "FDA Approved", "ISO 27001"].map((label, idx) => (
+            {["Free to use", "No signup", "HTTPS secure", "Practice & screening"].map((label, idx) => (
               <div key={idx} className="p-3 bg-white rounded-xl">
                 <CheckCircle className="w-6 h-6 text-trust-green mx-auto mb-1.5" />
                 <h4 className="font-semibold text-xs sm:text-sm text-medical-dark">{label}</h4>

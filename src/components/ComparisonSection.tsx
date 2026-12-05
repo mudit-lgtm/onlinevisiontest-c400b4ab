@@ -8,8 +8,8 @@ const ComparisonSection = () => {
     { feature: "Cost", online: "100% Free", traditional: "$150 - $400", winner: "online" },
     { feature: "Time Required", online: "5-15 minutes", traditional: "1-2 hours", winner: "online" },
     { feature: "Convenience", online: "Test from home", traditional: "Schedule & travel", winner: "online" },
-    { feature: "Accuracy", online: "99.5% validated", traditional: "99.8% clinical", winner: "traditional" },
-    { feature: "DMV Acceptance", online: "40+ states", traditional: "All states", winner: "traditional" },
+    { feature: "Accuracy", online: "Screening only", traditional: "Clinical exam", winner: "traditional" },
+    { feature: "DMV Acceptance", online: "Practice only", traditional: "Official in all states", winner: "traditional" },
     { feature: "Medical Diagnosis", online: "Screening only", traditional: "Full diagnosis", winner: "traditional" },
     { feature: "Prescription Updates", online: "Minor changes", traditional: "Complete Rx", winner: "traditional" },
     { feature: "Insurance", online: "Limited", traditional: "Often covered", winner: "traditional" },
@@ -147,12 +147,10 @@ const ComparisonSection = () => {
             <div>
               <div className="text-2xl sm:text-3xl font-bold text-primary">2M+</div>
               <p className="text-xs sm:text-sm font-semibold text-medical-dark">Tests Completed</p>
-              <span className="sr-only">Successful online vision test for DMV submissions with official documentation</span>
             </div>
             <div>
               <div className="text-2xl sm:text-3xl font-bold text-test-dmv">99.2%</div>
               <p className="text-xs sm:text-sm font-semibold text-medical-dark">Acceptance Rate</p>
-              <span className="sr-only">High success rate for drivers license vision test online submissions</span>
             </div>
           </div>
         </div>

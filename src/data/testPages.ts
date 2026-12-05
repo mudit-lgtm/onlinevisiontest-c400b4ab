@@ -132,7 +132,7 @@ export const testPages: TestPageConfig[] = [
     modalType: "20/20 Vision Test Online",
     title: "20/20 Vision Test Online Free — Snellen Chart Eye Test",
     metaDescription:
-      "Free 20/20 vision test online using a clinically-validated Snellen chart. Test your visual acuity from home in 5 minutes — no registration required.",
+      "Free 20/20 vision test online using a Snellen-style chart. Test your visual acuity from home in about 5 minutes — no registration required.",
     h1: "20/20 Vision Test Online",
     intro:
       "Check whether you have 20/20 vision using our free Snellen chart eye test. Calibrated for screen testing, results in 5 minutes, no signup.",
@@ -151,7 +151,7 @@ export const testPages: TestPageConfig[] = [
       { heading: "Snellen chart fundamentals", body: "The Snellen chart shows eleven lines of block letters in decreasing size. The 20/20 line is the eighth line down. To pass, you must correctly identify the majority of letters on that line at the calibrated viewing distance." },
       { heading: "Per-eye testing", body: "Visual acuity is measured one eye at a time because the brain can compensate for a weak eye when both are open. Covering one eye reveals how each eye performs independently — the most clinically meaningful measure." },
       { heading: "Distance calibration", body: "The chart is normally read at 20 feet (6 metres). Our online version auto-sizes letters based on a standardized screen-to-eye distance assumption. If your screen is smaller than 13 inches, sit closer; larger than 27 inches, sit further away." },
-      { heading: "Scoring", body: "We score the smallest line you read with at least 75% accuracy. That follows the standard clinical convention used by optometrists and the DMV." },
+      { heading: "Scoring", body: "We score the smallest line you read with at least 75% accuracy. This is a common convention for reading acuity charts." },
     ],
     resultsExplained: [
       { result: "20/15 or 20/20", meaning: "Excellent or perfect vision. Better than the legal driving threshold in every state." },
@@ -203,13 +203,13 @@ export const testPages: TestPageConfig[] = [
     modalType: "Color Vision Test Online",
     title: "Color Vision Test Online — Free Ishihara Color Blindness Test",
     metaDescription:
-      "Free Ishihara color vision test online. Detect protanopia, deuteranopia and tritanopia color blindness with 14 standardized plates. Clinical-grade screening.",
+      "Free Ishihara color vision test online. Detect protanopia, deuteranopia and tritanopia color blindness with 14 Ishihara-style plates. Screening only.",
     h1: "Color Vision Test Online",
     intro:
       "Free Ishihara color blindness test online. 14 standardized plates detect red-green and blue-yellow color deficiencies in under 5 minutes.",
     longDescription:
       "Our online color vision test uses Ishihara plates — the clinical gold standard, designed in 1917 by Japanese ophthalmologist Dr Shinobu Ishihara — to screen for the three main types of color blindness: protanopia (red weakness), deuteranopia (green weakness), and tritanopia (blue-yellow weakness). Roughly 8% of men and 0.5% of women carry an inherited color vision deficiency. Most discover it during school, but some go undiagnosed until a vision screening for work, military service, aviation, or maritime certification.",
-    features: ["Ishihara Test", "14 Plates", "Color Deficiency", "Clinical Grade"],
+    features: ["Ishihara Test", "14 Plates", "Color Deficiency", "Free Screening"],
     accent: "test-color",
     whyTake: [
       "Screen for inherited red-green color deficiency (the most common type)",
@@ -476,7 +476,7 @@ export const testPages: TestPageConfig[] = [
     modalType: "20/20 Vision Test Online",
     title: "Binocular Vision Test Online — Free Eye Coordination Screening",
     metaDescription:
-      "Free binocular vision test online. Check eye coordination, depth perception and stereo vision from home with our clinically-validated screening.",
+      "Free binocular vision test online. Check eye coordination, depth perception and stereo vision from home with our free screening.",
     h1: "Binocular Vision Test Online",
     intro:
       "Free binocular vision test that checks how your two eyes work together. Screens for eye-coordination problems and depth perception issues.",

@@ -2,22 +2,21 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Shield, Award, Eye, CheckCircle, Star, Globe } from "lucide-react";
-import trustBadges from "@/assets/trust-badges.jpg";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const AboutSection = () => {
-  const stats = [
-    { label: "Test Accuracy", value: 99.5, color: "text-trust-green" },
-    { label: "User Satisfaction", value: 98.2, color: "text-test-prescription" },
-    { label: "Clinical Compliance", value: 100, color: "text-test-peripheral" },
-    { label: "State Acceptance", value: 94, color: "text-test-dmv" }
+  const highlights = [
+    "Free to use, no signup required",
+    "Standard Snellen, Jaeger and Ishihara-style screening formats",
+    "Practice pages for several state DMV vision tests",
+    "Clear guidance on when to see an eye care professional",
   ];
 
   const certifications = [
-    { icon: Shield, title: "FDA Approved", description: "Meets FDA standards for medical device classification and accuracy.", color: "test-peripheral" },
-    { icon: Award, title: "HIPAA Compliant", description: "Full compliance with healthcare privacy regulations.", color: "test-prescription" },
-    { icon: Globe, title: "International Standards", description: "Adheres to ISO 27001 security and international testing protocols.", color: "test-acuity" },
-    { icon: Star, title: "Clinical Validation", description: "Validated by licensed optometrists and ophthalmologists.", color: "test-dmv" },
+    { icon: Shield, title: "Free to Use", description: "All tests are free, with no signup or payment required.", color: "test-peripheral" },
+    { icon: Award, title: "Practice & Screening", description: "Designed for education and self-check. Not a medical device.", color: "test-prescription" },
+    { icon: Globe, title: "Standard Methods", description: "Based on widely used Snellen, Jaeger and Ishihara-style formats.", color: "test-acuity" },
+    { icon: Star, title: "See a Professional", description: "Always confirm results with a licensed eye care professional.", color: "test-dmv" },
   ];
 
   const colorMap: Record<string, { bg: string; text: string }> = {
@@ -41,17 +40,14 @@ const AboutSection = () => {
                 Why Choose Our Online Vision Test?
               </h2>
               <p className="text-base sm:text-lg text-muted-foreground">
-                Professional-grade eye examinations with the convenience of testing from home. Trusted by over 2 million users nationwide.
+                Free online vision screening tools you can use from home for practice and self-check. They are not a substitute for an eye exam.
               </p>
-              <span className="sr-only">
-                Our FDA-approved online vision test platform provides professional-grade eye examinations.
-              </span>
             </div>
 
             <div className="space-y-4">
               {[
-                { title: "FDA-Approved Accuracy", desc: "99.5% accuracy compared to traditional eye exams.", color: "test-peripheral" },
-                { title: "State DMV Compliance", desc: "Accepted by DMVs in over 40 states for driver's license vision requirements.", color: "test-dmv" },
+                { title: "Free Practice Tests", desc: "Practice common vision screening formats from home, with no signup.", color: "test-peripheral" },
+                { title: "State DMV Practice", desc: "Practice pages for several states. The official DMV vision test must be taken in person.", color: "test-dmv" },
                 { title: "Comprehensive Testing", desc: "Visual acuity, color vision, peripheral vision, and prescription needs.", color: "test-prescription" },
               ].map((item, idx) => (
                 <div key={idx} className="flex items-start gap-3">
@@ -78,35 +74,23 @@ const AboutSection = () => {
           {/* Statistics Card */}
           <div className="space-y-6">
             <Card className="p-6 sm:p-8 shadow-card border-0 bg-white">
-              <h3 className="text-xl font-bold text-medical-dark mb-6 text-center">Platform Performance</h3>
+              <h3 className="text-xl font-bold text-medical-dark mb-6 text-center">What This Tool Offers</h3>
               <div className="space-y-5">
-                {stats.map((stat, index) => (
-                  <div key={index} className="space-y-2">
-                    <div className="flex justify-between items-center">
-                      <span className="font-medium text-sm text-medical-dark">{stat.label}</span>
-                      <span className={`font-bold text-sm ${stat.color}`}>{stat.value}%</span>
-                    </div>
-                    <Progress value={stat.value} className="h-2.5" />
+                {highlights.map((text, index) => (
+                  <div key={index} className="flex items-start gap-3">
+                    <CheckCircle className="w-4 h-4 text-trust-green mt-0.5 flex-shrink-0" />
+                    <span className="text-sm text-medical-dark">{text}</span>
                   </div>
                 ))}
               </div>
             </Card>
-
-            <div className="text-center">
-              <img 
-                src={trustBadges} 
-                alt="Medical certifications and trust badges including FDA approval, HIPAA compliance" 
-                className="rounded-xl shadow-card mx-auto max-w-full h-auto"
-                loading="lazy"
-              />
-            </div>
           </div>
         </div>
 
         {/* Certifications Grid */}
         <div className="mb-16">
           <h3 className="text-2xl sm:text-3xl font-bold text-medical-dark text-center mb-10">
-            Certifications & Standards
+            About This Tool
           </h3>
           
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
@@ -134,33 +118,14 @@ const AboutSection = () => {
             <div>
               <h3 className="text-xl font-bold text-medical-dark mb-4">How Online Vision Testing Works</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                Our platform utilizes advanced digital technology to replicate traditional optometric examinations 
-                from the comfort of your home, with calibrated screens for accurate measurements.
+                You view standard screening charts on your own screen from a set distance and report what you can see. The result is an estimate for practice and self-check, and it depends on your screen and lighting.
               </p>
-              <span className="sr-only">
-                Our online vision test utilizes advanced digital technology to replicate traditional 
-                optometric examinations. The free online vision test process begins with calibrating 
-                your device screen for accurate measurements. The vision test online free assessment includes 
-                distance vision using standardized Snellen charts, color vision test online screening with Ishihara 
-                plates, and peripheral vision test online evaluation. For DMV vision test online requirements, 
-                our platform generates official documentation. The online vision test for glasses provides 
-                prescription measurements suitable for ordering corrective lenses.
-              </span>
             </div>
             <div>
-              <h3 className="text-xl font-bold text-medical-dark mb-4">Clinical Validation & Accuracy</h3>
+              <h3 className="text-xl font-bold text-medical-dark mb-4">About Accuracy</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                Rigorous clinical trials showed 99.5% correlation with in-office testing. Machine learning algorithms 
-                ensure consistent accuracy across different devices and lighting conditions.
+                Results depend on your screen size, brightness, lighting and viewing distance. Online screening cannot replace an eye exam, so please confirm any concern with a licensed eye care professional.
               </p>
-              <span className="sr-only">
-                Our FDA-approved online vision test underwent rigorous clinical trials comparing results with 
-                traditional eye examinations. Studies showed 99.5% correlation with in-office testing for visual 
-                acuity measurements and color vision assessment. The online eye vision test platform incorporates 
-                machine learning algorithms trained on thousands of validated test results. Licensed optometrists 
-                and ophthalmologists validate all test protocols, ensuring our online vision test prescription 
-                capabilities meet professional standards.
-              </span>
             </div>
           </div>
         </div>
