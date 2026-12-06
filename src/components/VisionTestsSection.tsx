@@ -87,10 +87,10 @@ const VisionTestsSection = () => {
       id: "peripheral-vision-test",
       icon: Target,
       title: "Peripheral Vision Test",
-      shortDescription: "Screen for blind spots and glaucoma risk factors",
-      description: "Free online visual field test for glaucoma screening and comprehensive peripheral vision assessment. Advanced visual field testing to detect blind spots and screen for potential glaucoma risk factors. Essential for early detection of vision field loss and neurological conditions.",
-      features: ["Glaucoma Screening", "Blind Spot Detection", "Field Mapping"],
-      badge: "Glaucoma Screening",
+      shortDescription: "Check your side vision and possible blind spots",
+      description: "Free online visual field test to check your side vision and possible blind spots. A screening tool only; it cannot diagnose glaucoma or neurological conditions. See an eye care professional about any change in your vision.",
+      features: ["Visual Field Screening", "Blind Spot Check", "Field Mapping"],
+      badge: "Visual Field Screening",
       color: "test-peripheral",
       keywords: ["peripheral vision test online", "visual field test online free", "free online visual field test for glaucoma", "glaucoma test online free", "field of vision test online"]
     },
@@ -256,13 +256,6 @@ const VisionTestsSection = () => {
           <p className="text-lg text-muted-foreground">
             Vision screening from home — fast and free. For practice and self-check, not a substitute for an eye exam.
           </p>
-          {/* SEO-only content */}
-          <span className="sr-only">
-            Our free online vision test suite includes 20/20 visual acuity testing, color blindness screening, 
-            DMV vision test preparation (Illinois, Florida, California, Texas, NY, NC, SC, MN), prescription assessment, and peripheral vision evaluation. 
-            Results are for screening purposes and should be verified by an eye care professional.
-            Take a free eye test online from home using our calibrated digital assessment tools.
-          </span>
         </div>
 
         {/* Vision Tests Grid - Colorful Compact Cards */}
@@ -301,8 +294,6 @@ const VisionTestsSection = () => {
                   <p className="text-sm text-muted-foreground leading-relaxed">
                     {test.shortDescription}
                   </p>
-                  {/* SEO-only full description */}
-                  <span className="sr-only">{test.description}</span>
                   
                   {/* Feature chips */}
                   <div className="flex flex-wrap gap-1.5">
@@ -322,9 +313,6 @@ const VisionTestsSection = () => {
                   >
                     <a href={`/${test.id}`}>Start Test →</a>
                   </Button>
-
-                  {/* Hidden keywords for SEO */}
-                  <span className="sr-only">{test.keywords?.join(', ')}</span>
                 </CardContent>
               </Card>
             );
@@ -339,10 +327,6 @@ const VisionTestsSection = () => {
           <p className="text-center text-muted-foreground mb-8 text-sm">
             Practice your DMV eye test before your official screening — see requirements by state.
           </p>
-          <span className="sr-only">
-            Practice your DMV eye test online free before your official screening. 
-            Each state has different visual acuity requirements for driver's license vision tests.
-          </span>
           
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {stateDMVInfo.map((state, idx) => (
@@ -356,8 +340,6 @@ const VisionTestsSection = () => {
                 </div>
                 <p className="text-xs font-medium text-test-dmv mb-1">{state.requirement}</p>
                 <p className="text-[11px] text-muted-foreground mb-3">Field: {state.field}</p>
-                {/* SEO-only description */}
-                <span className="sr-only">{state.description}</span>
                 <div className="flex items-center justify-between">
                   <a
                     href={`/${state.hashId}`}
@@ -393,10 +375,6 @@ const VisionTestsSection = () => {
           <p className="text-center text-muted-foreground mb-8 text-sm">
             Additional screening tests for comprehensive eye health evaluation.
           </p>
-          <span className="sr-only">
-            Additional online vision screening tests for comprehensive eye health evaluation including 
-            binocular vision test online, contrast sensitivity, and astigmatism detection.
-          </span>
           
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <a href="/2020-vision-test" className="text-center p-5 bg-background rounded-xl border border-border hover:border-test-acuity/40 hover:shadow-card transition-all group">

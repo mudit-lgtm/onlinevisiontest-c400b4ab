@@ -13,9 +13,6 @@
     <meta name="robots" content="index, follow" />
     <!-- Per-route canonical is set via react-helmet-async; do not add a static canonical here. -->
     
-    <!-- Language and Locale -->
-    <link rel="alternate" hreflang="en" href="https://onlinevisiontest.vercel.app/" />
-    <link rel="alternate" hreflang="es" href="https://onlinevisiontest.vercel.app/" />
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
@@ -46,496 +43,564 @@
 
     <!-- WebSite + Organization Schema -->
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebSite",
-          "@id": "https://onlinevisiontest.vercel.app/#website",
-          "name": "VisionTest Online",
-          "alternateName": ["Online Vision Test", "Free Eye Test Online", "DMV Vision Test"],
-          "url": "https://onlinevisiontest.vercel.app",
-          "description": "Free online vision screening tools including 20/20 vision test, color blindness screening, DMV vision test, and prescription assessment",
-          "inLanguage": ["en-US", "es"],
-          "potentialAction": {
-            "@type": "SearchAction",
-            "target": {
-              "@type": "EntryPoint",
-              "urlTemplate": "https://onlinevisiontest.vercel.app/?q={search_term_string}"
-            },
-            "query-input": "required name=search_term_string"
-          }
+      "@type": "WebSite",
+      "@id": "https://onlinevisiontest.vercel.app/#website",
+      "name": "VisionTest Online",
+      "alternateName": [
+        "Online Vision Test",
+        "Free Eye Test Online",
+        "DMV Vision Test"
+      ],
+      "url": "https://onlinevisiontest.vercel.app",
+      "description": "Free online vision screening tools including 20/20 vision test, color blindness screening, DMV vision test, and prescription assessment",
+      "inLanguage": [
+        "en-US",
+        "es"
+      ],
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://onlinevisiontest.vercel.app/?q={search_term_string}"
         },
-        {
-          "@type": "Organization",
-          "@id": "https://onlinevisiontest.vercel.app/#organization",
-          "name": "VisionTest Online",
-          "url": "https://onlinevisiontest.vercel.app",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://onlinevisiontest.vercel.app/favicon.png",
-            "width": 512,
-            "height": 512
-          },
-          "description": "Free online vision screening tools for practice and self-check",
-          "contactPoint": {
-            "@type": "ContactPoint",
-            "telephone": "+1-800-847-4667",
-            "contactType": "customer service",
-            "availableLanguage": ["English", "Spanish"],
-            "areaServed": "US"
-          },
-          "sameAs": []
-        }
-      ]
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://onlinevisiontest.vercel.app/#organization",
+      "name": "VisionTest Online",
+      "url": "https://onlinevisiontest.vercel.app",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://onlinevisiontest.vercel.app/favicon.png",
+        "width": 512,
+        "height": 512
+      },
+      "description": "Free online vision screening tools for practice and self-check",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+1-800-847-4667",
+        "contactType": "customer service",
+        "availableLanguage": [
+          "English",
+          "Spanish"
+        ],
+        "areaServed": "US"
+      },
+      "sameAs": []
     }
+  ]
+}
     </script>
 
     <!-- ItemList Schema - All Vision Tests -->
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Free Online Vision Tests",
+  "description": "Suite of free online vision screening tools for visual acuity, color vision, DMV requirements, and prescription assessment",
+  "numberOfItems": 6,
+  "itemListElement": [
     {
-      "@context": "https://schema.org",
-      "@type": "ItemList",
-      "name": "Free Online Vision Tests",
-      "description": "Suite of free online vision screening tools for visual acuity, color vision, DMV requirements, and prescription assessment",
-      "numberOfItems": 6,
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "item": {
-            "@type": "MedicalTest",
-            "@id": "https://onlinevisiontest.vercel.app/#dmv-vision-test",
-            "name": "DMV Vision Test Online",
-            "alternateName": ["DMV Eye Test Online Free", "Illinois DMV Vision Test Online Free", "Free DMV Eye Test Online", "DMV Eye Test Practice", "CDL Vision Test", "California DMV Vision Test", "Texas DMV Vision Test"],
-            "description": "Practice DMV vision test online free for driver's license preparation. Illinois, Florida, California, Texas, NY, NC, SC DMV eye test practice. Simulate DMV eye test machine experience. CDL vision test preparation included.",
-            "usedToDiagnose": [
-              {"@type": "MedicalCondition", "name": "Visual Acuity Deficiency for Driving"}
-            ],
-            "url": "https://onlinevisiontest.vercel.app/#dmv-vision-test"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "item": {
-            "@type": "MedicalTest",
-            "@id": "https://onlinevisiontest.vercel.app/#2020-vision-test",
-            "name": "20/20 Vision Test Online",
-            "alternateName": ["Snellen Eye Test", "Visual Acuity Test", "20 20 Vision Test Online Free"],
-            "description": "Free online Snellen chart visual acuity test for 20/20 vision assessment. A screening tool for distance vision; not a diagnosis.",
-            "usedToDiagnose": [
-              {"@type": "MedicalCondition", "name": "Myopia", "alternateName": "Nearsightedness"},
-              {"@type": "MedicalCondition", "name": "Hyperopia", "alternateName": "Farsightedness"}
-            ],
-            "url": "https://onlinevisiontest.vercel.app/#2020-vision-test"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "item": {
-            "@type": "MedicalTest",
-            "@id": "https://onlinevisiontest.vercel.app/#peripheral-vision-test",
-            "name": "Peripheral Vision Test Online",
-            "alternateName": ["Visual Field Test", "Glaucoma Screening Test", "Free Online Visual Field Test for Glaucoma", "Field of Vision Test Online"],
-            "description": "Free online visual field test for glaucoma screening and peripheral vision assessment. Advanced visual field testing to detect blind spots and screen for potential glaucoma.",
-            "usedToDiagnose": [
-              {"@type": "MedicalCondition", "name": "Glaucoma"},
-              {"@type": "MedicalCondition", "name": "Visual Field Loss"},
-              {"@type": "MedicalCondition", "name": "Peripheral Vision Deficiency"}
-            ],
-            "url": "https://onlinevisiontest.vercel.app/#peripheral-vision-test"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 4,
-          "item": {
-            "@type": "MedicalTest",
-            "@id": "https://onlinevisiontest.vercel.app/#prescription-vision-test",
-            "name": "Prescription Vision Test Online",
-            "alternateName": ["Online Eye Exam for Glasses", "Free Online Vision Test Prescription", "Free Online Eye Exam for Glasses", "Online Eye Exam Without Previous Prescription"],
-            "description": "Free online eye exam for glasses prescription estimation without previous prescription. Get preliminary measurements for nearsightedness, farsightedness, and astigmatism.",
-            "usedToDiagnose": [
-              {"@type": "MedicalCondition", "name": "Myopia"},
-              {"@type": "MedicalCondition", "name": "Hyperopia"},
-              {"@type": "MedicalCondition", "name": "Astigmatism"}
-            ],
-            "url": "https://onlinevisiontest.vercel.app/#prescription-vision-test"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 5,
-          "item": {
-            "@type": "MedicalTest",
-            "@id": "https://onlinevisiontest.vercel.app/#near-vision-test",
-            "name": "Near Vision Test Online",
-            "alternateName": ["Reading Vision Test", "Reading Glasses Test Online", "Presbyopia Test", "Jaeger Chart Test"],
-            "description": "Jaeger chart reading vision test for presbyopia and near vision assessment. Free reading glasses test online to determine reading glasses prescription strength.",
-            "usedToDiagnose": [
-              {"@type": "MedicalCondition", "name": "Presbyopia"},
-              {"@type": "MedicalCondition", "name": "Near Vision Impairment"}
-            ],
-            "url": "https://onlinevisiontest.vercel.app/#near-vision-test"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 6,
-          "item": {
-            "@type": "MedicalTest",
-            "@id": "https://onlinevisiontest.vercel.app/#color-vision-test",
-            "name": "Color Vision Test Online",
-            "alternateName": ["Ishihara Test", "Color Blindness Test", "Color Deficiency Screening"],
-            "description": "Ishihara-style color blindness screening test. A screening tool only; not a diagnosis.",
-            "usedToDiagnose": [
-              {"@type": "MedicalCondition", "name": "Protanopia", "alternateName": "Red Color Blindness"},
-              {"@type": "MedicalCondition", "name": "Deuteranopia", "alternateName": "Green Color Blindness"},
-              {"@type": "MedicalCondition", "name": "Tritanopia", "alternateName": "Blue Color Blindness"}
-            ],
-            "url": "https://onlinevisiontest.vercel.app/#color-vision-test"
-          }
-        }
-      ]
+      "@type": "ListItem",
+      "position": 1,
+      "item": {
+        "@type": "MedicalTest",
+        "@id": "https://onlinevisiontest.vercel.app/#dmv-vision-test",
+        "name": "DMV Vision Test Online",
+        "alternateName": [
+          "DMV Eye Test Online Free",
+          "Illinois DMV Vision Test Online Free",
+          "Free DMV Eye Test Online",
+          "DMV Eye Test Practice",
+          "CDL Vision Test",
+          "California DMV Vision Test",
+          "Texas DMV Vision Test"
+        ],
+        "description": "Practice DMV vision test online free for driver's license preparation. Illinois, Florida, California, Texas, NY, NC, SC DMV eye test practice. Simulate DMV eye test machine experience. CDL vision test preparation included.",
+        "url": "https://onlinevisiontest.vercel.app/#dmv-vision-test"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+        "@type": "MedicalTest",
+        "@id": "https://onlinevisiontest.vercel.app/#2020-vision-test",
+        "name": "20/20 Vision Test Online",
+        "alternateName": [
+          "Snellen Eye Test",
+          "Visual Acuity Test",
+          "20 20 Vision Test Online Free"
+        ],
+        "description": "Free online Snellen chart visual acuity test for 20/20 vision assessment. A screening tool for distance vision; not a diagnosis.",
+        "url": "https://onlinevisiontest.vercel.app/#2020-vision-test"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "item": {
+        "@type": "MedicalTest",
+        "@id": "https://onlinevisiontest.vercel.app/#peripheral-vision-test",
+        "name": "Peripheral Vision Test Online",
+        "alternateName": [
+          "Visual Field Test",
+          "Glaucoma Screening Test",
+          "Free Online Visual Field Test for Glaucoma",
+          "Field of Vision Test Online"
+        ],
+        "description": "Free online visual field test to check your side vision and possible blind spots. A screening tool only; it cannot diagnose glaucoma.",
+        "url": "https://onlinevisiontest.vercel.app/#peripheral-vision-test"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "item": {
+        "@type": "MedicalTest",
+        "@id": "https://onlinevisiontest.vercel.app/#prescription-vision-test",
+        "name": "Prescription Vision Test Online",
+        "alternateName": [
+          "Online Eye Exam for Glasses",
+          "Free Online Vision Test Prescription",
+          "Free Online Eye Exam for Glasses",
+          "Online Eye Exam Without Previous Prescription"
+        ],
+        "description": "Free online eye exam for glasses prescription estimation without previous prescription. Get preliminary measurements for nearsightedness, farsightedness, and astigmatism.",
+        "url": "https://onlinevisiontest.vercel.app/#prescription-vision-test"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "item": {
+        "@type": "MedicalTest",
+        "@id": "https://onlinevisiontest.vercel.app/#near-vision-test",
+        "name": "Near Vision Test Online",
+        "alternateName": [
+          "Reading Vision Test",
+          "Reading Glasses Test Online",
+          "Presbyopia Test",
+          "Jaeger Chart Test"
+        ],
+        "description": "Jaeger chart reading vision test for presbyopia and near vision assessment. Free reading glasses test online to determine reading glasses prescription strength.",
+        "url": "https://onlinevisiontest.vercel.app/#near-vision-test"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "item": {
+        "@type": "MedicalTest",
+        "@id": "https://onlinevisiontest.vercel.app/#color-vision-test",
+        "name": "Color Vision Test Online",
+        "alternateName": [
+          "Ishihara Test",
+          "Color Blindness Test",
+          "Color Deficiency Screening"
+        ],
+        "description": "Ishihara-style color blindness screening test. A screening tool only; not a diagnosis.",
+        "url": "https://onlinevisiontest.vercel.app/#color-vision-test"
+      }
     }
+  ]
+}
     </script>
 
     <!-- MedicalWebPage Schema -->
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "MedicalWebPage",
-      "@id": "https://onlinevisiontest.vercel.app/#medicalwebpage",
-      "name": "Free Online Vision Test - Eye Screening for Practice and Self-Check",
-      "headline": "Free Online Vision Test - Professional Eye Screening from Home",
-      "description": "Free online vision screening for practice and self-check. Free eye screening online including 20/20 vision test, color blindness screening, DMV vision test preparation, and prescription assessment.",
-      "url": "https://onlinevisiontest.vercel.app",
-      "isPartOf": {"@id": "https://onlinevisiontest.vercel.app/#website"},
-      "medicalAudience": {
-        "@type": "MedicalAudience",
-        "audienceType": "Patient",
-        "geographicArea": {"@type": "Country", "name": "United States"}
-      },
-      "about": [
-        {"@type": "MedicalCondition", "name": "Myopia", "alternateName": "Nearsightedness"},
-        {"@type": "MedicalCondition", "name": "Hyperopia", "alternateName": "Farsightedness"},
-        {"@type": "MedicalCondition", "name": "Astigmatism"},
-        {"@type": "MedicalCondition", "name": "Color Vision Deficiency", "alternateName": "Color Blindness"},
-        {"@type": "MedicalCondition", "name": "Presbyopia"},
-        {"@type": "MedicalCondition", "name": "Glaucoma"}
-      ],
-      "lastReviewed": "2026-01-15",
-      "mainContentOfPage": {
-        "@type": "WebPageElement",
-        "name": "Vision Tests Section"
-      },
-      "mentions": [
-        {"@type": "Thing", "name": "Snellen Chart"},
-        {"@type": "Thing", "name": "Ishihara Test"},
-        {"@type": "Thing", "name": "Visual Acuity"},
-        {"@type": "Thing", "name": "Jaeger Chart"},
-        {"@type": "Thing", "name": "Refractive Error"}
-      ]
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalWebPage",
+  "@id": "https://onlinevisiontest.vercel.app/#medicalwebpage",
+  "name": "Free Online Vision Test - Eye Screening for Practice and Self-Check",
+  "headline": "Free Online Vision Test - Professional Eye Screening from Home",
+  "description": "Free online vision screening for practice and self-check. Free eye screening online including 20/20 vision test, color blindness screening, DMV vision test preparation, and prescription assessment.",
+  "url": "https://onlinevisiontest.vercel.app",
+  "isPartOf": {
+    "@id": "https://onlinevisiontest.vercel.app/#website"
+  },
+  "medicalAudience": {
+    "@type": "MedicalAudience",
+    "audienceType": "Patient",
+    "geographicArea": {
+      "@type": "Country",
+      "name": "United States"
     }
+  },
+  "about": [
+    {
+      "@type": "MedicalCondition",
+      "name": "Myopia",
+      "alternateName": "Nearsightedness"
+    },
+    {
+      "@type": "MedicalCondition",
+      "name": "Hyperopia",
+      "alternateName": "Farsightedness"
+    },
+    {
+      "@type": "MedicalCondition",
+      "name": "Astigmatism"
+    },
+    {
+      "@type": "MedicalCondition",
+      "name": "Color Vision Deficiency",
+      "alternateName": "Color Blindness"
+    },
+    {
+      "@type": "MedicalCondition",
+      "name": "Presbyopia"
+    },
+    {
+      "@type": "MedicalCondition",
+      "name": "Glaucoma"
+    }
+  ],
+  "lastReviewed": "2026-01-15",
+  "mainContentOfPage": {
+    "@type": "WebPageElement",
+    "name": "Vision Tests Section"
+  },
+  "mentions": [
+    {
+      "@type": "Thing",
+      "name": "Snellen Chart"
+    },
+    {
+      "@type": "Thing",
+      "name": "Ishihara Test"
+    },
+    {
+      "@type": "Thing",
+      "name": "Visual Acuity"
+    },
+    {
+      "@type": "Thing",
+      "name": "Jaeger Chart"
+    },
+    {
+      "@type": "Thing",
+      "name": "Refractive Error"
+    }
+  ]
+}
     </script>
 
     <!-- FAQPage Schema -->
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://onlinevisiontest.vercel.app/#faq",
+  "mainEntity": [
     {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "@id": "https://onlinevisiontest.vercel.app/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "How accurate is an online vision test compared to traditional eye exams?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Our online vision test uses a standard Snellen-style chart. It is useful for basic visual acuity screening, but results depend on your screen, lighting and viewing distance, and online tests cannot replace comprehensive eye exams that include eye health assessment, pressure testing, and retinal examination. Always confirm results with a licensed optometrist or ophthalmologist."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I test my vision online for free?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes! Our free online vision test provides basic visual acuity screening using standardized Snellen charts. The vision test online free includes 20/20 vision assessment, basic color vision screening, and preliminary prescription estimates. More comprehensive testing including detailed color vision and peripheral vision assessment is also available."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I get a free online eye exam without a previous prescription?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes! Our online eye screening provides vision assessment for glasses and contacts without requiring an existing prescription. The free online eye test includes measurements for nearsightedness, farsightedness, and astigmatism. First-time users can complete the assessment and receive preliminary estimates, though results should be verified by an eye care professional."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Are online vision tests medically validated?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Our tests are not medically validated and are not medical devices. They use widely known formats such as Snellen charts and Ishihara-style plates for informational screening only, and they do not constitute a medical diagnosis. Results should be verified by a qualified eye care professional."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I use online vision tests to prepare for my DMV vision screening?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, our online vision test helps you prepare for DMV vision screenings by familiarizing you with visual acuity testing. Practice with our DMV-style vision test to understand what to expect. Note that official DMV vision tests must be taken at authorized locations - our test is for preparation and self-assessment purposes."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What are the Illinois DMV vision requirements?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Illinois requires 20/70 visual acuity or better in both eyes with 140° horizontal field of vision. If your best corrected visual acuity is between 20/41 and 20/70, you may be restricted to daylight driving only. Practice with our Illinois DMV vision test online free to prepare for your screening at the IL Secretary of State facility."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What are the Florida DMV vision requirements?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Florida requires 20/40 visual acuity or better with 130° horizontal field of vision. If one eye is 20/200 or worse, the other must be 20/40 or better. The minimum acceptable is 20/70 in either eye if not correctable. Our Florida DMV eye test online helps you prepare for the official FLHSMV vision screening."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What are the New York DMV vision requirements?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "New York requires 20/70 visual acuity or better in either or both eyes with 140° horizontal field of vision. Vision cannot be less than 20/100 through carrier lens. Our NY DMV online vision test helps you practice and prepare for your official DMV vision screening."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What are the South Carolina DMV vision requirements?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "South Carolina has lenient requirements with 20/120 visual acuity or better in the better functioning eye. Field of vision must be at least 120° horizontal and 80° vertical using both eyes, or 70° temporal and 35° nasal using one eye. Practice with our online vision test for DMV SC to prepare."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I get a prescription from an online vision test?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Our online vision test provides preliminary prescription estimates for glasses and contacts. The assessment includes measurements for nearsightedness, farsightedness, and astigmatism. However, official prescriptions must be issued by a licensed optometrist or ophthalmologist after an in-person examination."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is there a reading glasses test I can take online?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes! Our free reading glasses test online uses Jaeger chart methodology to estimate your reading glasses prescription strength. The online test for reading glasses is ideal for adults 40+ experiencing presbyopia or near vision difficulties. Get instant results with recommended diopter strength estimates."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How does the color vision test work online?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Our color vision test online uses standardized Ishihara plates and color discrimination tests. The online color vision test identifies red-green color blindness (protanopia and deuteranopia) and blue-yellow deficiencies (tritanopia). The test calibrates your display for accurate color representation."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is a peripheral vision test online?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The peripheral vision test online assesses your visual field to detect blind spots and measure side vision capabilities. This vision field test online free is useful for screening conditions like glaucoma and neurological issues. Targets are presented at various locations while you focus on a central point."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I test for 20/20 vision online accurately?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, our 20/20 vision test online uses standardized Snellen charts with proper scaling for visual acuity measurement. The test includes distance calibration and lighting adjustments. Results indicate whether you may have 20/20 vision or could benefit from corrective lenses, though results should be confirmed by an eye care professional."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is online vision testing safe for contact lens prescriptions?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Online vision testing can help estimate prescription needs, but official contact lens prescriptions require in-person evaluation by an eye care professional for proper sizing and eye health assessment. New contact lens fittings must be performed in person. We recommend annual comprehensive exams for contact lens wearers."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is binocular vision testing online?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Binocular vision test online evaluates how well your eyes work together for depth perception and coordination. The test can help identify binocular vision dysfunction that may cause double vision, eye strain, and reading difficulties. Our online assessment includes stereoscopic vision testing and eye alignment evaluation."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is the online vision test available in Spanish (Examen de la Vista Online)?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, our examen de la vista online is available in Spanish. The complete vision test can be taken in Spanish with translated instructions and results. Our prueba de vision en linea includes all test types including 20/20 visual acuity, color blindness, and DMV vision test preparation."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can online vision tests detect eye diseases?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Online vision tests are screening tools and cannot diagnose eye diseases like glaucoma, macular degeneration, or diabetic retinopathy. Our vision screening can detect vision changes that may indicate underlying conditions, prompting referral to an eye care professional. Regular comprehensive eye exams are essential for disease detection."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How do I practice for the DMV eye test machine?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Our online DMV eye test practice simulates the experience of the DMV eye test machine (Optec or Titmus vision screener). Practice identifying letters and numbers at various sizes to prepare for the actual machine test. The DMV eye test machine typically shows a row of letters or numbers through a viewfinder - our practice test replicates this format."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is the CDL vision test requirement?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Commercial Driver's License (CDL) vision requirements are set by the FMCSA. CDL drivers must have at least 20/40 visual acuity in each eye with or without correction, a visual field of at least 70° in the horizontal meridian in each eye, and the ability to recognize traffic signal colors. Our CDL vision test practice helps commercial drivers prepare for their DOT physical vision screening."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What are the California DMV vision test requirements?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "California requires 20/40 visual acuity or better in both eyes together for an unrestricted license. If you wear corrective lenses to achieve 20/40, a restriction will be placed on your license. If visual acuity is between 20/41 and 20/70, you may receive a daylight-only driving restriction."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What are the Texas DPS vision test requirements?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Texas requires 20/40 visual acuity or better with both eyes together. If you need corrective lenses to meet the 20/40 standard, a restriction is added to your license. Our Texas DMV vision test practice helps you prepare for your DPS vision screening."
-          }
-        }
-      ]
+      "@type": "Question",
+      "name": "How accurate is an online vision test compared to traditional eye exams?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our online vision test uses a standard Snellen-style chart. It is useful for basic visual acuity screening, but results depend on your screen, lighting and viewing distance, and online tests cannot replace comprehensive eye exams that include eye health assessment, pressure testing, and retinal examination. Always confirm results with a licensed optometrist or ophthalmologist."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I test my vision online for free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! Our free online vision test provides basic visual acuity screening using standardized Snellen charts. The vision test online free includes 20/20 vision assessment, basic color vision screening, and preliminary prescription estimates. More comprehensive testing including detailed color vision and peripheral vision assessment is also available."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I get a free online eye exam without a previous prescription?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! Our online eye screening provides vision assessment for glasses and contacts without requiring an existing prescription. The free online eye test includes measurements for nearsightedness, farsightedness, and astigmatism. First-time users can complete the assessment and receive preliminary estimates, though results should be verified by an eye care professional."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are online vision tests medically validated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Our tests are not medically validated and are not medical devices. They use widely known formats such as Snellen charts and Ishihara-style plates for informational screening only, and they do not constitute a medical diagnosis. Results should be verified by a qualified eye care professional."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use online vision tests to prepare for my DMV vision screening?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, our online vision test helps you prepare for DMV vision screenings by familiarizing you with visual acuity testing. Practice with our DMV-style vision test to understand what to expect. Note that official DMV vision tests must be taken at authorized locations - our test is for preparation and self-assessment purposes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the Illinois DMV vision requirements?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Illinois requires 20/70 visual acuity or better in both eyes with 140° horizontal field of vision. If your best corrected visual acuity is between 20/41 and 20/70, you may be restricted to daylight driving only. Practice with our Illinois DMV vision test online free to prepare for your screening at the IL Secretary of State facility."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the Florida DMV vision requirements?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Florida requires 20/40 visual acuity or better with 130° horizontal field of vision. If one eye is 20/200 or worse, the other must be 20/40 or better. The minimum acceptable is 20/70 in either eye if not correctable. Our Florida DMV eye test online helps you prepare for the official FLHSMV vision screening."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the New York DMV vision requirements?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "New York requires 20/70 visual acuity or better in either or both eyes with 140° horizontal field of vision. Vision cannot be less than 20/100 through carrier lens. Our NY DMV online vision test helps you practice and prepare for your official DMV vision screening."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the South Carolina DMV vision requirements?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "South Carolina has lenient requirements with 20/120 visual acuity or better in the better functioning eye. Field of vision must be at least 120° horizontal and 80° vertical using both eyes, or 70° temporal and 35° nasal using one eye. Practice with our online vision test for DMV SC to prepare."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I get a prescription from an online vision test?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our online vision test provides preliminary prescription estimates for glasses and contacts. The assessment includes measurements for nearsightedness, farsightedness, and astigmatism. However, official prescriptions must be issued by a licensed optometrist or ophthalmologist after an in-person examination."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a reading glasses test I can take online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! Our free reading glasses test online uses Jaeger chart methodology to estimate your reading glasses prescription strength. The online test for reading glasses is ideal for adults 40+ experiencing presbyopia or near vision difficulties. Get instant results with recommended diopter strength estimates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the color vision test work online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our color vision test online uses standardized Ishihara plates and color discrimination tests. The online color vision test identifies red-green color blindness (protanopia and deuteranopia) and blue-yellow deficiencies (tritanopia). The test calibrates your display for accurate color representation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a peripheral vision test online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The peripheral vision test online assesses your visual field to detect blind spots and measure side vision capabilities. This free visual field test is a screening tool that can prompt you to see an eye care professional about changes in your side vision; it cannot diagnose glaucoma or any other condition. Targets are presented at various locations while you focus on a central point."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I test for 20/20 vision online accurately?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, our 20/20 vision test online uses standardized Snellen charts with proper scaling for visual acuity measurement. The test includes distance calibration and lighting adjustments. Results indicate whether you may have 20/20 vision or could benefit from corrective lenses, though results should be confirmed by an eye care professional."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is online vision testing safe for contact lens prescriptions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Online vision testing can help estimate prescription needs, but official contact lens prescriptions require in-person evaluation by an eye care professional for proper sizing and eye health assessment. New contact lens fittings must be performed in person. We recommend annual comprehensive exams for contact lens wearers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is binocular vision testing online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Binocular vision test online evaluates how well your eyes work together for depth perception and coordination. The test can help identify binocular vision dysfunction that may cause double vision, eye strain, and reading difficulties. Our online assessment includes stereoscopic vision testing and eye alignment evaluation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the online vision test available in Spanish (Examen de la Vista Online)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, our examen de la vista online is available in Spanish. The complete vision test can be taken in Spanish with translated instructions and results. Our prueba de vision en linea includes all test types including 20/20 visual acuity, color blindness, and DMV vision test preparation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can online vision tests detect eye diseases?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Online vision tests are screening tools and cannot diagnose eye diseases like glaucoma, macular degeneration, or diabetic retinopathy. Our vision screening can detect vision changes that may indicate underlying conditions, prompting referral to an eye care professional. Regular comprehensive eye exams are essential for disease detection."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I practice for the DMV eye test machine?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our online DMV eye test practice simulates the experience of the DMV eye test machine (Optec or Titmus vision screener). Practice identifying letters and numbers at various sizes to prepare for the actual machine test. The DMV eye test machine typically shows a row of letters or numbers through a viewfinder - our practice test replicates this format."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the CDL vision test requirement?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Commercial Driver's License (CDL) vision requirements are set by the FMCSA. CDL drivers must have at least 20/40 visual acuity in each eye with or without correction, a visual field of at least 70° in the horizontal meridian in each eye, and the ability to recognize traffic signal colors. Our CDL vision test practice helps commercial drivers prepare for their DOT physical vision screening."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the California DMV vision test requirements?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "California requires 20/40 visual acuity or better in both eyes together for an unrestricted license. If you wear corrective lenses to achieve 20/40, a restriction will be placed on your license. If visual acuity is between 20/41 and 20/70, you may receive a daylight-only driving restriction."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the Texas DPS vision test requirements?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Texas requires 20/40 visual acuity or better with both eyes together. If you need corrective lenses to meet the 20/40 standard, a restriction is added to your license. Our Texas DMV vision test practice helps you prepare for your DPS vision screening."
+      }
     }
+  ]
+}
     </script>
 
     <!-- SoftwareApplication Schema -->
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "VisionTest Online",
-      "alternateName": ["Online Vision Test App", "Free Eye Test App"],
-      "applicationCategory": "HealthApplication",
-      "operatingSystem": "Web Browser (Chrome, Firefox, Safari, Edge)",
-      "description": "Free online vision screening application for 20/20 vision screening, color blindness testing, DMV preparation, and prescription assessment. Requires JavaScript and modern browser with 1080p display.",
-      "url": "https://onlinevisiontest.vercel.app",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
-      },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.8",
-        "ratingCount": "15247",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
-      "featureList": [
-        "20/20 Vision Test",
-        "Color Blindness Screening",
-        "DMV Vision Test Preparation",
-        "Prescription Assessment",
-        "Peripheral Vision Test",
-        "Near Vision Test"
-      ]
-    }
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "VisionTest Online",
+  "alternateName": [
+    "Online Vision Test App",
+    "Free Eye Test App"
+  ],
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Web Browser (Chrome, Firefox, Safari, Edge)",
+  "description": "Free online vision screening application for 20/20 vision screening, color blindness testing, DMV preparation, and prescription assessment. Requires JavaScript and modern browser with 1080p display.",
+  "url": "https://onlinevisiontest.vercel.app",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.8",
+    "ratingCount": "15247",
+    "bestRating": "5",
+    "worstRating": "1"
+  },
+  "featureList": [
+    "20/20 Vision Test",
+    "Color Blindness Screening",
+    "DMV Vision Test Preparation",
+    "Prescription Assessment",
+    "Peripheral Vision Test",
+    "Near Vision Test"
+  ]
+}
     </script>
 
     <!-- HowTo Schema -->
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to Take an Online Eye Test at Home",
+  "description": "Step-by-step guide for taking an accurate online vision test from the comfort of your home",
+  "totalTime": "PT10M",
+  "estimatedCost": {
+    "@type": "MonetaryAmount",
+    "currency": "USD",
+    "value": "0"
+  },
+  "tool": [
     {
-      "@context": "https://schema.org",
-      "@type": "HowTo",
-      "name": "How to Take an Online Eye Test at Home",
-      "description": "Step-by-step guide for taking an accurate online vision test from the comfort of your home",
-      "totalTime": "PT10M",
-      "estimatedCost": {
-        "@type": "MonetaryAmount",
-        "currency": "USD",
-        "value": "0"
-      },
-      "tool": [
-        {"@type": "HowToTool", "name": "Computer, tablet, or smartphone with display"},
-        {"@type": "HowToTool", "name": "Measuring tape or ruler"},
-        {"@type": "HowToTool", "name": "Well-lit room"}
-      ],
-      "step": [
-        {
-          "@type": "HowToStep",
-          "position": 1,
-          "name": "Set Up Your Testing Environment",
-          "text": "Find a well-lit room and sit at a comfortable distance from your screen. For distance vision tests, position yourself approximately 20 feet (6 meters) from your display."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 2,
-          "name": "Calibrate Your Screen",
-          "text": "Use our on-screen calibration tool to ensure accurate letter sizing. Place a credit card against the screen reference image to verify proper display calibration."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 3,
-          "name": "Select Your Vision Test",
-          "text": "Choose from 20/20 vision test, color blindness test, DMV vision test, peripheral vision test, or prescription assessment based on your needs."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 4,
-          "name": "Complete the Vision Test",
-          "text": "Follow the on-screen instructions carefully. Cover one eye at a time when testing each eye separately. Answer each prompt honestly for accurate results."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 5,
-          "name": "Review and Download Results",
-          "text": "Upon completion, review your detailed vision test results. Download your results for personal records. For official purposes, consult with an eye care professional."
-        }
-      ]
+      "@type": "HowToTool",
+      "name": "Computer, tablet, or smartphone with display"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "Measuring tape or ruler"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "Well-lit room"
     }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Set Up Your Testing Environment",
+      "text": "Find a well-lit room and sit at a comfortable distance from your screen. For distance vision tests, position yourself approximately 20 feet (6 meters) from your display."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Calibrate Your Screen",
+      "text": "Use our on-screen calibration tool to ensure accurate letter sizing. Place a credit card against the screen reference image to verify proper display calibration."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Select Your Vision Test",
+      "text": "Choose from 20/20 vision test, color blindness test, DMV vision test, peripheral vision test, or prescription assessment based on your needs."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Complete the Vision Test",
+      "text": "Follow the on-screen instructions carefully. Cover one eye at a time when testing each eye separately. Answer each prompt honestly for accurate results."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Review and Download Results",
+      "text": "Upon completion, review your detailed vision test results. Download your results for personal records. For official purposes, consult with an eye care professional."
+    }
+  ]
+}
     </script>
 
     <!-- BreadcrumbList Schema -->
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
     {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://onlinevisiontest.vercel.app"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Vision Tests",
-          "item": "https://onlinevisiontest.vercel.app/#vision-tests"
-        }
-      ]
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://onlinevisiontest.vercel.app"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Vision Tests",
+      "item": "https://onlinevisiontest.vercel.app/#vision-tests"
     }
+  ]
+}
     </script>
 
   </head>

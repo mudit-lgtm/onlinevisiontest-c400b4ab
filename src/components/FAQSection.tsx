@@ -54,7 +54,7 @@ const FAQSection = () => {
       questions: [
         { q: "Is there a reading glasses test I can take online?", a: "Yes! Our free reading glasses test uses Jaeger chart methodology to estimate your reading glasses prescription strength. Ideal for adults 40+ experiencing presbyopia." },
         { q: "How does the color vision test work online?", a: "Our color vision test uses standardized Ishihara plates and identifies red-green color blindness (protanopia and deuteranopia) and blue-yellow deficiencies (tritanopia)." },
-        { q: "What is a peripheral vision test online?", a: "The peripheral vision test assesses your visual field to detect blind spots and measure side vision capabilities, useful for screening conditions like glaucoma." },
+        { q: "What is a peripheral vision test online?", a: "The peripheral vision test assesses your visual field to detect blind spots and measure side vision capabilities, a prompt to see an eye care professional if you notice changes in your side vision. It cannot diagnose glaucoma or any other condition." },
         { q: "Can I test for 20/20 vision online accurately?", a: "Yes, our 20/20 vision test uses standardized Snellen charts with proper scaling. Results indicate whether you may have 20/20 vision or could benefit from corrective lenses." },
         { q: "What is binocular vision testing online?", a: "Binocular vision testing evaluates how well your eyes work together for depth perception and coordination, helping identify binocular vision dysfunction." },
         { q: "Is the online vision test available in Spanish?", a: "Yes, our examen de la vista online is available in Spanish with translated instructions and results for all test types." }

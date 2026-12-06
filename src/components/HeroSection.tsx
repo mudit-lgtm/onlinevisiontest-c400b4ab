@@ -21,7 +21,7 @@ const heroSlides = [
   },
   {
     gradient: "from-test-peripheral via-test-peripheral/80 to-trust-green/60",
-    tagline: "Screen for Glaucoma",
+    tagline: "Check Your Side Vision",
     subtitle: "Detect blind spots with peripheral vision testing",
     cta: "Start Screening",
     href: "/peripheral-vision-test",
@@ -101,9 +101,6 @@ const HeroSection = () => {
                 Free vision screening with instant results.
                 Free eye test online for glasses prescription assessment and 20/20 visual acuity screening.
               </p>
-              <span className="sr-only">
-                Illinois DMV vision test online free, FL, NY & SC DMV eye test practice.
-              </span>
             </div>
 
             {/* Trust Indicators */}
@@ -147,7 +144,7 @@ const HeroSection = () => {
             {/* Quick Stats */}
             <div className="grid grid-cols-3 gap-4 sm:gap-6">
               {[
-                { val: "2M+", label: "Tests Done" },
+                { val: "0", label: "Signup Needed" },
                 { val: "100%", label: "Free" },
                 { val: "5 Min", label: "Quick Results" },
               ].map((s, i) => (

@@ -136,21 +136,20 @@ const ComparisonSection = () => {
         {/* Stats */}
         <div className="bg-gradient-to-r from-primary/5 via-test-peripheral/5 to-test-dmv/5 rounded-2xl p-6 sm:p-8">
           <h3 className="text-xl font-bold text-medical-dark mb-6 text-center">
-            State DMV Vision Test Acceptance
+            DMV Vision Test Practice
           </h3>
           <div className="grid grid-cols-3 gap-4 sm:gap-6 text-center">
             <div>
-              <div className="text-2xl sm:text-3xl font-bold text-trust-green">40+</div>
-              <p className="text-xs sm:text-sm font-semibold text-medical-dark">States Accept</p>
-              <span className="sr-only">Including NY, CA, FL, TX, IL, SC for DMV vision test online requirements</span>
+              <div className="text-2xl sm:text-3xl font-bold text-trust-green">8</div>
+              <p className="text-xs sm:text-sm font-semibold text-medical-dark">State Practice Pages</p>
             </div>
             <div>
-              <div className="text-2xl sm:text-3xl font-bold text-primary">2M+</div>
-              <p className="text-xs sm:text-sm font-semibold text-medical-dark">Tests Completed</p>
+              <div className="text-2xl sm:text-3xl font-bold text-primary">Free</div>
+              <p className="text-xs sm:text-sm font-semibold text-medical-dark">No Signup</p>
             </div>
             <div>
-              <div className="text-2xl sm:text-3xl font-bold text-test-dmv">99.2%</div>
-              <p className="text-xs sm:text-sm font-semibold text-medical-dark">Acceptance Rate</p>
+              <div className="text-2xl sm:text-3xl font-bold text-test-dmv">In person</div>
+              <p className="text-xs sm:text-sm font-semibold text-medical-dark">Official DMV Test</p>
             </div>
           </div>
         </div>

@@ -28,7 +28,7 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <SEO
         title="Free Online Vision Test & DMV Eye Test Practice — VisionTest Online"
-        description="Free online vision test and DMV eye test practice. Snellen 20/20 chart, Ishihara color blindness test, peripheral vision (glaucoma), prescription estimate. No signup."
+        description="Free online vision test and DMV eye test practice. Snellen 20/20 chart, Ishihara color blindness test, peripheral vision, prescription estimate. No signup."
         path="/"
       />
       <Header />
