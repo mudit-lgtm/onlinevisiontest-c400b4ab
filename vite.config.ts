@@ -15,4 +15,20 @@ export default defineConfig(({ mode }) => ({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        // Split vendor code into its own cacheable chunk, separate from
+        // app code that changes more often (so a content edit doesn't
+        // invalidate the browser's cached copy of React/Radix/etc).
+        manualChunks(id) {
+          if (id.includes("node_modules")) {
+            if (id.includes("react-router")) return "vendor-router";
+            if (id.includes("@radix-ui")) return "vendor-radix";
+            return "vendor";
+          }
+        },
+      },
+    },
+  },
 }));

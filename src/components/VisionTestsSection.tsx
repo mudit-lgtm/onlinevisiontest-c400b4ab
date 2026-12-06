@@ -2,8 +2,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Eye, Palette, Target, Car, Glasses, Monitor, Users, Clock, MapPin, CheckCircle, ExternalLink } from "lucide-react";
-import { useState, useEffect } from "react";
-import VisionTestModal from "./VisionTestModal";
+import { useState, useEffect, lazy, Suspense } from "react";
+const VisionTestModal = lazy(() => import("./VisionTestModal"));
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const VisionTestsSection = () => {
@@ -469,11 +469,11 @@ const VisionTestsSection = () => {
 
         {/* Test Modal */}
         {selectedTest && (
-          <VisionTestModal
+          <Suspense fallback={null}><VisionTestModal
             isOpen={isModalOpen}
             onClose={handleCloseModal}
             testType={selectedTest}
-          />
+          /></Suspense>
         )}
       </div>
     </section>
