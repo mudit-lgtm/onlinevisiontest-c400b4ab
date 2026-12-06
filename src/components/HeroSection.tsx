@@ -1,8 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Eye, Shield, Clock, Award, CheckCircle, ArrowRight } from "lucide-react";
-import { useState, useEffect, useCallback } from "react";
-import VisionTestModal from "./VisionTestModal";
+import { useState, useEffect, useCallback, lazy, Suspense } from "react";
+const VisionTestModal = lazy(() => import("./VisionTestModal"));
 
 const heroSlides = [
   {
@@ -213,11 +213,11 @@ const HeroSection = () => {
 
         {/* Test Modal */}
         {selectedTest && (
-          <VisionTestModal
+          <Suspense fallback={null}><VisionTestModal
             isOpen={isModalOpen}
             onClose={handleCloseModal}
             testType={selectedTest}
-          />
+          /></Suspense>
         )}
       </div>
     </section>

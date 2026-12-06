@@ -2,11 +2,11 @@ import { useLocation, Link, Navigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowLeft, Car, CheckCircle, ExternalLink, MapPin } from "lucide-react";
-import { useState } from "react";
+import { useState, lazy, Suspense } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
-import VisionTestModal from "@/components/VisionTestModal";
+const VisionTestModal = lazy(() => import("@/components/VisionTestModal"));
 import RelatedTests from "@/components/RelatedTests";
 import { dmvStates } from "@/data/dmvStates";
 
@@ -229,7 +229,7 @@ const DmvStatePage = () => {
         />
 
         {isOpen && (
-          <VisionTestModal isOpen={isOpen} onClose={() => setIsOpen(false)} testType="DMV Vision Test Online" />
+          <Suspense fallback={null}><VisionTestModal isOpen={isOpen} onClose={() => setIsOpen(false)} testType="DMV Vision Test Online" /></Suspense>
         )}
       </main>
       <Footer />
