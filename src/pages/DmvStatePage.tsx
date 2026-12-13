@@ -18,6 +18,12 @@ const DmvStatePage = () => {
   const state = dmvStates.find((s) => s.slug === slug);
   if (!state) return <Navigate to="/" replace />;
 
+  // Cross-link to two other state pages (rotating through the list so every
+  // state both links out to, and receives links from, other states).
+  const stateIndex = dmvStates.findIndex((s) => s.slug === state.slug);
+  const otherState1 = dmvStates[(stateIndex + 1) % dmvStates.length];
+  const otherState2 = dmvStates[(stateIndex + 2) % dmvStates.length];
+
   const url = `https://onlinevisiontest.vercel.app/${state.slug}`;
   const jsonLd = [
     {
@@ -221,9 +227,9 @@ const DmvStatePage = () => {
 
         <RelatedTests
           related={[
-            { slug: "dmv-vision-test", title: "General DMV Vision Test", blurb: "Universal DMV practice test with state requirements overview." },
-            { slug: "2020-vision-test", title: "20/20 Vision Test", blurb: "Distance acuity Snellen chart screening." },
-            { slug: "peripheral-vision-test", title: "Peripheral Vision Test", blurb: "Visual field screening." },
+            { slug: otherState1.slug, title: `${otherState1.state} DMV Vision Test`, blurb: `${otherState1.state} requires ${otherState1.acuityRequirement}.` },
+            { slug: otherState2.slug, title: `${otherState2.state} DMV Vision Test`, blurb: `${otherState2.state} requires ${otherState2.acuityRequirement}.` },
+            { slug: "peripheral-vision-test", title: "Peripheral Vision Test", blurb: "Many states also set a minimum field of vision — check yours." },
           ]}
           nextStep={{ slug: "2020-vision-test", title: "Confirm your distance vision", blurb: `Pair your ${state.abbr} DMV practice with a Snellen acuity check.` }}
         />
