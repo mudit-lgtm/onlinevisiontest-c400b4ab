@@ -377,20 +377,20 @@ const VisionTestsSection = () => {
           </p>
           
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <a href="/2020-vision-test" className="text-center p-5 bg-background rounded-xl border border-border hover:border-test-acuity/40 hover:shadow-card transition-all group">
+            <a href="/binocular-vision-test" className="text-center p-5 bg-background rounded-xl border border-border hover:border-test-acuity/40 hover:shadow-card transition-all group">
               <div className="w-12 h-12 mx-auto mb-3 rounded-xl bg-test-acuity/10 flex items-center justify-center">
                 <Users className="w-6 h-6 text-test-acuity" />
               </div>
               <h4 className="font-semibold text-sm text-medical-dark">Binocular Vision</h4>
               <p className="text-xs text-muted-foreground mt-1">Eye coordination & depth</p>
             </a>
-            
+
             <a href="/2020-vision-test" className="text-center p-5 bg-background rounded-xl border border-border hover:border-test-peripheral/40 hover:shadow-card transition-all group">
               <div className="w-12 h-12 mx-auto mb-3 rounded-xl bg-test-peripheral/10 flex items-center justify-center">
                 <Target className="w-6 h-6 text-test-peripheral" />
               </div>
-              <h4 className="font-semibold text-sm text-medical-dark">Contrast Sensitivity</h4>
-              <p className="text-xs text-muted-foreground mt-1">Low contrast vision test</p>
+              <h4 className="font-semibold text-sm text-medical-dark">Visual Acuity Screening</h4>
+              <p className="text-xs text-muted-foreground mt-1">Full Snellen distance test</p>
             </a>
             
             <a href="/prescription-vision-test" className="text-center p-5 bg-background rounded-xl border border-border hover:border-test-prescription/40 hover:shadow-card transition-all group">
