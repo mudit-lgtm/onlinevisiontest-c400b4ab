@@ -9,6 +9,7 @@ import SEO from "@/components/SEO";
 const VisionTestModal = lazy(() => import("@/components/VisionTestModal"));
 import RelatedTests from "@/components/RelatedTests";
 import { testPages } from "@/data/testPages";
+import { dmvStates } from "@/data/dmvStates";
 
 const accentMap: Record<string, { bg: string; bgLight: string; text: string; gradient: string }> = {
   "test-dmv": { bg: "bg-test-dmv", bgLight: "bg-test-dmv/10", text: "text-test-dmv", gradient: "from-test-dmv to-test-dmv/70" },
@@ -241,6 +242,27 @@ const TestPage = () => {
             </Card>
           </aside>
         </section>
+
+        {page.slug === "dmv-vision-test" && (
+          <section className="container mx-auto px-4 pb-12" aria-labelledby="state-rules">
+            <h2 id="state-rules" className="text-2xl font-bold text-medical-dark mb-2">DMV vision rules by state</h2>
+            <p className="text-sm text-muted-foreground mb-6">
+              Each state sets its own standard. Pick yours for what your result means there, the forms involved and official sources.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {dmvStates.map((s) => (
+                <Link key={s.slug} to={`/${s.slug}`} className="block group">
+                  <Card className="h-full border border-border group-hover:border-test-dmv/50 transition-colors">
+                    <CardContent className="p-4 space-y-1">
+                      <h3 className="font-semibold text-medical-dark">{s.state} DMV vision test</h3>
+                      <p className="text-xs text-muted-foreground">{s.acuityRequirement}</p>
+                    </CardContent>
+                  </Card>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
 
         <RelatedTests related={page.related} nextStep={page.nextStep} />
 

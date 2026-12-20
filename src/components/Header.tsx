@@ -23,8 +23,9 @@ const Header = () => {
     { name: "Color Vision Test", hash: "/color-vision-test" },
     { name: "Peripheral Vision Test", hash: "/peripheral-vision-test" },
     { name: "DMV Vision Test", hash: "/dmv-vision-test" },
-    { name: "Prescription Test", hash: "/prescription-vision-test" },
+    { name: "Focus & Astigmatism Test", hash: "/prescription-vision-test" },
     { name: "Near Vision Test", hash: "/near-vision-test" },
+    { name: "Binocular Vision Test", hash: "/binocular-vision-test" },
   ];
 
   const dmvTestLinks = [
@@ -121,7 +122,7 @@ const Header = () => {
           <div className="lg:hidden">
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon">
+                <Button variant="ghost" size="icon" aria-label="Open menu">
                   <Menu className="w-6 h-6" />
                 </Button>
               </SheetTrigger>

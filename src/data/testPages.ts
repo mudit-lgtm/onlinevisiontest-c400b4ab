@@ -109,7 +109,7 @@ export const testPages: TestPageConfig[] = [
       { q: "How often do I need to retake the DMV vision test?", a: "Vision is rechecked at every license renewal in most states — typically every 4 to 8 years. Some states require more frequent testing for drivers over 65 or 70." },
       { q: "Does the DMV eye test check color blindness?", a: "Not in most states. The standard DMV vision test only measures acuity (sharpness) and sometimes peripheral vision. Commercial CDL applicants are tested for the ability to distinguish red, green, and yellow traffic-signal colors." },
       { q: "How is the CDL vision test different?", a: "Commercial Driver's License (CDL) applicants must have 20/40 vision in each eye separately (not just both together), at least 70° of peripheral vision in each eye, and the ability to recognize red, green, and yellow traffic signal colors." },
-      { q: "Is the DMV vision test the same in every state?", a: "No — minimum acuity, peripheral vision requirement, and restriction options vary. Pick your state from the cards below or use the DMV practice tests we've built for IL, FL, CA, TX, NY, NC, SC and MN." },
+      { q: "Is the DMV vision test the same in every state?", a: "No — minimum acuity, peripheral vision requirement, and restriction options vary. Pick your state from the list below this page's FAQs: we cover Illinois, Florida, California, Texas, New York, North Carolina, South Carolina and Minnesota." },
       { q: "Can I prepare for the DMV vision test?", a: "Yes. Practicing with our Snellen chart helps you know what to expect, identifies whether you need new glasses, and removes test anxiety. If you wear contacts only occasionally, wear them on test day for your best result." },
       { q: "Can I take a DMV eye test online for free?", a: "You can practice a DMV-style eye test online for free on this page. It is a self-screening tool only. The official DMV vision test must be done in person at the DMV or by a licensed eye care professional." },
       { q: "How can I practice the DMV eye test at home?", a: "Sit at the recommended distance from your screen in good lighting, wear the glasses or contacts you normally drive with, cover one eye and read down the chart, then repeat with the other eye and with both eyes together. If you struggle with the 20/40 line, book an eye exam before your DMV visit." },
@@ -331,7 +331,7 @@ export const testPages: TestPageConfig[] = [
     related: [
       { slug: "dmv-vision-test", title: "DMV Vision Test", blurb: "Peripheral vision matters for CDL drivers." },
       { slug: "2020-vision-test", title: "20/20 Vision Test", blurb: "Test your central distance vision." },
-      { slug: "prescription-vision-test", title: "Prescription Test", blurb: "Red-green and astigmatism check." },
+      { slug: "prescription-vision-test", title: "Focus & Astigmatism Test", blurb: "Red-green and astigmatism check." },
     ],
     nextStep: { slug: "2020-vision-test", title: "Test your distance vision next", blurb: "A complete screening covers both central and peripheral vision." },
   },
@@ -466,8 +466,8 @@ export const testPages: TestPageConfig[] = [
     ],
     related: [
       { slug: "2020-vision-test", title: "20/20 Vision Test", blurb: "Check distance vision with Snellen." },
-      { slug: "prescription-vision-test", title: "Prescription Test", blurb: "Red-green and astigmatism check." },
-      { slug: "color-vision-test", title: "Color Vision Test", blurb: "Screen for color blindness." },
+      { slug: "prescription-vision-test", title: "Focus & Astigmatism Test", blurb: "Red-green and astigmatism check." },
+      { slug: "binocular-vision-test", title: "Binocular Vision Test", blurb: "Tired eyes or moving words when reading? Check eye teaming." },
     ],
     nextStep: { slug: "prescription-vision-test", title: "Check your focus", blurb: "See whether blur at a distance may be a focusing problem." },
   },
@@ -535,7 +535,7 @@ export const testPages: TestPageConfig[] = [
     related: [
       { slug: "2020-vision-test", title: "20/20 Vision Test", blurb: "Check distance acuity per eye." },
       { slug: "near-vision-test", title: "Near Vision Test", blurb: "Test reading-distance vision." },
-      { slug: "prescription-vision-test", title: "Prescription Test", blurb: "Red-green and astigmatism check." },
+      { slug: "prescription-vision-test", title: "Focus & Astigmatism Test", blurb: "Red-green and astigmatism check." },
     ],
     nextStep: { slug: "near-vision-test", title: "Test your reading vision", blurb: "Many binocular issues show up first as reading discomfort." },
   },
