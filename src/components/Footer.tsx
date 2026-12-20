@@ -92,10 +92,10 @@ const Footer = () => {
               ))}
             </ul>
             <h4 className="text-[10px] font-semibold mt-3 mb-1.5 text-blue-200/50 uppercase tracking-wider">Official DMV</h4>
-            <ul className="space-y-1">
+            <ul>
               {officialDmvLinks.map((link, idx) => (
                 <li key={idx}>
-                  <a href={link.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-[10px] text-blue-200/50 hover:text-primary-glow transition-colors">
+                  <a href={link.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 py-1 text-[10px] text-blue-200/50 hover:text-primary-glow transition-colors">
                     <ExternalLink className="w-2.5 h-2.5" />{link.name}
                   </a>
                 </li>

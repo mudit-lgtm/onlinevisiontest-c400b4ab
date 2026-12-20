@@ -156,16 +156,20 @@ const HeroSection = () => {
             </div>
 
             {/* Dot indicators */}
-            <div className="flex gap-2 justify-center sm:justify-start">
+            <div className="flex gap-1 justify-center sm:justify-start -ml-1.5">
               {heroSlides.map((_, idx) => (
                 <button
                   key={idx}
                   onClick={() => setCurrentSlide(idx)}
-                  className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                    idx === currentSlide ? "bg-white scale-125" : "bg-white/40 hover:bg-white/60"
-                  }`}
+                  className="p-1.5"
                   aria-label={`Go to slide ${idx + 1}`}
-                />
+                >
+                  <span
+                    className={`block w-3 h-3 rounded-full transition-all duration-300 ${
+                      idx === currentSlide ? "bg-white scale-125" : "bg-white/40 hover:bg-white/60"
+                    }`}
+                  />
+                </button>
               ))}
             </div>
           </div>
