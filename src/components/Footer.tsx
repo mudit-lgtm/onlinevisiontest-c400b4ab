@@ -120,8 +120,6 @@ const Footer = () => {
             <h3 className="text-sm font-semibold mb-3 text-test-peripheral">Contact</h3>
             <div className="space-y-2">
               {[
-                { icon: Phone, text: "1-800-VISION" },
-                { icon: Mail, text: "support@visiontest.com" },
                 { icon: MapPin, text: "Available Nationwide" },
                 { icon: Clock, text: "24/7 Online Testing" },
               ].map((item, idx) => (

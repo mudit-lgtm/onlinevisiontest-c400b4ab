@@ -3,64 +3,65 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { HelpCircle, Eye, Shield } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { dmvStates } from "@/data/dmvStates";
+
+// Single source for the homepage FAQ: rendered below and used for the
+// homepage FAQPage structured data, so the two always match.
+export const homeFaqCategories = [
+  {
+    category: "General Online Vision Testing",
+    badge: "Most Asked",
+    color: "test-acuity",
+    questions: [
+      { q: "How accurate is an online vision test compared to an eye exam?", a: "Our tests first ask you to size your screen against a bank card, so letters and targets are drawn at their true physical size. That makes them useful for screening, but results still depend on your distance, lighting and screen. No online test checks eye health — an eye exam includes things like eye pressure and a look at the retina." },
+      { q: "Can I test my vision online for free?", a: "Yes. Every test here is free with no signup: distance vision (20/20), DMV practice, near vision for reading, color vision, a visual field screening, a red-green and astigmatism focus check, and a binocular vision check." },
+      { q: "Can I get a glasses prescription from an online test?", a: "No. A prescription has to be measured in an eye exam by an optometrist or ophthalmologist. Our focus check shows signs of nearsightedness, farsightedness or astigmatism so you know whether an exam is worth booking." },
+      { q: "Are online vision tests medically validated?", a: "No. Our tests are not medically validated and are not medical devices. They use widely known formats such as Snellen-style letters and Ishihara-style plates for informational screening only, and they do not give a diagnosis." },
+      { q: "What do I need for an online vision test?", a: "A card the size of a bank card to size your screen, and for distance tests a tape measure and 1.5–3 m (5–10 ft) of space. A laptop or desktop works best for distance and visual field tests; a phone is ideal for the near vision test." },
+      { q: "How long does an online vision test take?", a: "Most tests take 2–3 minutes. Sizing your screen takes a few seconds and is remembered on the same device." },
+    ],
+  },
+  {
+    category: "DMV and Legal Requirements",
+    badge: "DMV Related",
+    color: "test-dmv",
+    questions: [
+      { q: "Can I use this test to prepare for my DMV vision screening?", a: "Yes, as practice. Our DMV practice test shows whether you can read the 20/40 line at your chosen distance. The official screening is done at the DMV or by a licensed eye care professional." },
+      ...dmvStates.map((s) => ({
+        q: `What are the ${s.state} DMV vision requirements?`,
+        a: `${s.passingNote} Field of vision: ${s.fieldRequirement}. Full details and official sources are on our ${s.state} page.`,
+      })),
+      { q: "Does any DMV accept an online vision test?", a: "Not ours, and not as a self-test. Some states let eye care professionals send results electronically — for example New York's DMV Online Vision Registry and South Carolina's eye care professional portal — but the test is done by the professional, not online by you." },
+      { q: "How do I practice for the DMV eye test machine?", a: "Many DMV offices use a vision-screening device or a wall chart. You can't recreate the device at home, but practicing letter recognition at the right size shows whether you're likely to read the 20/40 line — and whether you need an eye exam first." },
+      { q: "What is the CDL vision test requirement?", a: "Under federal rules, commercial drivers need at least 20/40 in each eye and both eyes together (with or without correction), at least 70° of horizontal field in each eye, and the ability to recognize red, green and amber traffic signal colors." },
+    ],
+  },
+  {
+    category: "Eye Health and Exams",
+    badge: "Medical",
+    color: "test-prescription",
+    questions: [
+      { q: "Can online vision tests detect eye diseases?", a: "No. They are screening tools and cannot diagnose diseases like glaucoma, macular degeneration or diabetic retinopathy. Regular comprehensive eye exams remain essential." },
+      { q: "Can I get a contact lens prescription online?", a: "No. Contact lenses need an in-person fitting for size, fit and eye health, as well as power." },
+      { q: "Are online vision tests suitable for children?", a: "Older children can try them with an adult helping, but they don't replace a children's eye exam." },
+    ],
+  },
+  {
+    category: "Specific Test Types",
+    badge: "Test Types",
+    color: "test-color",
+    questions: [
+      { q: "Is there a reading glasses test I can take online?", a: "Yes. Our near vision test works on your phone: size the screen, hold it 40 cm (16 in) away and read letters down to the smallest you can. It shows whether near vision is reduced — an eye exam gives the right reading-glasses strength." },
+      { q: "How does the color vision test work online?", a: "It uses Ishihara-style dot plates generated fresh each time, so answers can't be memorized. It screens for red–green color deficiency, the most common type; it does not test blue–yellow deficiency." },
+      { q: "What is a peripheral vision test online?", a: "One eye at a time, you keep your eye on a centre dot and respond to brief flashes around it. The result shows any missed areas and how many degrees your screen could cover. It cannot diagnose glaucoma or any other condition." },
+      { q: "Can I test for 20/20 vision online accurately?", a: "Reasonably, for screening — if you size your screen carefully and stand at the distance you chose. Each eye is tested separately with random letters, down to 20/15." },
+      { q: "What is binocular vision testing online?", a: "Guided checks of how your eyes work together: which eye is dominant, the pen convergence test, and questions about double vision and reading comfort." },
+    ],
+  },
+];
 
 const FAQSection = () => {
-  const faqCategories = [
-    {
-      category: "General Online Vision Testing",
-      badge: "Most Asked",
-      color: "test-acuity",
-      questions: [
-        { q: "How accurate is an online vision test compared to traditional eye exams?", a: "Our online vision test uses a standard Snellen-style chart. It is useful for basic visual acuity screening, but results depend on your screen, lighting and viewing distance, and online tests cannot replace comprehensive eye exams that include eye health assessment, pressure testing, and retinal examination. Always confirm results with a licensed optometrist or ophthalmologist." },
-        { q: "Can I test my vision online for free?", a: "Yes! Our free online vision test provides basic visual acuity screening using standardized Snellen charts. The vision test online free includes 20/20 vision assessment, basic color vision screening, and preliminary prescription estimates. Results are for screening purposes and should be verified by an eye care professional." },
-        { q: "Can I get a free online eye exam without a previous prescription?", a: "Yes! Our online eye screening provides vision assessment for glasses and contacts without requiring an existing prescription. The free online eye test includes measurements for nearsightedness, farsightedness, and astigmatism. First-time users can complete the assessment and receive preliminary estimates, though official prescriptions must be issued by a licensed eye care professional." },
-        { q: "Are online vision tests medically validated?", a: "No. Our tests are not medically validated and are not medical devices. They use widely known formats such as Snellen charts and Ishihara-style plates for informational screening only, and they do not constitute a medical diagnosis." },
-        { q: "What equipment do I need for an online vision test?", a: "You need a computer, tablet, or smartphone with a high-resolution display, stable internet connection, and the ability to measure distance accurately. For best results, use a device with at least 1080p resolution. The test works on iPhone, Android, and desktop browsers." },
-        { q: "How long does an online vision test take?", a: "The complete online vision test takes 5-15 minutes depending on the assessment type. A basic 20/20 vision test takes about 5 minutes, while comprehensive testing including color vision and peripheral vision takes up to 15 minutes." }
-      ]
-    },
-    {
-      category: "DMV and Legal Requirements",
-      badge: "DMV Related",
-      color: "test-dmv",
-      questions: [
-        { q: "Can I use this test to prepare for my DMV vision screening?", a: "Yes, our online vision test helps you prepare for DMV vision screenings by familiarizing you with visual acuity testing and understanding state requirements. Note: Official DMV vision tests must be taken at authorized DMV locations - our test is for preparation and self-assessment purposes only." },
-        { q: "What are the Illinois DMV vision requirements?", a: "Illinois requires 20/70 visual acuity or better in both eyes with 140° horizontal field of vision. If your best corrected visual acuity is between 20/41 and 20/70, you may be restricted to daylight driving only. Practice with our Illinois DMV vision test online free to prepare." },
-        { q: "What are the Florida DMV vision requirements?", a: "Florida requires 20/40 visual acuity or better with 130° horizontal field of vision. If one eye is 20/200 or worse, the other must be 20/40 or better. Visit flhsmv.gov for complete official requirements." },
-        { q: "What are the New York DMV vision requirements?", a: "New York requires 20/70 visual acuity or better in either or both eyes with 140° horizontal field of vision. Vision cannot be less than 20/100 through carrier lens." },
-        { q: "What are the South Carolina DMV vision requirements?", a: "South Carolina has lenient requirements with 20/120 visual acuity or better in the better functioning eye. Field of vision must be at least 120° horizontal and 80° vertical." },
-        { q: "Which states allow online vision tests for DMV?", a: "DMV vision tests must generally be taken at authorized DMV locations. Our online test helps you practice and prepare for your official screening. Visit your state's official DMV website for current policies." },
-        { q: "How do I practice for the DMV eye test machine?", a: "Our online DMV eye test practice simulates the experience of the DMV eye test machine (Optec or Titmus vision screener). Practice identifying letters and numbers at various sizes." },
-        { q: "What is the CDL vision test requirement?", a: "CDL drivers must have at least 20/40 visual acuity in each eye, a visual field of at least 70° horizontal in each eye, and the ability to recognize traffic signal colors." },
-        { q: "What are the California DMV vision test requirements?", a: "California requires 20/40 visual acuity or better in both eyes together. If you wear corrective lenses to achieve 20/40, a restriction is placed on your license." },
-        { q: "What are the Texas DPS vision test requirements?", a: "Texas requires 20/40 visual acuity or better with both eyes together. If you need corrective lenses, a restriction is added to your license." }
-      ]
-    },
-    {
-      category: "Prescription and Medical",
-      badge: "Medical",
-      color: "test-prescription",
-      questions: [
-        { q: "Can I get an official prescription from an online vision test?", a: "Our test provides preliminary prescription estimates. However, official prescriptions must be issued by a licensed optometrist or ophthalmologist after an in-person examination." },
-        { q: "Is online vision testing safe for contact lens prescriptions?", a: "Online testing can help estimate prescription needs, but official contact lens prescriptions require in-person evaluation for proper sizing and fit assessment." },
-        { q: "Can online vision tests detect eye diseases?", a: "Online tests are screening tools and cannot diagnose diseases like glaucoma, macular degeneration, or diabetic retinopathy. Regular comprehensive eye exams remain essential." },
-        { q: "Are online vision tests suitable for children?", a: "Online tests can be used for children over age 6 with adult supervision, but are not a replacement for pediatric eye exams." }
-      ]
-    },
-    {
-      category: "Specific Test Types",
-      badge: "Test Types",
-      color: "test-color",
-      questions: [
-        { q: "Is there a reading glasses test I can take online?", a: "Yes! Our free reading glasses test uses Jaeger chart methodology to estimate your reading glasses prescription strength. Ideal for adults 40+ experiencing presbyopia." },
-        { q: "How does the color vision test work online?", a: "Our color vision test uses standardized Ishihara plates and identifies red-green color blindness (protanopia and deuteranopia) and blue-yellow deficiencies (tritanopia)." },
-        { q: "What is a peripheral vision test online?", a: "The peripheral vision test assesses your visual field to detect blind spots and measure side vision capabilities, a prompt to see an eye care professional if you notice changes in your side vision. It cannot diagnose glaucoma or any other condition." },
-        { q: "Can I test for 20/20 vision online accurately?", a: "Yes, our 20/20 vision test uses standardized Snellen charts with proper scaling. Results indicate whether you may have 20/20 vision or could benefit from corrective lenses." },
-        { q: "What is binocular vision testing online?", a: "Binocular vision testing evaluates how well your eyes work together for depth perception and coordination, helping identify binocular vision dysfunction." },
-        { q: "Is the online vision test available in Spanish?", a: "Yes, our examen de la vista online is available in Spanish with translated instructions and results for all test types." }
-      ]
-    }
-  ];
+  const faqCategories = homeFaqCategories;
 
   const colorMap: Record<string, { badge: string; border: string }> = {
     "test-acuity": { badge: "bg-test-acuity", border: "border-l-test-acuity" },
@@ -82,7 +83,7 @@ const FAQSection = () => {
             Frequently Asked Questions
           </h2>
           <p className="text-muted-foreground">
-            Everything you need to know about online vision testing, DMV preparation, and prescriptions.
+            What our tests can and can't do, DMV vision rules, and when to see an eye doctor.
           </p>
         </div>
 
@@ -125,13 +126,11 @@ const FAQSection = () => {
             <div className="w-12 h-12 mx-auto rounded-xl bg-test-acuity/10 flex items-center justify-center mb-3">
               <Eye className="w-6 h-6 text-test-acuity" />
             </div>
-            <h3 className="text-lg font-bold text-medical-dark mb-2">Still Have Questions?</h3>
-            <p className="text-sm text-muted-foreground mb-4">Our team is available to help you understand your results.</p>
-            <div className="space-y-1 text-xs sm:text-sm">
-              <p><strong>Phone:</strong> 1-800-VISION</p>
-              <p><strong>Email:</strong> support@visiontest.com</p>
-              <p><strong>Hours:</strong> 24/7 Online Support</p>
-            </div>
+            <h3 className="text-lg font-bold text-medical-dark mb-2">Questions About Your Results?</h3>
+            <p className="text-sm text-muted-foreground">
+              An optometrist or ophthalmologist can explain any result and examine your eyes properly. If a test
+              flagged something, or your vision has changed, book an eye exam.
+            </p>
           </Card>
 
           <Card className="p-6 border-0 shadow-card text-center bg-gradient-to-br from-trust-green/5 to-test-peripheral/5">

@@ -1,7 +1,7 @@
 // Long-form content config for individual vision test pages.
 // Each page renders ~1,500–2,000 words built from these fields plus FAQs and
 // outbound authority links — designed to give every URL unique, indexable,
-// keyword-rich content for SEO without inflating the visible UI excessively.
+// content describing what each test actually does. Keep every claim accurate.
 
 export interface FAQ {
   q: string;
@@ -52,35 +52,35 @@ export const testPages: TestPageConfig[] = [
   {
     slug: "dmv-vision-test",
     modalType: "DMV Vision Test Online",
-    title: "Free DMV Eye Test Online — Instant Practice, No Signup",
+    title: "Free DMV Eye Test Online: Practice the 20/40 Vision Test at Home",
     metaDescription:
-      "Practice the DMV eye test online free. Check your vision against your state's requirement in minutes — no signup. Practice only, not an official test.",
+      "Practice the DMV vision test at home: letters sized for your screen and distance, down to the 20/40 line many states check. Free, no signup. Practice only.",
     h1: "Free DMV Vision Test Online",
     intro:
-      "Practice the DMV eye test before your driver's license appointment. Free, no signup, simulates the DMV vision screening machine used at most state DMV offices.",
+      "Practice the DMV eye test at home before your driver's license appointment. Letters are drawn at true size for your screen and distance, so you can see whether you read the 20/40 line. Free, no signup.",
     longDescription:
       "Our free DMV vision test online lets you practice the visual acuity screening required to obtain or renew a US driver's license. The screening is similar in format to the DMV eye screening you'll encounter at your local Department of Motor Vehicles and helps you confirm in advance that you meet your state's minimum requirement — most states require 20/40 vision in at least one eye, with or without corrective lenses. The test also includes CDL vision test preparation for commercial driver candidates, who face stricter 20/40 in each eye plus 70° peripheral vision requirements.",
-    features: ["State Requirements", "CDL Prep", "Instant Results", "Snellen Chart"],
+    features: ["Sized to Your Screen", "20/40 Line", "State Rules", "CDL Facts"],
     accent: "test-dmv",
     whyTake: [
       "Check whether you are likely to meet your state's minimum (usually around 20/40) before you go to the DMV",
       "Avoid a wasted trip — failing the in-person test usually means restarting the renewal process",
-      "Test both eyes individually and together — the way DMV examiners actually score you",
+      "Read real letters, not a fixed picture — each run shows new random letters, so you can't memorise them",
       "Find out whether you need updated glasses or contacts before your appointment, not after",
       "Practice reading a Snellen-style chart so you know what to expect",
     ],
     howItWorks: [
-      { heading: "Step 1 — Position your screen", body: "Sit roughly 20 feet (6 metres) from your screen on a desktop or laptop. Mobile phones aren't recommended because the screen is too small to calibrate Snellen letter sizes accurately. Lighting should be even — no glare on the screen, no strong backlight." },
-      { heading: "Step 2 — Cover one eye and read", body: "Cover your left eye with your palm (don't press down — pressure temporarily blurs vision). Read the letters from the top line down to the smallest line you can identify with confidence. The test logs which lines you read correctly." },
-      { heading: "Step 3 — Repeat with the other eye", body: "Switch to covering your right eye and repeat. DMV examiners always test each eye separately because legal driving requirements are scored per eye in most states, and sometimes only the better eye matters." },
-      { heading: "Step 4 — Both eyes together", body: "Finally, read with both eyes open. Binocular vision is typically slightly sharper than monocular vision — that's normal. The final result shows your acuity for left eye, right eye, and both eyes, and tells you whether you'd pass in your state." },
+      { heading: "Step 1 — Size your screen", body: "Hold a bank card or ID card against the screen and resize a box to match it. That tells the test how big a millimetre is on your screen, so letters can be drawn at their true size." },
+      { heading: "Step 2 — Choose your distance", body: "Stand 3 m (10 ft), 2 m or 1.5 m from the screen — a tape measure helps. The test sizes each line for that distance, the same way a chart is printed for a fixed distance." },
+      { heading: "Step 3 — Read letters with both eyes", body: "Wear the glasses or contacts you drive with. One letter appears at a time; tap it (or have someone tap the letter you call out). Each line has three random letters and you need two right to move to the next, smaller line." },
+      { heading: "Step 4 — See where you stopped", body: "The result shows the smallest line you read, in feet (20/40) and metres (6/12), and whether you reached the 20/40 line. Open your state's page to see what that result means where you live." },
     ],
     resultsExplained: [
       { result: "20/20", meaning: "Excellent distance vision. This meets the acuity requirement in virtually every state." },
       { result: "20/30 — 20/40", meaning: "Meets the standard 20/40 requirement in most states. Confirm your state's rule." },
       { result: "20/50 — 20/70", meaning: "Borderline. Some states, such as Illinois, issue a daylight-only license in this range; others require corrective lenses. Check your state." },
       { result: "20/80 — 20/100", meaning: "Restricted license possible in some states. See an optometrist before your DMV visit — updated glasses likely needed." },
-      { result: "Worse than 20/100", meaning: "Below the legal threshold in every US state. You must see an eye care professional before driving." },
+      { result: "Worse than 20/100", meaning: "Well below the standards on our state pages. See an eye care professional before your DMV visit." },
     ],
     whenToSeeDoctor: [
       "Sudden vision loss, blurry vision, or double vision in one or both eyes",
@@ -91,12 +91,12 @@ export const testPages: TestPageConfig[] = [
       "Trouble reading road signs you used to read easily",
       "Failing this online screening at the 20/40 line",
     ],
-    accuracy: "Our online DMV vision test uses a calibrated Snellen chart sized for typical 13–27 inch screens at a 20-foot viewing distance. Results depend on screen size, viewing distance, ambient lighting, and screen brightness. The test is designed for practice and self-screening only — it is not a substitute for the official DMV vision exam, which must be taken in person at a DMV office or completed by a licensed eye care professional who signs the DMV's vision report form.",
+    accuracy: "Letters are sized from your own screen measurement and chosen distance, using the standard 5-arcminute letter height for 20/20. Results still depend on how carefully you size the screen and measure the distance, and on lighting and screen brightness. The test is designed for practice and self-screening only — it is not a substitute for the official DMV vision exam, which must be taken in person at a DMV office or completed by a licensed eye care professional who signs the DMV's vision report form.",
     preparation: [
       "Take the test in good lighting — even ambient light, no glare on the screen",
       "If you normally wear glasses or contacts for driving, wear them for the test (and bring them to your DMV appointment)",
-      "Sit roughly 20 feet (6 metres) from a desktop or laptop screen — don't use a phone",
-      "Don't lean forward to read letters; if you can't read them upright from 20 feet, you can't read them at the DMV either",
+      "Measure your distance — 3 m (10 ft) is best; a laptop or desktop screen works better than a phone at that distance",
+      "Don't lean forward to read letters — stay at the distance you chose",
       "Test in the morning if possible — eye fatigue from screens worsens acuity later in the day",
       "If your result is borderline, retest at a different time of day for confirmation before booking your DMV appointment",
     ],
@@ -130,14 +130,14 @@ export const testPages: TestPageConfig[] = [
   {
     slug: "2020-vision-test",
     modalType: "20/20 Vision Test Online",
-    title: "20/20 Vision Test Online Free — Snellen Chart Eye Test",
+    title: "20/20 Vision Test Online — Free Snellen Chart Eye Test (6/6)",
     metaDescription:
-      "Free 20/20 vision test online using a Snellen-style chart. Test your visual acuity from home in about 5 minutes — no registration required.",
+      "Check if you have 20/20 (6/6) vision. Letters are sized to your screen and distance and each eye is tested separately, down to 20/15. Free, about 3 minutes.",
     h1: "20/20 Vision Test Online",
     intro:
-      "Check whether you have 20/20 vision using our free Snellen chart eye test. Calibrated for screen testing, results in 5 minutes, no signup.",
+      "Check whether you have 20/20 vision with a Snellen-style letter test. You size the test to your own screen first, so letters appear at their true size. Each eye is tested separately; no signup.",
     longDescription:
-      "The 20/20 vision test — also called a visual acuity test — measures how clearly you can see at a distance. The fraction 20/20 means you can identify at 20 feet what a person with normal vision identifies at 20 feet. A result of 20/40 means you need to be 20 feet from a letter the average person can see at 40 feet. The Snellen chart, invented by Dutch ophthalmologist Herman Snellen in 1862, remains the global standard for measuring distance visual acuity and is used in every optometrist's office, DMV vision booth, and pre-employment eye screening.",
+      "The 20/20 vision test — also called a visual acuity test — measures how clearly you can see at a distance. The fraction 20/20 means you can identify at 20 feet what a person with normal vision identifies at 20 feet. A result of 20/40 means you need to be 20 feet from a letter the average person can see at 40 feet. The Snellen chart, invented by Dutch ophthalmologist Herman Snellen in 1862, is still the best-known way to measure distance visual acuity, and charts based on it are used in eye clinics and DMV screenings.",
     features: ["Snellen Chart", "Distance Vision", "Visual Acuity", "Free"],
     accent: "test-acuity",
     whyTake: [
@@ -148,16 +148,16 @@ export const testPages: TestPageConfig[] = [
       "Catch one eye that's quietly weaker than the other (very common, often invisible day-to-day)",
     ],
     howItWorks: [
-      { heading: "Snellen chart fundamentals", body: "The Snellen chart shows eleven lines of block letters in decreasing size. The 20/20 line is the eighth line down. To pass, you must correctly identify the majority of letters on that line at the calibrated viewing distance." },
+      { heading: "What a Snellen line measures", body: "On a Snellen-type chart, each line is sized so its letters subtend a set angle at the eye. A 20/20 letter is 5 arcminutes tall at the test distance; a 20/40 letter is twice that. Our test draws the same angles for your screen and distance." },
       { heading: "Per-eye testing", body: "Visual acuity is measured one eye at a time because the brain can compensate for a weak eye when both are open. Covering one eye reveals how each eye performs independently — the most clinically meaningful measure." },
-      { heading: "Distance calibration", body: "The chart is normally read at 20 feet (6 metres). Our online version auto-sizes letters based on a standardized screen-to-eye distance assumption. If your screen is smaller than 13 inches, sit closer; larger than 27 inches, sit further away." },
-      { heading: "Scoring", body: "We score the smallest line you read with at least 75% accuracy. This is a common convention for reading acuity charts." },
+      { heading: "Screen and distance calibration", body: "First you match a box to a bank card so the test knows your screen's real size. Then you choose 3 m, 2 m or 1.5 m. Clinical charts are often read at 6 m (20 ft); the angles are the same, just scaled to your distance." },
+      { heading: "Scoring", body: "Each line shows three random letters from the standard Sloan set (C D H K N O R S V Z). Two of three correct passes the line. Your score is the smallest line passed, from 20/100 down to 20/15, for each eye." },
     ],
     resultsExplained: [
       { result: "20/15 or 20/20", meaning: "Excellent or perfect vision. Better than the legal driving threshold in every state." },
       { result: "20/25 — 20/30", meaning: "Mild reduction. Still well within the DMV 20/40 cutoff. Glasses may sharpen things." },
       { result: "20/40", meaning: "The DMV legal threshold. You pass driving requirements but glasses would improve clarity." },
-      { result: "20/50 — 20/70", meaning: "Moderately reduced vision. Restricted license territory in IL, NY. Schedule an eye exam." },
+      { result: "20/50 — 20/70", meaning: "Moderately reduced vision. Some states restrict licenses in this range (for example, Illinois issues daylight-only licenses for 20/41–20/70). Schedule an eye exam." },
       { result: "20/80 or worse", meaning: "Significantly reduced vision. See an eye care professional promptly." },
     ],
     whenToSeeDoctor: [
@@ -167,24 +167,24 @@ export const testPages: TestPageConfig[] = [
       "Eye strain, headaches, or fatigue after short reading sessions",
       "Difficulty driving at night or trouble with road signs",
     ],
-    accuracy: "Online Snellen testing is approximately 80–90% concordant with in-clinic acuity testing for screening purposes when the screen size and viewing distance are correctly calibrated. Variability comes from monitor size, brightness, ambient lighting, and the user's compliance with the 20-foot distance. The test is suitable for self-screening but should not be used to diagnose a visual disorder, prescribe glasses, or replace a comprehensive eye exam by an optometrist or ophthalmologist.",
+    accuracy: "Accuracy depends mostly on two things you control: sizing the screen carefully and standing at the distance you chose. Brightness, glare and lighting also matter. The test is suitable for self-screening but should not be used to diagnose a visual disorder, prescribe glasses, or replace a comprehensive eye exam by an optometrist or ophthalmologist.",
     preparation: [
-      "Use a desktop or laptop, not a phone — screens under 11 inches can't render the largest Snellen line correctly",
-      "Sit 20 feet from the screen if possible; otherwise scale down per the on-screen prompt",
+      "Use a laptop or desktop for distance testing — at 3 m a phone screen is hard to see and tap",
+      "Measure the distance from your eyes to the screen; 3 m (10 ft) is best",
       "Wear your normal corrective lenses if you have them",
       "Test in even, indirect lighting — avoid glare on the screen",
       "Test each eye separately; don't peek with the covered eye",
     ],
     faqs: [
       { q: "What does 20/20 vision actually mean?", a: "20/20 means you can see at 20 feet what a person with normal vision sees at 20 feet. It's not 'perfect' vision — it's average normal. Some people see 20/15 or even 20/10 (sharper than average)." },
-      { q: "Is 20/20 vision common?", a: "Roughly 35% of adults have 20/20 vision without correction. Another 75%+ achieve 20/20 with glasses or contacts. Below-average acuity is extremely common and usually correctable." },
+      { q: "What does 20/40 vision mean?", a: "You need to be at 20 feet to read what a person with normal vision can read from 40 feet. 20/40 is the line many US state DMV screenings check for driving." },
       { q: "Can I improve my vision to 20/20?", a: "Refractive errors (nearsightedness, farsightedness, astigmatism) can be corrected with glasses, contacts, or LASIK. Eye exercises alone cannot sharpen refractive vision, despite popular claims." },
       { q: "How accurate is an online Snellen chart?", a: "Online testing is reliable for screening when screen size and distance are calibrated. It's not as accurate as a clinical exam with proper refraction. Use it to decide whether you need a comprehensive exam." },
-      { q: "What's the smallest line on a Snellen chart?", a: "Standard Snellen charts go down to 20/10. The 20/20 line is the eighth line from the top." },
+      { q: "What is a Snellen chart?", a: "An eye chart of letters that get smaller line by line, introduced by Dutch ophthalmologist Herman Snellen in 1862. Each line is labelled with the acuity it measures, such as 20/40 or 20/20." },
       { q: "Why do I need to cover one eye?", a: "Your brain blends input from both eyes, so a weak eye is invisible when both are open. Covering each eye separately is the only way to detect imbalance." },
       { q: "Do I need 20/20 vision to drive?", a: "No. The legal threshold in most US states is 20/40 in at least one eye." },
       { q: "What's the difference between 20/20 and 6/6?", a: "Same measurement, different units. 20/20 is feet; 6/6 is metres — both mean normal distance vision." },
-      { q: "Can my vision change between morning and night?", a: "Slightly, yes. Eye fatigue, hydration, and screen exposure can each shift measured acuity by a quarter line by evening." },
+      { q: "Can I test my vision with a Snellen chart online?", a: "Yes, for screening — as long as the letters are drawn at the right size for your screen and distance. That's why this test asks you to size your screen with a card first." },
     ],
     outboundLinks: [
       ...COMMON_AUTHORITY_LINKS,
@@ -192,24 +192,24 @@ export const testPages: TestPageConfig[] = [
     ],
     related: [
       { slug: "near-vision-test", title: "Near Vision Test", blurb: "Test reading vision and presbyopia." },
-      { slug: "color-vision-test", title: "Color Vision Test", blurb: "Ishihara screening for color blindness." },
+      { slug: "color-vision-test", title: "Color Vision Test", blurb: "Ishihara-style screening for color blindness." },
       { slug: "dmv-vision-test", title: "DMV Vision Test", blurb: "Practice for your driver's license." },
     ],
-    nextStep: { slug: "prescription-vision-test", title: "Estimate your glasses prescription", blurb: "If you didn't hit 20/20, see what prescription strength may help." },
+    nextStep: { slug: "prescription-vision-test", title: "Check your focus", blurb: "If you didn't reach 20/20, the red-green and astigmatism checks show what may be causing it." },
   },
 
   {
     slug: "color-vision-test",
     modalType: "Color Vision Test Online",
-    title: "Color Vision Test Online — Free Ishihara Color Blindness Test",
+    title: "Color Blindness Test Online — Free Ishihara-Style Color Vision Test",
     metaDescription:
-      "Free Ishihara color vision test online. Detect protanopia, deuteranopia and tritanopia color blindness with 14 Ishihara-style plates. Screening only.",
+      "Free color blindness test with 8 Ishihara-style dot plates, drawn fresh every time so answers can't be memorised. Screens for red-green color deficiency.",
     h1: "Color Vision Test Online",
     intro:
-      "Free Ishihara color blindness test online. 14 standardized plates detect red-green and blue-yellow color deficiencies in under 5 minutes.",
+      "Free color blindness screening with Ishihara-style dot plates. The number is hidden only by color, and new plates are drawn every time. Takes about 2 minutes.",
     longDescription:
-      "Our online color vision test uses Ishihara plates — the clinical gold standard, designed in 1917 by Japanese ophthalmologist Dr Shinobu Ishihara — to screen for the three main types of color blindness: protanopia (red weakness), deuteranopia (green weakness), and tritanopia (blue-yellow weakness). Roughly 8% of men and 0.5% of women carry an inherited color vision deficiency. Most discover it during school, but some go undiagnosed until a vision screening for work, military service, aviation, or maritime certification.",
-    features: ["Ishihara Test", "14 Plates", "Color Deficiency", "Free Screening"],
+      "Our online color vision test uses Ishihara-style plates — the format introduced in 1917 by Japanese ophthalmologist Dr Shinobu Ishihara — to screen for red-green color deficiency, the most common type (protanopia and deuteranopia and their milder forms). It does not test blue-yellow (tritan) deficiency. Roughly 8% of men and 0.5% of women carry an inherited color vision deficiency. Most discover it during school, but some go undiagnosed until a vision screening for work, military service, aviation, or maritime certification.",
+    features: ["Ishihara-Style", "8 Plates", "Red-Green Screening", "New Plates Each Time"],
     accent: "test-color",
     whyTake: [
       "Screen for inherited red-green color deficiency (the most common type)",
@@ -219,15 +219,15 @@ export const testPages: TestPageConfig[] = [
       "Understand whether color vision deficiency might explain difficulties at work or while driving",
     ],
     howItWorks: [
-      { heading: "Ishihara plates explained", body: "Each plate shows a circular pattern of dots in two colors. People with normal color vision see one number or shape; people with a specific color deficiency see a different number — or none at all." },
-      { heading: "What we test", body: "Our test cycles 14 standardized plates that screen for the three main types of color blindness. You enter the number you see on each plate, and our scoring tells you which deficiency (if any) the pattern suggests." },
-      { heading: "Scoring", body: "Correctly identifying 12 or more plates indicates normal color vision. 9–11 correct suggests a mild deficiency. 8 or fewer correct typically indicates a clear deficiency that warrants a full eye exam to confirm and classify." },
+      { heading: "How the plates work", body: "Each plate is a circle of dots. Dots inside the number and dots in the background have similar brightness but different hues along the red–green confusion line, so the number stands out only if you can tell those hues apart." },
+      { heading: "Generated fresh every time", body: "Plates are drawn in your browser with random dot layouts and random numbers, so you can't learn the answers. The first plate is a high-contrast demonstration that everyone should be able to read." },
+      { heading: "Scoring", body: "You pick the number you see from four choices, or 'No number'. Seven screening plates are scored after the demonstration plate." },
     ],
     resultsExplained: [
-      { result: "13 — 14 correct", meaning: "Normal trichromatic color vision. No deficiency detected." },
-      { result: "10 — 12 correct", meaning: "Borderline. May indicate mild color weakness or testing conditions issues. Consider a clinical exam." },
-      { result: "5 — 9 correct", meaning: "Moderate color vision deficiency likely. See an optometrist for confirmation and classification." },
-      { result: "0 — 4 correct", meaning: "Significant color vision deficiency. Comprehensive evaluation recommended." },
+      { result: "6 — 7 of 7", meaning: "No sign of red–green deficiency on this screening." },
+      { result: "4 — 5 of 7", meaning: "Borderline. Retest with night mode off; if it repeats, ask for a clinical color vision test." },
+      { result: "0 — 3 of 7", meaning: "Possible red–green color deficiency. An eye care professional can confirm and classify it." },
+      { result: "Demonstration plate missed", meaning: "Result unclear — usually a screen setting such as a color filter. Fix and retake." },
     ],
     whenToSeeDoctor: [
       "Sudden change in your color perception",
@@ -236,7 +236,7 @@ export const testPages: TestPageConfig[] = [
       "Family history of color blindness with associated eye disease",
       "Career requires certified color vision (pilot, military, electrician)",
     ],
-    accuracy: "Online Ishihara testing is highly correlated with in-clinic Ishihara screening when your monitor displays a wide and accurate color gamut and the room lighting is balanced. Cheap monitors, very dim or very bright rooms, blue-light filters, and Night Shift modes can all distort plate colors and produce false results. For career certification (aviation, military) you must take an in-person, color-calibrated Ishihara test — online results are not accepted as official documentation.",
+    accuracy: "Screen colors vary from device to device, so an online plate test is a screening, not a diagnosis. Cheap monitors, very dim or very bright rooms, blue-light filters, and Night Shift modes can all distort plate colors and produce false results. For career certification (aviation, military) you must take an in-person, color-calibrated Ishihara test — online results are not accepted as official documentation.",
     preparation: [
       "Turn off Night Shift, blue-light filters, and dark mode before testing",
       "Test in even, indirect daylight or under a daylight-balanced lamp",
@@ -269,15 +269,15 @@ export const testPages: TestPageConfig[] = [
   {
     slug: "peripheral-vision-test",
     modalType: "Peripheral Vision Test",
-    title: "Peripheral Vision Test Online — Free Visual Field & Glaucoma Screening",
+    title: "Peripheral Vision Test Online — Free Visual Field Test at Home",
     metaDescription:
-      "Free peripheral vision test online for glaucoma screening. Detect blind spots and assess your visual field range from home in 5 minutes.",
+      "Check your side vision one eye at a time: keep your eye on a dot, respond to brief flashes, and see which areas you missed. Free visual field screening at home.",
     h1: "Peripheral Vision Test Online",
     intro:
-      "Free visual field test to check your side vision and spot possible blind spots across 8 positions. It cannot diagnose glaucoma or any other condition.",
+      "Free visual field test at home: one eye at a time, you watch a centre dot and respond to brief flashes around it. The result shows any missed areas and how much of your field your screen covered. It cannot diagnose glaucoma or any other condition.",
     longDescription:
       "A peripheral vision test — clinically called a visual field test or perimetry — measures the full horizontal and vertical range of what you can see while looking straight ahead. Normal peripheral vision extends roughly 90° temporally (toward the ear), 60° nasally (toward the nose), 60° upward, and 75° downward in each eye. Loss of peripheral vision can be an early sign of glaucoma, a leading cause of irreversible blindness, and can also be associated with retinal detachment, stroke, brain tumor, optic nerve disease, or pituitary adenoma. Glaucoma caught early can often be slowed, but vision already lost cannot be restored. This online test cannot diagnose any condition; only an eye care professional can.",
-    features: ["Visual Field Screening", "Blind Spot Check", "Field Mapping"],
+    features: ["Visual Field Screening", "One Eye at a Time", "Missed-Area Map"],
     accent: "test-peripheral",
     whyTake: [
       "Notice possible side-vision changes early and use them as a prompt to book an eye exam",
@@ -287,15 +287,15 @@ export const testPages: TestPageConfig[] = [
       "Investigate new headaches, balance changes, or trouble noticing things in your side vision",
     ],
     howItWorks: [
-      { heading: "Fixation", body: "You stare at a central target on the screen. Holding fixation on the centre point is critical — if your eye wanders, the test measures the wrong region of your visual field." },
-      { heading: "Stimulus detection", body: "Small lights appear briefly at random positions in your peripheral vision. You click as soon as you see each one, without moving your gaze from the centre point." },
-      { heading: "Mapping the field", body: "Each clicked stimulus is logged at its position. Missed stimuli mark possible blind spots. After 8 test positions across the horizontal field, you receive an estimated visual field range." },
+      { heading: "Size and distance", body: "You size the screen with a bank card and sit 30 cm (12 in) away, so every target's position can be converted into degrees from the centre of your vision." },
+      { heading: "Fixation and flashes", body: "With one eye covered, you keep looking at a red centre dot. Small grey targets flash for a fifth of a second at different positions; you press the space bar or tap when you see one. Some rounds have no flash, to check for guessing." },
+      { heading: "What you get", body: "For each eye: how many targets you saw, whether misses were grouped in one area, how reliable your answers were, and how many degrees from centre your screen let us test. A screen can't test your full field — so we tell you exactly what was covered." },
     ],
     resultsExplained: [
-      { result: "140° or wider horizontal field", meaning: "Normal peripheral vision. Within range for unrestricted driving in every US state." },
-      { result: "110° — 130°", meaning: "Mildly reduced but typically still within driving requirements. Schedule a clinical visual field test if reduced from a prior measurement." },
-      { result: "90° — 105°", meaning: "Moderately reduced. May not meet driving requirements in some states. Comprehensive exam recommended." },
-      { result: "Below 90°", meaning: "Significantly reduced. Can be associated with eye or neurological conditions, or with how the test was taken. See an eye care professional promptly." },
+      { result: "No missed areas", meaning: "No problem found in the part of the field your screen could test." },
+      { result: "A few scattered misses", meaning: "Often due to blinking or attention. Retake in a dim, quiet room." },
+      { result: "Misses grouped in one area", meaning: "Can be a sign of a visual field problem. Book a comprehensive eye exam with a clinical visual field test." },
+      { result: "Several blank rounds marked as seen", meaning: "Result unreliable. Retake, responding only when you're sure." },
     ],
     whenToSeeDoctor: [
       "Family history of glaucoma — annual visual field testing is recommended",
@@ -309,14 +309,15 @@ export const testPages: TestPageConfig[] = [
     preparation: [
       "Test one eye at a time — patch or cover the other eye completely",
       "Keep your gaze locked on the central fixation point throughout",
-      "Sit roughly arm's length from the screen at eye level",
+      "Sit 30 cm (12 in) from a computer screen, centred and at eye level",
       "Test in a quiet, distraction-free environment",
       "If your eyes feel tired, rest 10 minutes before testing",
     ],
     faqs: [
       { q: "What is peripheral vision?", a: "Peripheral vision is everything you can see without looking directly at it — the outer portion of your visual field. It's how you catch movement to the side, navigate crowded spaces, and see traffic approaching from the cross street." },
       { q: "How does glaucoma affect peripheral vision?", a: "Glaucoma damages the optic nerve gradually and almost always starts by eroding the peripheral visual field. By the time central vision is affected, most of the field is already gone. That's why regular comprehensive eye exams matter." },
-      { q: "Is online perimetry the same as a Humphrey visual field test?", a: "No. Humphrey perimetry uses a precisely-controlled hemispheric bowl with hundreds of test points and is the clinical gold standard. Our test is a screening tool that flags possible concern for follow-up." },
+      { q: "How can I check my peripheral vision at home?", a: "Cover one eye, keep looking at a fixed point, and notice whether targets appear in all directions. This page's test does that in a controlled way: it flashes targets at known angles while you keep your eye on a centre dot, and records which ones you missed." },
+      { q: "Is this an Esterman or Humphrey visual field test?", a: "No. Esterman and Humphrey tests are done on clinical perimeters in an eye clinic. This online test is a screening that can flag a reason to get one." },
       { q: "What is a normal visual field?", a: "About 90° temporally, 60° nasally, 60° superior, and 75° inferior in each eye — roughly a 180° total horizontal field with both eyes open." },
       { q: "What does 'tunnel vision' mean?", a: "Tunnel vision is severe loss of the peripheral field with intact central vision. Causes include advanced glaucoma, retinitis pigmentosa, and stroke." },
       { q: "How often should I have a visual field test?", a: "Healthy adults: every 2–4 years as part of a routine eye exam. With glaucoma or family history: at least annually." },
@@ -330,7 +331,7 @@ export const testPages: TestPageConfig[] = [
     related: [
       { slug: "dmv-vision-test", title: "DMV Vision Test", blurb: "Peripheral vision matters for CDL drivers." },
       { slug: "2020-vision-test", title: "20/20 Vision Test", blurb: "Test your central distance vision." },
-      { slug: "prescription-vision-test", title: "Prescription Test", blurb: "Estimate refractive correction." },
+      { slug: "prescription-vision-test", title: "Prescription Test", blurb: "Red-green and astigmatism check." },
     ],
     nextStep: { slug: "2020-vision-test", title: "Test your distance vision next", blurb: "A complete screening covers both central and peripheral vision." },
   },
@@ -338,35 +339,32 @@ export const testPages: TestPageConfig[] = [
   {
     slug: "prescription-vision-test",
     modalType: "Prescription Vision Test",
-    title: "Online Vision Test for Glasses Prescription — Free Refraction Test",
+    title: "Do I Need Glasses? Free Online Astigmatism & Focus Test",
     metaDescription:
-      "Free online eye exam for glasses prescription estimation. Get preliminary measurements for nearsightedness, farsightedness, and astigmatism without a prior Rx.",
-    h1: "Prescription Vision Test Online",
+      "Two checks optometrists use — the red-green duochrome test and an astigmatism dial — one eye at a time. Find out if an eye exam is worth booking. Free.",
+    h1: "Do I Need Glasses? Online Focus & Astigmatism Test",
     intro:
-      "Estimate your glasses prescription strength online. No previous prescription required — covers myopia, hyperopia and astigmatism.",
+      "Check whether your eyes focus clearly, one eye at a time, with the red-green test and an astigmatism dial. It can't give you a prescription — nothing online can — but it can tell you whether an eye exam is worth booking.",
     longDescription:
-      "Our prescription vision test simulates the duochrome and refraction techniques used during a professional eye exam to estimate your eyeglass prescription. It produces a preliminary sphere (myopia/hyperopia) and cylinder (astigmatism) estimate that's useful for ordering replacement glasses online or for understanding what to expect at your optometrist's office. The test does not replace an in-person refraction — only a licensed eye care professional can write a legal prescription for glasses or contact lenses.",
-    features: ["No Prior Rx", "Astigmatism Check", "Refraction"],
+      "This page uses two simple checks from a professional eye exam. In the red-green (duochrome) test, letters on the red side look sharper if the eye focuses in front of the retina (nearsightedness, or distance glasses that are too weak), and on the green side if it focuses behind it. On the astigmatism dial, lines in some directions look darker when the cornea or lens is unevenly curved. The result tells you which signs appeared — not a prescription. Only a licensed eye care professional can measure and write a prescription for glasses or contacts.",
+    features: ["Red-Green Test", "Astigmatism Dial", "Each Eye"],
     accent: "test-prescription",
     whyTake: [
-      "Estimate your prescription strength without a prior Rx",
-      "Decide whether you're nearsighted (myopia), farsighted (hyperopia), or both",
-      "Screen for astigmatism (uneven corneal curvature)",
-      "Get an approximate baseline before ordering replacement glasses online",
-      "Understand what to expect at your next optometrist visit",
+      "Find out whether blurry vision might be a focusing problem that glasses can fix",
+      "Spot signs of astigmatism (uneven corneal curvature)",
+      "Check whether your current glasses still seem right",
+      "Decide whether an eye exam is worth booking now",
     ],
     howItWorks: [
-      { heading: "Duochrome test", body: "You view letters on a half-red, half-green background. If letters on red are sharper, you're slightly hyperopic; if green is sharper, slightly myopic. This is the same technique used to fine-tune prescriptions in clinic." },
-      { heading: "Astigmatism check", body: "You view a fan of equally-spaced lines. If some lines appear darker or sharper than others, you have astigmatism — the axis of the sharpest line indicates the orientation." },
-      { heading: "Estimation", body: "Combining the duochrome and astigmatism results, the test produces an estimated sphere, cylinder, and axis in standard prescription notation." },
+      { heading: "Red-green (duochrome) test", body: "You compare letters on a red and a green background with one eye covered. Red light focuses slightly further back in the eye than green, so if red letters look sharper the eye is focusing in front of the retina (nearsighted, or under-corrected); if green looks sharper, behind it." },
+      { heading: "Astigmatism dial", body: "You look at a fan of lines in different directions. With astigmatism, lines in some directions look darker or sharper than others." },
+      { heading: "Your result", body: "You see which signs appeared for each eye and what they usually mean. There are no prescription numbers, because a prescription can't be measured on a screen." },
     ],
     resultsExplained: [
-      { result: "Plano (0.00 D)", meaning: "No correction needed. Distance and near vision should be clear without glasses." },
-      { result: "-0.25 to -1.00 D", meaning: "Mild myopia (nearsightedness). Glasses optional for driving and TV." },
-      { result: "-1.25 to -3.00 D", meaning: "Moderate myopia. Glasses or contacts recommended for distance." },
-      { result: "Below -3.00 D", meaning: "High myopia. Full-time correction usually needed. Regular eye exams important." },
-      { result: "+0.25 to +1.00 D", meaning: "Mild hyperopia (farsightedness). May cause eye strain during reading." },
-      { result: "Cylinder ≥ -0.75 D", meaning: "Notable astigmatism. Custom toric correction recommended." },
+      { result: "Red and green equal, dial even", meaning: "No sign of a focusing error on these checks." },
+      { result: "Red side sharper", meaning: "Possible nearsightedness, or distance glasses that are too weak." },
+      { result: "Green side sharper", meaning: "Possible farsightedness, or glasses that are too strong." },
+      { result: "Some dial lines darker", meaning: "Possible astigmatism." },
     ],
     whenToSeeDoctor: [
       "You haven't had an eye exam in over two years",
@@ -375,23 +373,24 @@ export const testPages: TestPageConfig[] = [
       "Distance vision was always good but now isn't",
       "You're over 40 and need to hold things further away to read (presbyopia)",
     ],
-    accuracy: "Online refraction is a rough estimate — typically within ±0.50 D of an in-clinic refraction when conditions are good, but with much greater error in some users. Pupil distance (PD), higher-order aberrations, and the binocular balancing that an optometrist performs cannot be measured at home. Use this test to estimate, not to order prescription glasses without professional verification — incorrect prescriptions cause headaches, fatigue, and slowed reflexes.",
+    accuracy: "These checks can show signs of a focusing error, but they can't measure one. Screen colors, lighting and how you hold your head all affect them. A prescription needs an eye exam — wearing the wrong strength can cause headaches and eye strain.",
     preparation: [
-      "Test on a colour-accurate desktop or laptop screen",
-      "Sit roughly 20 inches from the screen at eye level",
-      "Remove existing glasses for the test (the test measures your uncorrected vision)",
-      "Use good even lighting with no glare on the screen",
-      "Test each eye separately, then both together",
+      "Sit about 1.5 m (5 ft) from the screen",
+      "Test without glasses to see if you might need them — or with them to check they're still right",
+      "Turn off night mode and color filters",
+      "Use even lighting with no glare on the screen",
+      "Cover one eye at a time without pressing on it",
     ],
     faqs: [
       { q: "Can I get a real glasses prescription online?", a: "In most US states, no. A legal prescription must be issued by a licensed optometrist or ophthalmologist after an in-person exam. A few telehealth providers offer renewal of existing prescriptions for low-risk patients." },
       { q: "What does a prescription look like?", a: "A typical prescription lists sphere (SPH), cylinder (CYL), axis, and sometimes ADD power for reading. Negative SPH means nearsighted, positive means farsighted. Cylinder corrects astigmatism." },
       { q: "Can I order glasses with this online estimate?", a: "Not safely. Online glasses retailers require a valid prescription including your pupillary distance (PD). Get a clinical exam first, then use your written Rx for online orders." },
-      { q: "How accurate is online refraction?", a: "Within ±0.50 D for most users under ideal conditions. Pupil distance, higher-order aberrations, and binocular balancing can't be measured at home." },
+      { q: "Can an online test tell me my prescription?", a: "No. Tests that print a prescription from a few screen questions are guessing. This page shows signs of focusing problems so you know whether to book an eye exam." },
+      { q: "How do I know if I need glasses?", a: "Common signs are squinting at distance, blurry road signs or TV, eye strain or headaches after screen work, and holding things further away to read. If this test flags anything, or you notice these signs, book an eye exam." },
       { q: "Do I need glasses if my prescription is small?", a: "Prescriptions below ±0.50 D usually don't need correction unless they cause eye strain or affect specific tasks like night driving." },
       { q: "What is astigmatism?", a: "Astigmatism is uneven curvature of the cornea or lens that blurs vision at all distances. It's corrected with cylindrical lenses set at a specific axis." },
       { q: "What's the difference between glasses and contact-lens prescriptions?", a: "They differ in base curve, diameter, and sometimes power. Contacts sit on the eye; glasses sit roughly 12 mm in front of it. You cannot transfer a glasses Rx directly to contacts without a separate fitting." },
-      { q: "How often should I update my prescription?", a: "Annually if you're under 18, every 2 years for adults, annually after 60. Sooner if vision changes noticeably." },
+      { q: "How often should I have an eye exam?", a: "The American Optometric Association recommends an exam at least every two years for adults 18–64 and every year from 65, and sooner if your vision changes." },
     ],
     outboundLinks: [
       ...COMMON_AUTHORITY_LINKS,
@@ -407,33 +406,33 @@ export const testPages: TestPageConfig[] = [
   {
     slug: "near-vision-test",
     modalType: "Near Vision Test Online",
-    title: "Reading Glasses Test Online — Free Near Vision (Jaeger) Test",
+    title: "Presbyopia & Reading Glasses Test Online — Free, on Your Phone",
     metaDescription:
-      "Free near vision test online using Jaeger chart. Test your reading vision and check for presbyopia. Free reading glasses test for adults 40+.",
+      "Do you need reading glasses? Read letters sized for 40 cm on your phone to check near vision and early presbyopia. Free, about 2 minutes, no signup.",
     h1: "Near Vision & Reading Glasses Test",
     intro:
-      "Free reading glasses test using the Jaeger near-vision chart. Screens for presbyopia and helps estimate reading-glass strength.",
+      "Free reading glasses test that works on your phone. Letters are drawn at true size for 40 cm (16 in), the usual reading distance, so you can see how small you can read and whether presbyopia may be starting.",
     longDescription:
-      "The near vision test — also called a Jaeger chart test — measures your ability to read at a normal reading distance of 14 to 16 inches (35 to 40 cm). Adults typically develop presbyopia (age-related loss of near focus) between ages 40 and 50, as the eye's natural lens becomes less flexible. The Jaeger chart shows progressively smaller blocks of text labeled J1 through J11 — passing the J1 line indicates near-vision sharpness equivalent to roughly 20/20 at near distance. Reading-glass prescription strength is typically +1.00 D at age 40–45, rising to +2.50 D at age 60+.",
-    features: ["Jaeger Chart", "Presbyopia", "Reading Glasses", "Age 40+"],
+      "A near vision test measures how small you can read at a normal reading distance of about 40 cm (16 in). Most adults notice presbyopia — age-related loss of near focus — in their 40s, as the eye's natural lens becomes less flexible. This test shows letters sized for 40 cm and reports your near acuity in Snellen terms (for example 20/40 at 40 cm). Small print that was once easy getting hard to read, especially in dim light, is the classic early sign.",
+    features: ["Works on Phones", "Presbyopia Check", "Reading Glasses", "Age 40+"],
     accent: "test-near",
     whyTake: [
       "Detect early presbyopia before reading becomes uncomfortable",
-      "Estimate the reading-glass strength you may need",
+      "Check whether reading glasses might help before you buy a pair",
       "Track changes in near vision year over year",
       "Differentiate presbyopia from other causes of blurry near vision (e.g. uncorrected hyperopia, cataracts)",
       "Confirm whether your current reading glasses still match your needs",
     ],
     howItWorks: [
-      { heading: "Distance", body: "Hold your device 14 to 16 inches (about a comfortable reading distance) from your eyes. Don't tilt or angle the screen." },
-      { heading: "Reading", body: "Read each block of text from the largest down to the smallest you can read comfortably without strain. Mark the smallest block you read fluently." },
-      { heading: "Jaeger scoring", body: "J1 corresponds to roughly 20/20 near vision. J2 is approximately 20/25. J5 is roughly 20/40. If you can't read J1 comfortably and you're over 40, presbyopia is likely." },
+      { heading: "Size your screen", body: "Match a box to a bank card so the test knows your screen's real size. On a phone this takes a few seconds." },
+      { heading: "Hold at 40 cm", body: "Hold the phone 40 cm (16 in) from your eyes — about the length of a sheet of A3 paper. Don't tilt the screen." },
+      { heading: "Read the letters", body: "One letter at a time, from 20/100 size down to 20/20. Three random letters per line; two right passes the line. Your result is the smallest line passed." },
     ],
     resultsExplained: [
-      { result: "J1 — J2", meaning: "Normal near vision. No reading glasses needed." },
-      { result: "J3 — J5", meaning: "Mild presbyopia or uncorrected hyperopia. Reading glasses (+0.75 to +1.50 D) may help." },
-      { result: "J6 — J8", meaning: "Moderate near vision loss. Reading glasses (+1.50 to +2.25 D) likely needed." },
-      { result: "Cannot read J8", meaning: "Significant near vision impairment. Comprehensive exam recommended." },
+      { result: "20/20 — 20/30 at 40 cm", meaning: "Comfortable near vision on this screening." },
+      { result: "20/40 at 40 cm", meaning: "Usually fine for everyday print; small print may be tiring." },
+      { result: "20/50 — 20/70 at 40 cm", meaning: "Small print is hard. Common with presbyopia — reading glasses often help. An eye exam confirms the strength." },
+      { result: "Worse than 20/70 at 40 cm", meaning: "Reading is significantly affected. Book an eye exam." },
     ],
     whenToSeeDoctor: [
       "Reading is comfortable in one eye but blurry in the other",
@@ -442,10 +441,10 @@ export const testPages: TestPageConfig[] = [
       "Sudden change in near vision",
       "You're over 40 and haven't had an eye exam in over 2 years",
     ],
-    accuracy: "Online near vision testing is reliable for self-screening when the screen-to-eye distance is correctly held at 14–16 inches and screen brightness is appropriate. It is not a substitute for a clinical near refraction, which determines the exact ADD power needed in reading glasses or progressive lenses.",
+    accuracy: "Online near vision testing works for self-screening when the screen is sized carefully and held at 40 cm. It is not a substitute for a clinical near refraction, which determines the exact ADD power needed in reading glasses or progressive lenses.",
     preparation: [
-      "Use a tablet or laptop — phones have screens too small for the largest Jaeger blocks",
-      "Hold the device exactly 14–16 inches (35–40 cm) from your eyes",
+      "Use a phone or tablet — it's easy to hold at reading distance",
+      "Hold the device 40 cm (16 in) from your eyes; measure once with a ruler",
       "Wear your usual distance glasses if you have them",
       "Test in good even lighting",
       "Don't squint or strain — read comfortably or move to the next-larger block",
@@ -453,7 +452,9 @@ export const testPages: TestPageConfig[] = [
     faqs: [
       { q: "What is presbyopia?", a: "Presbyopia is age-related loss of near focusing ability, caused by the eye's natural lens becoming stiffer. It typically begins around age 40 and progresses until about age 65." },
       { q: "When do I need reading glasses?", a: "When holding text at a comfortable distance still leaves it blurry. The typical age range is 40–50, though it varies with prior vision, lighting, and habits." },
-      { q: "What strength reading glasses do I need?", a: "Rough rule: +1.00 D at 40, +1.50 D at 45, +2.00 D at 55, +2.50 D at 65. Our test estimates more precisely based on which Jaeger block you can read." },
+      { q: "What strength reading glasses do I need?", a: "Strength usually rises with age through the 40s and 50s, but the right power depends on your eyes and your reading distance. An eye exam gives the exact strength; this test only tells you whether near vision is reduced." },
+      { q: "Can I test for reading glasses on my phone?", a: "Yes. This test is designed for phones: size the screen with a card, hold it 40 cm away, and read letters down to the smallest you can." },
+      { q: "What is a presbyopia test?", a: "Any check of how well you focus up close. Clinics use a near reading card; this page uses letters drawn at true size for 40 cm on your screen." },
       { q: "Can I buy reading glasses without a prescription?", a: "In the US, over-the-counter readers (single-power magnifiers) are legal and useful for mild presbyopia. Stronger or specialty correction needs a prescription." },
       { q: "What's the difference between readers and progressives?", a: "Readers correct only near vision. Progressive lenses combine distance, intermediate, and near correction in one lens — useful if you also need distance correction." },
       { q: "Why is reading harder under dim light?", a: "Pupils dilate in low light, which reduces depth of focus and worsens any uncorrected refractive error. Bright, even task lighting helps everyone — especially over 40." },
@@ -465,42 +466,41 @@ export const testPages: TestPageConfig[] = [
     ],
     related: [
       { slug: "2020-vision-test", title: "20/20 Vision Test", blurb: "Check distance vision with Snellen." },
-      { slug: "prescription-vision-test", title: "Prescription Test", blurb: "Estimate full-prescription strength." },
+      { slug: "prescription-vision-test", title: "Prescription Test", blurb: "Red-green and astigmatism check." },
       { slug: "color-vision-test", title: "Color Vision Test", blurb: "Screen for color blindness." },
     ],
-    nextStep: { slug: "prescription-vision-test", title: "Estimate your full prescription", blurb: "Combine your near and distance results for a complete picture." },
+    nextStep: { slug: "prescription-vision-test", title: "Check your focus", blurb: "See whether blur at a distance may be a focusing problem." },
   },
 
   {
     slug: "binocular-vision-test",
-    modalType: "20/20 Vision Test Online",
-    title: "Binocular Vision Test Online — Free Eye Coordination Screening",
+    modalType: "Binocular Vision Test",
+    title: "Binocular Vision Test Online — Free Eye Teaming & Double Vision Check",
     metaDescription:
-      "Free binocular vision test online. Check eye coordination, depth perception and stereo vision from home with our free screening.",
+      "Four guided checks of how your eyes work together: dominant eye, pen convergence test, double vision and reading comfort. Free, about 3 minutes.",
     h1: "Binocular Vision Test Online",
     intro:
-      "Free binocular vision test that checks how your two eyes work together. Screens for eye-coordination problems and depth perception issues.",
+      "Free guided binocular vision screening: find your dominant eye, do the pen test for convergence, and check for double vision and reading symptoms. You get clear reasons to see an eye care professional, or reassurance.",
     longDescription:
-      "Binocular vision testing assesses how well your two eyes work together to produce a single, fused, three-dimensional image. Problems with binocular vision — even small misalignments — can cause double vision, eye strain, headaches, reduced depth perception, difficulty focusing while reading, and motion sickness. Up to 1 in 5 adults has some form of binocular vision dysfunction; many don't realise their symptoms have a vision-related cause because the underlying alignment problem can be subtle.",
-    features: ["Depth Perception", "Eye Coordination", "Fusion"],
+      "Binocular vision testing assesses how well your two eyes work together to produce a single, fused, three-dimensional image. Problems with binocular vision — even small misalignments — can cause double vision, eye strain, headaches, reduced depth perception, difficulty focusing while reading, and motion sickness. Many don't realise their symptoms have a vision-related cause because the underlying alignment problem can be subtle.",
+    features: ["Dominant Eye", "Pen Convergence Test", "Double Vision Check"],
     accent: "test-acuity",
     whyTake: [
       "Screen for hidden convergence insufficiency (common cause of reading fatigue)",
       "Check whether your two eyes produce a single fused image at all distances",
-      "Assess depth perception (stereopsis) — important for driving and sports",
+      "Find out which eye is dominant",
       "Investigate persistent headaches associated with reading or screen work",
-      "Detect intermittent strabismus that may not be visible to others",
     ],
     howItWorks: [
-      { heading: "Cover test", body: "You cover and uncover each eye while fixating a target. If the uncovered eye shifts to pick up fixation, the covered eye may be drifting out of alignment." },
-      { heading: "Fusion check", body: "Two slightly different images are shown to each eye. Normal binocular vision fuses them into one combined image. Failure to fuse suggests suppression or strabismus." },
-      { heading: "Stereo acuity", body: "You're shown random-dot stereograms. Detecting the hidden 3D shape requires both eyes working together — confirms stereopsis is present." },
+      { heading: "Dominant eye", body: "Look through a gap between your hands at a distant object, then close each eye in turn. The eye that keeps the object in the gap is your dominant eye." },
+      { heading: "Pen convergence test", body: "Bring a pen tip slowly toward your nose and note where it turns double. Eye care professionals call this the near point of convergence; a point further than about 10 cm is a common finding in convergence insufficiency." },
+      { heading: "Double vision and reading comfort", body: "Two short questions about double vision and symptoms such as tired eyes, headaches or moving words when reading." },
     ],
     resultsExplained: [
-      { result: "Normal fusion + stereo", meaning: "Healthy binocular vision. Both eyes coordinate properly." },
-      { result: "Reduced stereo, normal fusion", meaning: "Possible mild binocular weakness or reduced acuity in one eye." },
-      { result: "Failure to fuse", meaning: "Suggests strabismus, suppression, or significant refractive imbalance — see an optometrist." },
-      { result: "Diplopia (double vision)", meaning: "Active misalignment requiring clinical evaluation, especially if new or sudden." },
+      { result: "Pen stays single closer than 10 cm, no symptoms", meaning: "No sign of an eye-teaming problem on this screening." },
+      { result: "Pen doubles further than 10 cm", meaning: "Possible reduced convergence. An optometrist can test for convergence insufficiency." },
+      { result: "Frequent double vision", meaning: "Book an eye exam to check eye alignment." },
+      { result: "New double vision", meaning: "See an eye doctor promptly; get emergency care if it is sudden or comes with other symptoms." },
     ],
     whenToSeeDoctor: [
       "Sudden onset of double vision (urgent — possible neurological cause)",
@@ -509,9 +509,9 @@ export const testPages: TestPageConfig[] = [
       "Difficulty judging distances when driving or catching a ball",
       "Words appearing to move or jump on the page when reading",
     ],
-    accuracy: "Home binocular testing is a screening tool — it detects gross problems but misses subtle phorias, convergence insufficiency, and accommodative dysfunctions that a behavioural optometrist would diagnose with prism bars, near-point convergence testing, and accommodative facility measurement. If you have symptoms of binocular dysfunction, see an optometrist who specialises in vision therapy or binocular vision.",
+    accuracy: "This is a guided screening — it can flag obvious problems but misses subtle ones that an optometrist measures with prisms and other clinical tests. If you have symptoms of binocular dysfunction, see an optometrist who specialises in vision therapy or binocular vision.",
     preparation: [
-      "Sit upright at a comfortable reading distance",
+      "Have a pen and a ruler or tape measure ready",
       "Wear your usual corrective lenses",
       "Test in good even lighting",
       "Don't tilt your head — keep both eyes level",
@@ -525,7 +525,8 @@ export const testPages: TestPageConfig[] = [
       { q: "Why do I see double sometimes?", a: "Occasional double vision when tired isn't unusual. Persistent or sudden double vision warrants prompt evaluation — it can have ophthalmologic, neurological, or muscular causes." },
       { q: "Can I drive with binocular vision problems?", a: "Most people can, with corrective lenses or therapy. Severe diplopia or absent stereopsis may affect driving safety and should be evaluated." },
       { q: "Is online binocular testing accurate?", a: "For screening of obvious problems, yes. Subtle phorias and convergence insufficiency need clinical testing with specialised equipment." },
-      { q: "How is convergence insufficiency treated?", a: "Vision therapy — supervised eye-movement exercises — is the gold standard treatment for convergence insufficiency, with high success rates in published trials." },
+      { q: "What is a normal near point of convergence?", a: "Clinical references put a normal near point of convergence at roughly 6–10 cm from the nose. A point further away can be a sign of convergence insufficiency." },
+      { q: "How is convergence insufficiency treated?", a: "Office-based vision therapy with an optometrist is an established treatment; your eye care professional will advise what suits you." },
     ],
     outboundLinks: [
       ...COMMON_AUTHORITY_LINKS,
@@ -534,7 +535,7 @@ export const testPages: TestPageConfig[] = [
     related: [
       { slug: "2020-vision-test", title: "20/20 Vision Test", blurb: "Check distance acuity per eye." },
       { slug: "near-vision-test", title: "Near Vision Test", blurb: "Test reading-distance vision." },
-      { slug: "prescription-vision-test", title: "Prescription Test", blurb: "Estimate refractive correction." },
+      { slug: "prescription-vision-test", title: "Prescription Test", blurb: "Red-green and astigmatism check." },
     ],
     nextStep: { slug: "near-vision-test", title: "Test your reading vision", blurb: "Many binocular issues show up first as reading discomfort." },
   },
