@@ -28,17 +28,11 @@ const DmvStatePage = () => {
   const jsonLd = [
     {
       "@context": "https://schema.org",
-      "@type": "MedicalWebPage",
+      "@type": "WebPage",
       name: state.title,
       description: state.metaDescription,
       url,
-      lastReviewed: "2026-01-15",
-      medicalAudience: {
-        "@type": "MedicalAudience",
-        audienceType: "Patient",
-        geographicArea: { "@type": "State", name: state.state },
-      },
-      about: { "@type": "MedicalTest", name: `${state.state} DMV Vision Test` },
+      about: { "@type": "Thing", name: `${state.state} driver's license vision requirements` },
     },
     {
       "@context": "https://schema.org",
@@ -52,18 +46,11 @@ const DmvStatePage = () => {
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: `What vision is required for a ${state.state} driver's license?`,
-          acceptedAnswer: { "@type": "Answer", text: `${state.state} requires ${state.acuityRequirement}. ${state.passingNote}` },
-        },
-        {
-          "@type": "Question",
-          name: `Can I take the ${state.state} DMV vision test online?`,
-          acceptedAnswer: { "@type": "Answer", text: `No — the official ${state.state} DMV vision test must be completed in person or by a licensed eye care professional. This site lets you practice and self-screen at home.` },
-        },
-      ],
+      mainEntity: state.faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
     },
   ];
 
@@ -110,46 +97,45 @@ const DmvStatePage = () => {
 
             <Card>
               <CardContent className="p-6 sm:p-8 space-y-4">
-                <h2 className="text-2xl font-bold text-medical-dark">How to prepare</h2>
-                <ol className="space-y-2 text-muted-foreground">
-                  <li>1. Take our free practice test to confirm you can read the {state.acuityRequirement.split(" ")[0]} line.</li>
-                  <li>2. If you wear glasses or contacts, bring them to your DMV appointment.</li>
-                  <li>3. Get a good night's sleep; tired eyes test worse.</li>
-                  <li>4. If your screening result is borderline, see an optometrist before your DMV visit.</li>
-                </ol>
-                <a
-                  href={state.officialUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-test-dmv hover:underline text-sm font-medium"
-                >
-                  Official {state.officialName} site <ExternalLink className="w-3.5 h-3.5" />
-                </a>
+                <h2 className="text-2xl font-bold text-medical-dark">What your result means in {state.state}</h2>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-sm">
+                    <thead>
+                      <tr className="text-left border-b border-border">
+                        <th className="py-2 pr-4 font-semibold text-medical-dark">Your result</th>
+                        <th className="py-2 font-semibold text-medical-dark">What happens in {state.abbr}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {state.resultGuide.map((r, i) => (
+                        <tr key={i} className="border-b border-border last:border-0 align-top">
+                          <td className="py-2 pr-4 font-medium text-medical-dark whitespace-nowrap">{r.result}</td>
+                          <td className="py-2 text-muted-foreground">{r.meaning}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p className="text-xs text-muted-foreground">Our practice test can't give an official result — use it to see roughly which row you're in before your appointment.</p>
               </CardContent>
             </Card>
 
             <Card>
               <CardContent className="p-6 sm:p-8 space-y-3">
-                <h2 className="text-2xl font-bold text-medical-dark">Renewal cycle & senior rules</h2>
-                <div>
-                  <h3 className="font-semibold text-medical-dark mb-1">Renewal cycle</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{state.renewalCycle}</p>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-medical-dark mb-1">Senior driver rules</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{state.seniorRules}</p>
-                </div>
+                <h2 className="text-2xl font-bold text-medical-dark">Renewal and age rules in {state.state}</h2>
+                <p className="text-sm text-muted-foreground leading-relaxed">{state.renewalCycle}</p>
+                <p className="text-sm text-muted-foreground leading-relaxed">{state.seniorRules}</p>
               </CardContent>
             </Card>
 
             <Card>
               <CardContent className="p-6 sm:p-8 space-y-3">
-                <h2 className="text-2xl font-bold text-medical-dark">{state.state} license vision restrictions</h2>
-                <p className="text-sm text-muted-foreground">If your vision is borderline, {state.state} may issue your license with one or more of these restriction codes:</p>
-                <ul className="space-y-2">
-                  {state.restrictions.map((r, i) => (
-                    <li key={i} className="flex gap-2 text-sm text-muted-foreground">
-                      <CheckCircle className="w-4 h-4 text-test-dmv flex-shrink-0 mt-0.5" /> {r}
+                <h2 className="text-2xl font-bold text-medical-dark">{state.state} vision forms</h2>
+                <ul className="space-y-3">
+                  {state.forms.map((f) => (
+                    <li key={f.code} className="text-sm">
+                      <span className="font-semibold text-medical-dark">{f.code} — {f.name}.</span>{" "}
+                      <span className="text-muted-foreground">{f.use}</span>
                     </li>
                   ))}
                 </ul>
@@ -158,22 +144,14 @@ const DmvStatePage = () => {
 
             <Card>
               <CardContent className="p-6 sm:p-8 space-y-3">
-                <h2 className="text-2xl font-bold text-medical-dark">Booking & appointment tips</h2>
+                <h2 className="text-2xl font-bold text-medical-dark">Good to know before your {state.abbr} visit</h2>
                 <ul className="space-y-2">
-                  {state.bookingTips.map((t, i) => (
+                  {state.practicalSteps.map((t, i) => (
                     <li key={i} className="flex gap-2 text-sm text-muted-foreground leading-relaxed">
                       <CheckCircle className="w-4 h-4 text-test-dmv flex-shrink-0 mt-0.5" /> {t}
                     </li>
                   ))}
                 </ul>
-                <a
-                  href={state.officialUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-test-dmv hover:underline text-sm font-medium pt-2"
-                >
-                  Official {state.officialName} site <ExternalLink className="w-3.5 h-3.5" />
-                </a>
               </CardContent>
             </Card>
 
@@ -191,11 +169,12 @@ const DmvStatePage = () => {
 
             <Card>
               <CardContent className="p-6 sm:p-8 space-y-3">
-                <h2 className="text-2xl font-bold text-medical-dark">Authoritative resources</h2>
+                <h2 className="text-2xl font-bold text-medical-dark">Sources</h2>
+                <p className="text-sm text-muted-foreground">Checked against these official sources in {state.lastVerified}. Rules change — confirm with {state.officialName} before your appointment.</p>
                 <ul className="space-y-2">
-                  {state.outboundLinks.map((l, i) => (
-                    <li key={i}>
-                      <a href={l.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-test-dmv hover:underline font-medium">
+                  {state.sources.map((l) => (
+                    <li key={l.url}>
+                      <a href={l.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-test-dmv hover:underline font-medium text-sm">
                         {l.label} <ExternalLink className="w-3.5 h-3.5" />
                       </a>
                     </li>
@@ -210,7 +189,7 @@ const DmvStatePage = () => {
               <CardContent className="p-6 space-y-4">
                 <h3 className="font-bold text-medical-dark">Take the {state.abbr} practice test</h3>
                 <ul className="space-y-2 text-sm text-muted-foreground">
-                  <li className="flex gap-2"><CheckCircle className="w-4 h-4 text-test-dmv flex-shrink-0 mt-0.5" /> Mirrors the {state.state} DMV eye test</li>
+                  <li className="flex gap-2"><CheckCircle className="w-4 h-4 text-test-dmv flex-shrink-0 mt-0.5" /> Snellen-style letter chart, like a DMV screening</li>
                   <li className="flex gap-2"><CheckCircle className="w-4 h-4 text-test-dmv flex-shrink-0 mt-0.5" /> Free, no signup</li>
                   <li className="flex gap-2"><CheckCircle className="w-4 h-4 text-test-dmv flex-shrink-0 mt-0.5" /> 5 minutes</li>
                 </ul>

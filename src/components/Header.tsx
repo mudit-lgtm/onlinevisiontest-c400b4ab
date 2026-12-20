@@ -55,17 +55,7 @@ const Header = () => {
       <div className="bg-gradient-to-r from-primary to-test-prescription text-primary-foreground">
         <div className="container mx-auto px-4 py-1.5">
           <div className="flex justify-between items-center text-xs">
-            <div className="hidden md:flex items-center gap-4">
-              <div className="flex items-center gap-1.5">
-                <Phone className="w-3 h-3" />
-                <span>1-800-VISION</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <Mail className="w-3 h-3" />
-                <span>info@visiontest.com</span>
-              </div>
-            </div>
-            <div className="flex items-center gap-1.5 mx-auto md:mx-0">
+            <div className="flex items-center gap-1.5 mx-auto">
               <MapPin className="w-3 h-3" />
               <span>Available Nationwide | Free Vision Screening</span>
             </div>

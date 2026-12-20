@@ -21,14 +21,14 @@ const TestingProcessSection = () => {
     },
     {
       step: 3, icon: Eye, title: "Specialized Vision Tests",
-      description: "Color vision, peripheral vision, and prescription measurements.",
-      details: ["Ishihara color plates", "Peripheral field mapping", "Near/far acuity", "Astigmatism check"],
+      description: "Color vision, visual field, focus and binocular checks.",
+      details: ["Ishihara-style plates", "Visual field screening", "Near and distance acuity", "Astigmatism dial"],
       duration: "5-8 min", color: "test-prescription"
     },
     {
       step: 4, icon: FileText, title: "Results Analysis",
-      description: "Comprehensive results with prescription estimates and recommendations.",
-      details: ["Acuity measurements", "Color vision status", "Prescription recommendations", "Referral suggestions"],
+      description: "Clear results with what they mean and when to see an eye doctor.",
+      details: ["Acuity in 20/20 and 6/6", "Color vision result", "Plain-language meaning", "When to see a professional"],
       duration: "Instant", color: "test-dmv"
     },
     {

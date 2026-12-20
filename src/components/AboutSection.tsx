@@ -7,7 +7,7 @@ import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 const AboutSection = () => {
   const highlights = [
     "Free to use, no signup required",
-    "Standard Snellen, Jaeger and Ishihara-style screening formats",
+    "Standard Snellen-style and Ishihara-style screening formats",
     "Practice pages for several state DMV vision tests",
     "Clear guidance on when to see an eye care professional",
   ];
@@ -15,7 +15,7 @@ const AboutSection = () => {
   const certifications = [
     { icon: Shield, title: "Free to Use", description: "All tests are free, with no signup or payment required.", color: "test-peripheral" },
     { icon: Award, title: "Practice & Screening", description: "Designed for education and self-check. Not a medical device.", color: "test-prescription" },
-    { icon: Globe, title: "Standard Methods", description: "Based on widely used Snellen, Jaeger and Ishihara-style formats.", color: "test-acuity" },
+    { icon: Globe, title: "Standard Methods", description: "Based on widely used Snellen-style and Ishihara-style formats.", color: "test-acuity" },
     { icon: Star, title: "See a Professional", description: "Always confirm results with a licensed eye care professional.", color: "test-dmv" },
   ];
 

@@ -8,7 +8,7 @@ import AboutSection from "@/components/AboutSection";
 import TestingProcessSection from "@/components/TestingProcessSection";
 import ComparisonSection from "@/components/ComparisonSection";
 import InternationalStandardsSection from "@/components/InternationalStandardsSection";
-import FAQSection from "@/components/FAQSection";
+import FAQSection, { homeFaqCategories } from "@/components/FAQSection";
 import SEO from "@/components/SEO";
 
 const Index = () => {
@@ -28,8 +28,15 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <SEO
         title="Free Online Vision Test & DMV Eye Test Practice — VisionTest Online"
-        description="Free online vision test and DMV eye test practice. Snellen 20/20 chart, Ishihara color blindness test, peripheral vision, prescription estimate. No signup."
+        description="Free online vision test and DMV eye test practice. Snellen 20/20 chart, Ishihara-style color test, peripheral vision screening. No signup. Not a medical diagnosis."
         path="/"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: homeFaqCategories.flatMap((c) =>
+            c.questions.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+          ),
+        }}
       />
       <Header />
       <main>
