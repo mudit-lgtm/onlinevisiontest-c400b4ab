@@ -23,7 +23,7 @@ const Footer = () => {
   ];
 
   const serviceLinks = [
-    { name: "Vision Prescription Estimate", hash: "/prescription-vision-test" },
+    { name: "Focus & Astigmatism Test", hash: "/prescription-vision-test" },
     { name: "Eye Test Online Free", hash: "/2020-vision-test" },
     { name: "Visual Field Test", hash: "/peripheral-vision-test" },
     { name: "Visual Acuity Test Online", hash: "/2020-vision-test" },
